@@ -68,7 +68,10 @@ section{padding:90px 0}
 .oscuro .etiqueta,.hero .etiqueta{color:var(--celeste-claro)}
 
 /* Servicios */
-.grilla{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.grilla{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.grilla>.tarjeta{grid-column:span 2}
+.grilla>.tarjeta:nth-child(n+4){grid-column:span 3}
+.grilla>.tarjeta:nth-child(n+4) img{aspect-ratio:16/9}
 .tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .tarjeta:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(24,26,31,.12)}
 .tarjeta img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
@@ -135,6 +138,9 @@ footer a{color:#C9CDD4;text-decoration:none}
 
 @media (max-width:980px){
   .grilla,.pasos{grid-template-columns:repeat(2,1fr)}
+  .grilla>.tarjeta,.grilla>.tarjeta:nth-child(n+4){grid-column:auto}
+  .grilla>.tarjeta:nth-child(n+4) img{aspect-ratio:4/3}
+  .grilla>.tarjeta:last-child:nth-child(odd){grid-column:1 / -1}
   .tecnico{grid-template-columns:1fr 1fr}
   nav.menu{display:none}
 }
@@ -227,7 +233,14 @@ footer a{color:#C9CDD4;text-decoration:none}
           <img src="img/servicio-techos.jpg" alt="Cubierta de chapa terminada con aislación" loading="lazy" width="900" height="675">
           <div class="cuerpo">
             <h3>Techos y cubiertas</h3>
-            <p>Impermeabilización y aislación térmica proyectada con membrana líquida y microesferas (reduce el calor interior y sella filtraciones). Ajuste y recambio de chapas, tornillos, arandelas y tratamiento antióxido.</p>
+            <p>Impermeabilización y aislación térmica proyectada con membrana líquida y microesferas (reduce el calor interior y sella filtraciones). Ajuste y recambio de chapas, tornillos, arandelas y tratamiento antióxido. Aislación con lana de vidrio.</p>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <img src="img/servicio-traslucidos.jpg" alt="Techo traslúcido sobre estructura metálica en un patio" loading="lazy" width="506" height="900">
+          <div class="cuerpo">
+            <h3>Techos traslúcidos e iluminación</h3>
+            <p>Colocación y recambio de chapas traslúcidas de fibra de vidrio y policarbonato para aprovechamiento de luz natural en galpones, talleres y viviendas. Sellado hermético de juntas, solapes y fijaciones.</p>
           </div>
         </article>
         <article class="tarjeta">
