@@ -116,7 +116,7 @@ section{padding:90px 0}
 .duo img{aspect-ratio:2/3}
 .duo.con-ancha .ancha{grid-column:1 / -1;aspect-ratio:4/3}
 .duo.trio{grid-template-columns:repeat(3,1fr)}
-.duo.trio img{aspect-ratio:9/16}
+.duo.trio img{aspect-ratio:2/5}
 .duo.trio img:nth-child(2){object-position:0 50%}
 .tarjeta .cuerpo p+p{margin-top:8px}
 .tarjeta .h3-2{margin-top:16px}
@@ -142,6 +142,8 @@ section{padding:90px 0}
 .collage figure:first-child{grid-row:1 / 3}
 .collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:.68rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
 .tarjeta .cuerpo{padding:22px 22px 26px;border-top:4px solid var(--naranja);flex:1}
+.tarjeta.ancha{grid-column:1 / -1}
+@media (min-width:721px){.tarjeta.ancha .duo.con-ancha{grid-template-columns:2fr 1fr 1fr}.tarjeta.ancha .duo.con-ancha img,.tarjeta.ancha .duo.con-ancha .ancha{grid-column:auto;aspect-ratio:auto;height:400px;width:100%;object-fit:cover}}
 .tarjeta h3{font-size:1.08rem;margin-bottom:10px}
 .tarjeta p{color:var(--gris);font-size:.95rem}
 
@@ -237,6 +239,7 @@ footer a{color:#C9CDD4;text-decoration:none}
   .par.cuatro{grid-template-columns:1fr 1fr}
   .par.tres{grid-template-columns:1fr 1fr}
   .caso.losa .par.tres figure:last-child{grid-column:1 / -1}
+  .caso.doble .par.barras{grid-template-columns:1fr 1fr}
   .caso.c3 .par.barras img{aspect-ratio:4/3}
   .par.barras img{aspect-ratio:3/4}
   .par.cuatro img{aspect-ratio:3/4}
@@ -361,7 +364,7 @@ footer a{color:#C9CDD4;text-decoration:none}
             <p>Canaletas, babetas, cenefas, bajadas y cumbreras, todo hecho a medida en chapa galvanizada o prepintada.</p>
           </div>
         </article>
-        <article class="tarjeta">
+        <article class="tarjeta ancha">
           <div class="duo con-ancha">
             <img class="ancha" src="img/traslucido-galeria.jpg" alt="Galería con techo de chapa traslúcida y la luz natural sobre la pared de ladrillo" loading="lazy">
             <img src="img/servicio-traslucidos.jpg" alt="Techo traslúcido sobre estructura metálica en un patio" loading="lazy" width="506" height="900">
@@ -401,7 +404,7 @@ footer a{color:#C9CDD4;text-decoration:none}
         </article>
         <article class="caso doble">
           <div class="pares">
-          <div class="par">
+          <div class="par barras">
             <figure><img src="img/caso1-antes.jpg" alt="Grietas en un muro por donde entraba el agua" loading="lazy"><figcaption>Antes</figcaption></figure>
             <figure><img src="img/caso1-despues.jpg" alt="Muro con las grietas selladas e impermeabilizado" loading="lazy"><figcaption>Después</figcaption></figure>
           </div>
