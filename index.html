@@ -105,6 +105,10 @@ section{padding:90px 0}
 .par figure:last-child figcaption{background:var(--naranja)}
 .par.cuatro{grid-template-columns:repeat(4,1fr)}
 .pares:has(.cuatro){grid-template-columns:1fr 2fr}
+.caso-video{grid-column:2;grid-row:2;position:relative;margin:0}
+.texto-lado{grid-column:1;grid-row:2;align-self:center}
+.caso-video video{display:block;width:100%;aspect-ratio:848/380;object-fit:cover;background:#000}
+.caso-video figcaption{position:absolute;top:12px;left:12px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:3px;background:var(--naranja);color:var(--blanco)}
 .caso .texto{padding:20px 22px 24px}
 .caso h3{font-size:1rem;margin-bottom:6px}
 .caso p{color:#AEB3BB;font-size:.93rem}
@@ -181,6 +185,7 @@ footer a{color:#C9CDD4;text-decoration:none}
   .grilla{grid-template-columns:1fr}
   .par{grid-template-columns:1fr}
   .pares,.pares:has(.cuatro){grid-template-columns:1fr}
+  .caso-video,.texto-lado{grid-column:auto;grid-row:auto}
   .par.cuatro{grid-template-columns:1fr 1fr}
   .par img{aspect-ratio:4/3}
   .barra .btn span{display:none}
@@ -324,8 +329,9 @@ footer a{color:#C9CDD4;text-decoration:none}
             <figure><img src="img/caso2-despues.jpg" alt="Proceso de sellado de las fisuras de la carga" loading="lazy"><figcaption>Proceso de sellado</figcaption></figure>
             <figure><img src="img/caso2-final.jpg" alt="Carga del muro terminada con las fisuras selladas" loading="lazy"><figcaption>Después</figcaption></figure>
           </div>
+          <figure class="caso-video"><video src="img/caso2-video.mp4" poster="img/caso2-video.jpg" muted loop playsinline controls preload="none" aria-label="Recorrido del encuentro entre la chapa y la carga ya sellado"></video><figcaption>Así quedó</figcaption></figure>
+          <div class="texto texto-lado"><h3>Grietas y fisuras en muros</h3><p>El agua entraba por las grietas y fisuras del muro y de la carga. Las abrimos, limpiamos y sellamos con masilla elástica, y después impermeabilizamos el muro completo para cortar el ingreso de humedad.</p></div>
           </div>
-          <div class="texto"><h3>Grietas y fisuras en muros</h3><p>El agua entraba por las grietas y fisuras del muro y de la carga. Las abrimos, limpiamos y sellamos con masilla elástica, y después impermeabilizamos el muro completo para cortar el ingreso de humedad.</p></div>
         </article>
         <article class="caso">
           <div class="par">
