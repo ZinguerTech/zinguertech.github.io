@@ -98,6 +98,8 @@ section{padding:90px 0}
 .casos{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 .caso{background:var(--grafito-2);border:1px solid #2E323A;border-radius:var(--radio);overflow:hidden}
 .par{display:grid;grid-template-columns:1fr 1fr}
+.caso.doble{grid-column:1 / -1}
+.pares{display:grid;grid-template-columns:1fr 1fr;gap:3px}
 .par figure{position:relative}
 .par img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .par figcaption{position:absolute;top:12px;left:12px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:3px;background:rgba(24,26,31,.85);color:var(--blanco)}
@@ -162,6 +164,7 @@ footer a{color:#C9CDD4;text-decoration:none}
 @media (max-width:520px){
   .grilla{grid-template-columns:1fr}
   .par{grid-template-columns:1fr}
+  .pares{grid-template-columns:1fr}
   .par img{aspect-ratio:4/3}
   .barra .btn span{display:none}
   .btn{width:100%;justify-content:center}
@@ -288,19 +291,18 @@ footer a{color:#C9CDD4;text-decoration:none}
       <h2>Soluciones definitivas</h2>
       <p class="intro">Casos reales de nuestras obras: lo que encontramos al llegar y cómo quedó terminado.</p>
       <div class="casos">
-        <article class="caso">
+        <article class="caso doble">
+          <div class="pares">
           <div class="par">
             <figure><img src="img/caso1-antes.jpg" alt="Grietas en un muro por donde entraba el agua" loading="lazy"><figcaption>Antes</figcaption></figure>
             <figure><img src="img/caso1-despues.jpg" alt="Muro con las grietas selladas e impermeabilizado" loading="lazy"><figcaption>Después</figcaption></figure>
           </div>
-          <div class="texto"><h3>Grietas y fisuras en muros</h3><p>El agua entraba por las grietas del muro. Sellamos cada fisura con masilla elástica e impermeabilizamos el muro completo.</p></div>
-        </article>
-        <article class="caso">
           <div class="par">
             <figure><img src="img/caso2-antes.jpg" alt="Fisuras abiertas en la carga de un muro" loading="lazy"><figcaption>Antes</figcaption></figure>
             <figure><img src="img/caso2-despues.jpg" alt="Fisuras de la carga selladas" loading="lazy"><figcaption>Después</figcaption></figure>
           </div>
-          <div class="texto"><h3>Fisuras en la carga del muro</h3><p>Las fisuras de la carga dejaban filtrar agua hacia adentro. Las abrimos, limpiamos y sellamos para cortar el ingreso de humedad.</p></div>
+          </div>
+          <div class="texto"><h3>Grietas y fisuras en muros</h3><p>El agua entraba por las grietas y fisuras del muro y de la carga. Las abrimos, limpiamos y sellamos con masilla elástica, y después impermeabilizamos el muro completo para cortar el ingreso de humedad.</p></div>
         </article>
         <article class="caso">
           <div class="par">
