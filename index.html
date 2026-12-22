@@ -114,6 +114,9 @@ section{padding:90px 0}
 .tarjeta img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:3px}
 .duo img{aspect-ratio:2/3}
+.duo.trio{grid-template-columns:repeat(3,1fr)}
+.duo.trio img{aspect-ratio:9/16}
+.duo.trio img:nth-child(2){object-position:0 50%}
 .tarjeta .cuerpo p+p{margin-top:8px}
 .tarjeta .h3-2{margin-top:16px}
 .tarjeta .nota{font-size:.82rem;color:var(--gris)}
@@ -330,13 +333,15 @@ footer a{color:#C9CDD4;text-decoration:none}
           </div>
         </article>
         <article class="tarjeta">
-          <div class="duo">
+          <div class="duo trio">
             <img src="img/tejas-rajada.jpg" alt="Teja cerámica rajada" loading="lazy">
-            <img src="img/tejas-encuentro-muro.jpg" alt="Encuentro de tejas con un muro, con piezas faltantes" loading="lazy">
+            <img src="img/tejas-encuentro-muro.jpg" alt="Encuentro de tejas rojas con un muro, marcado en celeste" loading="lazy">
+            <img src="img/tejas-negras-muro.jpg" alt="Encuentro de tejas negras con un muro, marcado en celeste" loading="lazy">
           </div>
           <div class="cuerpo">
             <h3>Techos de tejas</h3>
-            <p>Reemplazamos tejas rajadas o faltantes y sellamos el encuentro del tejado con los muros para cortar las filtraciones.</p>
+            <p>Cambiamos las tejas rotas y colocamos babetas o cerramientos metálicos plegados a medida en el encuentro con el muro, para cortar el ingreso de humedad.</p>
+            <p class="nota">En celeste, dónde va el cerramiento metálico.</p>
           </div>
         </article>
         <article class="tarjeta">
