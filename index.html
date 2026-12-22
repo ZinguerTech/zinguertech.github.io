@@ -77,6 +77,7 @@ nav.menu a:hover{color:var(--blanco)}
 .hero .guia b{color:var(--blanco)}
 .hero .btn{width:100%;min-height:58px}
 .confianza{margin-top:var(--space-md);font-weight:600;font-size:var(--t-chico);color:var(--claro)}
+.trayectoria{margin-top:var(--space-xs);font-size:var(--t-chico);line-height:1.45;color:var(--claro)}
 
 /* Secciones */
 section{padding-block:var(--space-2xl)}
@@ -180,9 +181,14 @@ footer a{display:inline-block;padding-block:var(--space-xs);color:var(--blanco);
 footer a:hover{text-decoration:underline}
 
 /* WhatsApp flotante */
-.flotante{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--whatsapp);display:flex;align-items:center;justify-content:center;box-shadow:var(--sombra);transition:transform .22s ease-out,opacity .22s ease-out,visibility .22s}
+.flotante{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--whatsapp);display:flex;align-items:center;justify-content:center;box-shadow:var(--sombra);transition:transform .22s ease-out,opacity .22s ease-out,visibility .22s}
 .js .flotante:not(.visible){opacity:0;visibility:hidden;transform:translateY(16px)}
-.flotante svg{width:32px;height:32px;fill:var(--blanco)}
+.flotante svg{width:32px;height:32px;fill:var(--blanco);flex:none}
+.flotante span{display:none}
+@media (min-width:900px){
+  .flotante{width:auto;gap:var(--space-xs);padding-inline:var(--space-md) var(--space-lg);border-radius:30px;color:var(--negro-foto);font-weight:700;text-decoration:none}
+  .flotante span{display:inline}
+}
 
 @media (max-width:860px){
   .js .menu-btn{display:flex}
@@ -293,6 +299,7 @@ footer a:hover{text-decoration:underline}
         Solicitar visita técnica
       </a>
       <p class="confianza">Respondemos en el día. Presupuestos sin cargo en Rafaela.</p>
+      <p class="trayectoria">Más de 13 años de experiencia · Trabajando en Rafaela y la región desde 2013.</p>
     </div>
   </section>
 
@@ -545,8 +552,9 @@ footer a:hover{text-decoration:underline}
   </div>
 </footer>
 
-<a class="flotante" href="https://wa.me/5493492413228?text=Hola%20Zinguer%20Tech%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+<a class="flotante" href="https://wa.me/5493492413228?text=Hola%20Zinguer%20Tech%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Consultanos por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+  <span>Consultanos</span>
 </a>
 
 <script>
@@ -558,9 +566,11 @@ footer a:hover{text-decoration:underline}
   document.addEventListener('click',function(e){if(e.target.closest('nav.menu a')||!e.target.closest('header'))abrir(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('abierto')){abrir(false);boton.focus()}});
 
-  // El WhatsApp flotante aparece recién al dejar atrás la portada
-  var flotante=document.querySelector('.flotante');
-  new IntersectionObserver(function(c){flotante.classList.toggle('visible',!c[0].isIntersecting)},{rootMargin:'-40% 0px 0px 0px'}).observe(document.getElementById('inicio'));
+  // El WhatsApp flotante se esconde en la portada y en el cierre, donde ya hay un botón de WhatsApp
+  var flotante=document.querySelector('.flotante'),enPortada=true,enCierre=false;
+  function mostrar(){flotante.classList.toggle('visible',!enPortada&&!enCierre)}
+  new IntersectionObserver(function(c){enPortada=c[c.length-1].isIntersecting;mostrar()},{rootMargin:'-40% 0px 0px 0px'}).observe(document.getElementById('inicio'));
+  new IntersectionObserver(function(c){enCierre=c[c.length-1].isIntersecting;mostrar()}).observe(document.querySelector('.cta .btn'));
 })();
 </script>
 </body>
