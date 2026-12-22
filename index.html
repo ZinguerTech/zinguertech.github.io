@@ -92,11 +92,11 @@ section{padding:90px 0}
 .oscuro .intro{color:#AEB3BB}
 .humedad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:32px}
 .humedad figure{position:relative;border-radius:var(--radio);overflow:hidden}
-.humedad img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.humedad img{width:100%;aspect-ratio:3/5;object-fit:cover}
 .humedad figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:.85rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
 .humedad .ancha{grid-column:span 2}
-.humedad .ancha img{height:100%;aspect-ratio:auto}
-@media (max-width:720px){.humedad{grid-template-columns:repeat(2,minmax(0,1fr))}.humedad .ancha{grid-column:1 / -1}.humedad .ancha img{height:auto;aspect-ratio:16/9}}
+.humedad .ancha img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:center 100%}
+@media (max-width:720px){.humedad img{aspect-ratio:3/4}.humedad{grid-template-columns:repeat(2,minmax(0,1fr))}.humedad .ancha{grid-column:1 / -1}.humedad .ancha img{position:static;height:auto;aspect-ratio:1/1}}
 .blanco{background:#fff}
 .mant{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px}
 .mant figure{position:relative;border-radius:var(--radio);overflow:hidden;margin:0}
@@ -288,9 +288,9 @@ footer a{color:#C9CDD4;text-decoration:none}
       <h2>¿Te pasa esto en casa?</h2>
       <p class="intro">Manchas en el techo, pintura que se cae, cielorrasos descascarados o agujereados. Las causas más comunes: una membrana asfáltica gastada o despegada, una membrana líquida resquebrajada, la falta de babetas o una canaleta tapada. Encontramos por dónde entra el agua y reparamos el techo con una solución efectiva.</p>
       <div class="humedad">
+        <figure class="ancha"><img src="img/humedad-gotera.jpg" alt="Gotera desde un cielorraso manchado cayendo en un balde" loading="lazy"><figcaption>Goteras</figcaption></figure>
         <figure><img src="img/humedad-rincon.jpg" alt="Rincón del cielorraso con el yeso descascarado por humedad" loading="lazy"><figcaption>Rincones descascarados</figcaption></figure>
         <figure><img src="img/humedad-cielorraso.jpg" alt="Manchas amarillas de humedad a lo largo del cielorraso" loading="lazy"><figcaption>Manchas de humedad</figcaption></figure>
-        <figure class="ancha"><img src="img/humedad-balde.jpg" alt="Balde en el piso mojado para juntar el agua de una gotera" loading="lazy"><figcaption>Balde bajo la gotera</figcaption></figure>
       </div>
       <a class="btn" href="https://wa.me/5493492413228?text=Hola%20Zinguer%20Tech%2C%20tengo%20humedad%20en%20el%20techo%20y%20quiero%20una%20visita" target="_blank" rel="noopener">Mandanos una foto por WhatsApp</a>
     </div>
