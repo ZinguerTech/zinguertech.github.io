@@ -68,18 +68,22 @@ section{padding:90px 0}
 .humedad figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:.85rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
 @media (max-width:720px){.humedad{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .blanco{background:#fff}
+.mant{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px}
+.mant figure{position:relative;border-radius:var(--radio);overflow:hidden;margin:0}
+.mant img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.mant figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:.85rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
+.mant-texto{max-width:900px;margin-top:20px;color:var(--gris);font-size:1.02rem}
+.mant-texto p+p{margin-top:10px}
+.mant-texto b{color:var(--texto)}
 .oscuro .etiqueta,.hero .etiqueta{color:var(--celeste-claro)}
 
 /* Servicios */
-.grilla{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
-.grilla>.tarjeta{grid-column:span 2}
-.grilla>.tarjeta:nth-child(n+4){grid-column:span 3}
-.grilla>.tarjeta:nth-child(n+4) img{aspect-ratio:16/9}
+.grilla{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .tarjeta:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(24,26,31,.12)}
 .tarjeta img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.duo img,.grilla>.tarjeta:nth-child(n+4) .duo img{aspect-ratio:4/3}
+.duo img{aspect-ratio:2/3}
 .tarjeta .cuerpo p+p{margin-top:8px}
 .duo figure{position:relative;margin:0}
 .duo figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:.75rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
@@ -146,9 +150,6 @@ footer a{color:#C9CDD4;text-decoration:none}
 
 @media (max-width:980px){
   .grilla,.pasos{grid-template-columns:repeat(2,1fr)}
-  .grilla>.tarjeta,.grilla>.tarjeta:nth-child(n+4){grid-column:auto}
-  .grilla>.tarjeta:nth-child(n+4) img{aspect-ratio:4/3}
-  .grilla>.tarjeta:last-child:nth-child(odd){grid-column:1 / -1}
   .tecnico{grid-template-columns:1fr 1fr}
   nav.menu{display:none}
 }
@@ -220,7 +221,22 @@ footer a{color:#C9CDD4;text-decoration:none}
     </div>
   </section>
 
-  <section class="claro" id="servicios">
+  <section class="claro" id="mantenimiento">
+    <div class="wrap">
+      <span class="etiqueta">Mantenimiento y reparación</span>
+      <h2>Mantenimiento y filtraciones</h2>
+      <div class="mant">
+        <figure><img src="img/canaleta-sucia.jpg" alt="Canaleta tapada con hojas secas y basura" loading="lazy"><figcaption>Tapada con hojas</figcaption></figure>
+        <figure><img src="img/servicio-filtraciones.jpg" alt="Canaleta limpia pero perforada por el óxido" loading="lazy"><figcaption>Perforada por el óxido</figcaption></figure>
+      </div>
+      <div class="mant-texto">
+        <p><b>Limpieza de canaletas.</b> Sacamos hojas, tierra y basura para que el agua corra libre hasta la bajada.</p>
+        <p><b>Reparación.</b> Detectamos por dónde filtra la canaleta o el techo, hacemos el mantenimiento y la reparación, y al terminar comprobamos con una prueba de agua con manguera que quede todo bien.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blanco" id="servicios">
     <div class="wrap">
       <span class="etiqueta">Servicios</span>
       <h2>Lo que hacemos</h2>
@@ -247,23 +263,12 @@ footer a{color:#C9CDD4;text-decoration:none}
         <article class="tarjeta">
           <div class="duo">
             <img src="img/servicio-traslucidos.jpg" alt="Techo traslúcido sobre estructura metálica en un patio" loading="lazy" width="506" height="900">
-            <img src="img/servicio-ventilacion.jpg" style="object-position:center 15%" alt="Sombrerete de ventilación colocado sobre un techo de chapa negra" loading="lazy">
+            <img src="img/servicio-ventilacion.jpg" style="object-position:35% 15%" alt="Sombrerete de ventilación colocado sobre un techo de chapa negra" loading="lazy">
           </div>
           <div class="cuerpo">
             <h3>Accesorios para techos</h3>
             <p><b>Traslúcidos y luz cenital.</b> Colocación y recambio de chapas traslúcidas de policarbonato para aprovechamiento de luz natural en galpones, talleres, viviendas y galerías.</p>
             <p><b>Ventilación.</b> Colocación de extractores eólicos, conductos tipo H y sombreretes en techos de chapa.</p>
-          </div>
-        </article>
-        <article class="tarjeta">
-          <div class="duo">
-            <figure><img src="img/canaleta-sucia.jpg" alt="Canaleta tapada con hojas secas y basura" loading="lazy"><figcaption>Tapada con hojas</figcaption></figure>
-            <figure><img src="img/servicio-filtraciones.jpg" alt="Canaleta limpia pero perforada por el óxido" loading="lazy" width="900" height="675"><figcaption>Perforada por el óxido</figcaption></figure>
-          </div>
-          <div class="cuerpo">
-            <h3>Mantenimiento y filtraciones</h3>
-            <p><b>Limpieza de canaletas.</b> Sacamos hojas, tierra y basura para que el agua corra libre hasta la bajada.</p>
-            <p><b>Reparación.</b> Detectamos por dónde filtra la canaleta o el techo, hacemos el mantenimiento y la reparación, y al terminar comprobamos con una prueba de agua con manguera que quede todo bien.</p>
           </div>
         </article>
         <article class="tarjeta">
