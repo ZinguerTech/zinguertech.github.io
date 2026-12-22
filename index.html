@@ -108,7 +108,7 @@ section{padding:90px 0}
 .oscuro .etiqueta{color:var(--celeste-claro)}
 
 /* Servicios */
-.grilla{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.grilla{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .tarjeta:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(24,26,31,.12)}
 .tarjeta img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
@@ -128,6 +128,10 @@ section{padding:90px 0}
 .duo figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:.75rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
 .collage{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:4/3}
 .collage img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;min-height:0}
+.collage4{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.collage4 img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.collage4 .grande{grid-column:1 / -1;aspect-ratio:2/1;object-position:center 35%}
+@media (max-width:520px){.collage4 img{aspect-ratio:3/4}.collage4 .grande{aspect-ratio:16/10}}
 .collage figure{position:relative;margin:0;min-height:0}
 .collage figure:first-child{grid-row:1 / 3}
 .collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:.68rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
@@ -324,10 +328,11 @@ footer a{color:#C9CDD4;text-decoration:none}
           </div>
         </article>
         <article class="tarjeta">
-          <div class="collage">
-            <figure><img src="img/servicio-zingueria.jpg" alt="Colector ornamental y bajada pluvial de chapa prepintada negra" loading="lazy" width="675" height="900"></figure>
-            <figure><img src="img/zing-canaleta-galvanizada.jpg" alt="Canaleta y bajada de chapa galvanizada en el alero de una casa" loading="lazy"></figure>
-            <figure><img src="img/zing-canaleta-blanca.jpg" alt="Canaleta y bajada de chapa prepintada blanca sobre un muro" loading="lazy"></figure>
+          <div class="collage4">
+            <img class="grande" src="img/zing-canaleta-negra.jpg" alt="Canaleta y bajada de chapa prepintada negra con colector en una galería" loading="lazy">
+            <img src="img/servicio-zingueria.jpg" alt="Detalle del colector de chapa prepintada negra" loading="lazy">
+            <img src="img/zing-canaleta-galvanizada.jpg" alt="Canaleta y bajada de chapa galvanizada en el alero de una casa" loading="lazy">
+            <img src="img/zing-canaleta-blanca.jpg" alt="Canaleta y bajada de chapa prepintada blanca sobre un muro" loading="lazy">
           </div>
           <div class="cuerpo">
             <h3>Zinguería a medida</h3>
