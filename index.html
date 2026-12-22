@@ -105,6 +105,11 @@ section{padding:90px 0}
 .par figcaption{position:absolute;top:12px;left:12px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:3px;background:rgba(24,26,31,.85);color:var(--blanco)}
 .par figure:last-child figcaption{background:var(--naranja)}
 .par.cuatro{grid-template-columns:repeat(4,1fr)}
+.par.tres{grid-template-columns:repeat(3,1fr)}
+.par.barras img{aspect-ratio:3/4}
+.par.barras figure{display:flex;flex-direction:column}
+.par.barras figcaption{position:static;order:-1;border-radius:0;text-align:center;padding:7px 4px;background:#2E323A;letter-spacing:.08em}
+.par.barras figure:last-child figcaption{background:var(--naranja)}
 .par.cuatro img{aspect-ratio:3/4}
 .par.cuatro figure{display:flex;flex-direction:column}
 .par.cuatro figcaption{position:static;order:-1;border-radius:0;text-align:center;padding:7px 4px;background:#2E323A;letter-spacing:.08em}
@@ -192,6 +197,8 @@ footer a{color:#C9CDD4;text-decoration:none}
   .pares,.pares:has(.cuatro){grid-template-columns:1fr}
   .caso-video,.texto-lado{grid-column:auto;grid-row:auto}
   .par.cuatro{grid-template-columns:1fr 1fr}
+  .par.tres{grid-template-columns:repeat(3,1fr)}
+  .par.barras img{aspect-ratio:3/4}
   .par.cuatro img{aspect-ratio:3/4}
   .par img{aspect-ratio:4/3}
   .barra .btn span{display:none}
@@ -350,11 +357,12 @@ footer a{color:#C9CDD4;text-decoration:none}
           <div class="texto"><h3>Encuentro chapa y muro</h3><p>Un sellado viejo y quebrado era la entrada de agua. Lo reemplazamos por una babeta galvanizada plegada a medida.</p></div>
         </article>
         <article class="caso">
-          <div class="par">
+          <div class="par barras tres">
             <figure><img src="img/caso4-antes.jpg" alt="Membrana despegada y rota sobre una losa" loading="lazy"><figcaption>Problema</figcaption></figure>
-            <figure><img src="img/caso4-despues.jpg" alt="Rollos de membrana nueva en obra, listos para colocar" loading="lazy"><figcaption>Solución</figcaption></figure>
+            <figure><img src="img/caso4-colocacion.jpg" alt="Colocación de membrana geotextil con soplete" loading="lazy"><figcaption>Colocación</figcaption></figure>
+            <figure><img src="img/caso4-terminado.jpg" alt="Terraza transitable terminada con membrana geotextil" loading="lazy"><figcaption>Terminado</figcaption></figure>
           </div>
-          <div class="texto"><h3>Losa con la membrana despegada</h3><p>Una membrana vieja, rota y despegada deja entrar la humedad. Retiramos lo dañado y colocamos membrana geotextil de 3,5 a 4,5 mm con soplete sobre imprimación asfáltica, con los solapes cuchareados.</p></div>
+          <div class="texto"><h3>Losa con la membrana despegada</h3><p>Una membrana vieja, rota y despegada deja entrar la humedad. Retiramos lo dañado y colocamos membrana geotextil de 3,5 a 4,5 mm con soplete, para cubiertas planas, techos o terrazas transitables.</p></div>
         </article>
       </div>
     </div>
