@@ -114,6 +114,7 @@ section{padding:90px 0}
 .tarjeta img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:3px}
 .duo img{aspect-ratio:2/3}
+.duo.con-ancha .ancha{grid-column:1 / -1;aspect-ratio:4/3}
 .duo.trio{grid-template-columns:repeat(3,1fr)}
 .duo.trio img{aspect-ratio:9/16}
 .duo.trio img:nth-child(2){object-position:0 50%}
@@ -135,7 +136,8 @@ section{padding:90px 0}
 .collage4{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
 .collage4 img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .collage4 .grande{grid-column:1 / -1;aspect-ratio:2/1;object-position:center 35%}
-@media (max-width:520px){.collage4 img{aspect-ratio:3/4}.collage4 .grande{aspect-ratio:16/10}}
+.collage4 .det{margin-top:3px}
+@media (max-width:520px){.collage4 img{aspect-ratio:2/3}.collage4 .grande{aspect-ratio:16/10}}
 .collage figure{position:relative;margin:0;min-height:0}
 .collage figure:first-child{grid-row:1 / 3}
 .collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:.68rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
@@ -347,9 +349,12 @@ footer a{color:#C9CDD4;text-decoration:none}
         <article class="tarjeta">
           <div class="collage4">
             <img class="grande" src="img/zing-canaleta-negra.jpg" alt="Canaleta y bajada de chapa prepintada negra con colector en una galería" loading="lazy">
-            <img src="img/servicio-zingueria.jpg" alt="Detalle del colector de chapa prepintada negra" loading="lazy">
+            <img src="img/zing-casa-ladrillo.jpg" alt="Cenefa y bajada de chapa prepintada negra en una casa de ladrillo" loading="lazy">
             <img src="img/zing-canaleta-galvanizada.jpg" alt="Canaleta y bajada de chapa galvanizada en el alero de una casa" loading="lazy">
             <img src="img/zing-canaleta-blanca.jpg" alt="Canaleta y bajada de chapa prepintada blanca sobre un muro" loading="lazy">
+            <img class="det" src="img/zing-union-bajada.jpg" alt="Detalle de la unión de la canaleta con la bajada" loading="lazy">
+            <img class="det" src="img/servicio-zingueria.jpg" alt="Detalle del colector de chapa prepintada negra" loading="lazy">
+            <img class="det" src="img/zing-bajada-muro.jpg" alt="Bajada de chapa prepintada negra sobre un muro blanco" loading="lazy">
           </div>
           <div class="cuerpo">
             <h3>Zinguería a medida</h3>
@@ -357,7 +362,8 @@ footer a{color:#C9CDD4;text-decoration:none}
           </div>
         </article>
         <article class="tarjeta">
-          <div class="duo">
+          <div class="duo con-ancha">
+            <img class="ancha" src="img/traslucido-galeria.jpg" alt="Galería con techo de chapa traslúcida y la luz natural sobre la pared de ladrillo" loading="lazy">
             <img src="img/servicio-traslucidos.jpg" alt="Techo traslúcido sobre estructura metálica en un patio" loading="lazy" width="506" height="900">
             <img src="img/servicio-ventilacion.jpg" alt="Salida de ventilación en H de chapa galvanizada con la base sellada sobre el techo" loading="lazy">
           </div>
