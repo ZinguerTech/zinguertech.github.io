@@ -59,6 +59,12 @@ section{padding:90px 0}
 .claro{background:var(--acero)}
 .oscuro{background:var(--grafito);color:var(--blanco)}
 .oscuro .intro{color:#AEB3BB}
+.humedad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:32px}
+.humedad figure{position:relative;border-radius:var(--radio);overflow:hidden}
+.humedad img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.humedad figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:.85rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
+@media (max-width:720px){.humedad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.blanco{background:#fff}
 .oscuro .etiqueta,.hero .etiqueta{color:var(--celeste-claro)}
 
 /* Servicios */
@@ -182,6 +188,21 @@ footer a{color:#C9CDD4;text-decoration:none}
         <div><strong>A medida</strong>Plegados en nuestro taller</div>
         <div><strong>Personal asegurado</strong>Póliza de accidentes personales</div>
       </div>
+    </div>
+  </section>
+
+  <section class="blanco" id="humedad">
+    <div class="wrap">
+      <span class="etiqueta">Goteras y humedad</span>
+      <h2>¿Te pasa esto en casa?</h2>
+      <p class="intro">Manchas en el techo, pintura que se infla, cielorrasos que se descascaran o se agujerean. Casi siempre el agua entra por arriba: una membrana gastada, una babeta despegada o una canaleta tapada. Encontramos por dónde entra y lo cortamos de raíz.</p>
+      <div class="humedad">
+        <figure><img src="img/humedad-rincon.jpg" alt="Rincón del cielorraso con el yeso descascarado por humedad" loading="lazy"><figcaption>Rincones descascarados</figcaption></figure>
+        <figure><img src="img/humedad-cielorraso.jpg" alt="Manchas amarillas de humedad a lo largo del cielorraso" loading="lazy"><figcaption>Manchas que avanzan</figcaption></figure>
+        <figure><img src="img/humedad-descascarado.jpg" alt="Cielorraso con la pintura saltada y un agujero por filtración" loading="lazy"><figcaption>Pintura que se cae</figcaption></figure>
+        <figure><img src="img/humedad-agujero.jpg" alt="Humedad y agujero en la unión del cielorraso con la pared" loading="lazy"><figcaption>Cielorrasos agujereados</figcaption></figure>
+      </div>
+      <a class="btn" href="https://wa.me/5493492413228?text=Hola%20Zinguer%20Tech%2C%20tengo%20humedad%20en%20el%20techo%20y%20quiero%20una%20visita" target="_blank" rel="noopener">Mandanos una foto por WhatsApp</a>
     </div>
   </section>
 
