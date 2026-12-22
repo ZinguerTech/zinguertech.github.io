@@ -11,14 +11,17 @@
 <meta property="og:image" content="img/portada-techo.jpg">
 <meta name="theme-color" content="#181A1F">
 <link rel="icon" type="image/svg+xml" href="img/gota-z.svg">
+<link rel="preload" href="fonts/archivo-condensada.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <style>
+@font-face{font-family:"Archivo Condensada";src:url("fonts/archivo-condensada.woff2") format("woff2");font-weight:600 900;font-display:swap}
 :root{
   --grafito:#181A1F; --grafito-2:#22252C; --acero:#F4F5F7; --linea:#D9DCE1;
   --naranja:#1A86C7; --naranja-osc:#136DA3; --celeste-claro:#4DB5EA; --texto:#1F2329; --gris:#5C6370; --blanco:#fff;
   --radio:6px; --max:1180px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:44px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{font-family:"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--texto);background:var(--acero);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -33,28 +36,54 @@ h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:14px}
 .btn-sm{padding:10px 16px;font-size:.82rem}
 
 /* Barra superior */
-header{position:sticky;top:0;z-index:50;background:#1A1C21;border-bottom:4px solid var(--celeste-claro)}
-.barra{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;height:70px}
-.barra .btn{justify-self:end}
-.logo{grid-column:2;grid-row:1;display:block}
-.logo .marca{display:block;height:46px;width:auto}
-/* La línea de la barra se estira y forma la gota; al bajar se achica para no tapar el texto */
-.gota{position:absolute;top:100%;left:50%;width:124px;height:112px;margin-left:-62px;pointer-events:none;transform-origin:50% 0;transition:transform .25s}
-.bajando .gota{transform:scale(.38)}
-nav.menu{grid-column:1;grid-row:1;display:flex;gap:20px;white-space:nowrap}
-nav.menu a{color:#C9CDD4;text-decoration:none;font-size:.86rem;font-weight:600}
+header{position:sticky;top:0;z-index:50;background:#1A1C21;border-bottom:1px solid #2E323A}
+.barra{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--blanco);text-decoration:none;font-family:"Archivo Condensada","Arial Narrow",Arial,sans-serif;font-weight:900;font-size:1.45rem;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.logo img{width:29px;height:37px}
+.menu-btn{display:none;width:48px;height:48px;margin-right:-12px;align-items:center;justify-content:center;background:none;border:0;border-radius:var(--radio);color:var(--blanco);cursor:pointer}
+.menu-btn svg{width:28px;height:28px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
+.menu-btn .cerrar,.menu-btn[aria-expanded="true"] .abrir{display:none}
+.menu-btn[aria-expanded="true"] .cerrar{display:block}
+nav.menu{display:flex;gap:28px;white-space:nowrap}
+nav.menu a{color:#C9CDD4;text-decoration:none;font-size:.92rem;font-weight:600}
 nav.menu a:hover{color:var(--blanco)}
+.logo:focus-visible,.menu-btn:focus-visible,nav.menu a:focus-visible,.hero .btn:focus-visible{outline:3px solid var(--celeste-claro);outline-offset:3px}
+@media (max-width:860px){
+  .js .menu-btn{display:flex}
+  .js nav.menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 20px 14px;background:#1A1C21;border-bottom:1px solid #2E323A;box-shadow:0 18px 30px rgba(0,0,0,.35);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+  .js nav.menu.abierto{visibility:visible;opacity:1;transform:none}
+  .js nav.menu a{padding:15px 0;font-size:1.05rem;color:var(--blanco);border-top:1px solid #2E323A}
+  .js nav.menu a:first-child{border-top:0}
+}
 
-/* Portada */
-.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;color:var(--blanco);background:var(--grafito) url("img/portada-techo.jpg") center 78%/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(24,26,31,.94) 0%,rgba(24,26,31,.78) 45%,rgba(24,26,31,.35) 100%)}
-.hero .wrap{position:relative;padding-top:64px;padding-bottom:60px}
-.hero h1{font-size:clamp(2.2rem,6.4vw,4.4rem);max-width:820px;margin-bottom:20px}
-.hero h1 em{font-style:normal;color:var(--celeste-claro)}
-.hero p{font-size:clamp(1.05rem,2.2vw,1.25rem);color:#D5D8DD;max-width:600px;margin-bottom:32px}
-.datos{display:flex;flex-wrap:wrap;gap:28px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);max-width:640px}
-.datos div{font-size:.9rem;color:#B9BEC6}
-.datos strong{display:block;font-family:"Arial Black",Arial,sans-serif;font-size:1.05rem;color:var(--blanco);text-transform:uppercase}
+/* Portada (primero celular) */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-start;min-height:min(calc(100vh - 65px),720px);min-height:min(calc(100svh - 65px),720px);padding:0;color:var(--blanco);background:var(--grafito)}
+.hero-foto{position:absolute;inset:0;z-index:-2}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,20,25,.78) 0%,rgba(18,20,25,.84) 30%,rgba(18,20,25,.8) 62%,rgba(18,20,25,.25) 100%)}
+.hero .wrap{width:100%;padding-top:40px;padding-bottom:56px}
+.hero .etiqueta{display:block;font-family:"Archivo Condensada","Arial Narrow",Arial,sans-serif;font-size:clamp(.66rem,3.1vw,.95rem);font-weight:700;letter-spacing:.1em;line-height:1.4;text-wrap:balance;margin-bottom:16px;color:var(--celeste-claro)}
+.hero h1{font-family:"Archivo Condensada","Arial Narrow",Arial,sans-serif;font-weight:900;font-size:clamp(1.5rem,8.6vw,4.75rem);line-height:1.02;letter-spacing:-.005em;word-spacing:.06em;margin-bottom:20px}
+.hero h1 span{display:block}
+.hero h1 em{font-style:normal;color:var(--celeste-claro);white-space:nowrap}
+.hero p{font-size:clamp(.9rem,3.9vw,1.06rem);line-height:1.55;color:#E2E5E9;max-width:580px;margin-bottom:28px}
+.hero p b{color:var(--blanco);font-weight:700}
+.hero .btn{width:100%;justify-content:center;min-height:58px;padding:16px 12px;border-radius:12px;background:#1778B3;font-size:clamp(.88rem,4vw,1rem)}
+.hero .btn:hover{background:var(--naranja-osc)}
+.hero .btn svg{width:24px;height:24px}
+.hero .confianza{font-family:"Archivo Condensada","Arial Narrow",Arial,sans-serif;font-weight:600;font-size:clamp(.8rem,3.5vw,.95rem);letter-spacing:.01em;line-height:1.5;color:#E2E5E9;text-align:center;text-wrap:balance;margin:14px 0 0}
+@media (min-width:561px){
+  .hero{align-items:center}
+  .hero::before{background:linear-gradient(95deg,rgba(18,20,25,.92) 0%,rgba(18,20,25,.84) 55%,rgba(18,20,25,.6) 100%)}
+  .hero-foto img{object-position:75% 75%}
+  .hero .btn{width:auto;padding:18px 32px}
+  .hero .confianza{text-align:left}
+}
+@media (min-width:861px){
+  .hero::before{background:linear-gradient(95deg,rgba(18,20,25,.93) 0%,rgba(18,20,25,.85) 45%,rgba(18,20,25,.35) 100%)}
+  .hero p{font-size:1.2rem}
+  .hero .confianza{font-size:1.02rem}
+}
 
 /* Secciones */
 section{padding:90px 0}
@@ -74,7 +103,7 @@ section{padding:90px 0}
 .mant-texto{max-width:900px;margin-top:20px;color:var(--gris);font-size:1.02rem}
 .mant-texto p+p{margin-top:10px}
 .mant-texto b{color:var(--texto)}
-.oscuro .etiqueta,.hero .etiqueta{color:var(--celeste-claro)}
+.oscuro .etiqueta{color:var(--celeste-claro)}
 
 /* Servicios */
 .grilla{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
@@ -162,26 +191,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer a{color:#C9CDD4;text-decoration:none}
 
 /* WhatsApp flotante */
-.flotante{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .2s}
+.flotante{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .3s,opacity .3s,visibility .3s}
+.js .flotante:not(.visible){opacity:0;visibility:hidden;transform:translateY(16px)}
 .flotante:hover{transform:scale(1.07)}
 .flotante svg{width:32px;height:32px;fill:#fff}
 
-@media (max-width:1160px){
-  html{scroll-padding-top:90px}
-  .hero .wrap{padding-top:112px}
-  .barra{height:auto;grid-template-rows:38px 60px;row-gap:0}
-  .logo,.barra .btn{grid-row:2}
-  .barra .btn{grid-column:3}
-  nav.menu{grid-column:1/-1;justify-content:center;gap:30px;height:100%;border-bottom:1px solid #2E323A}
-  nav.menu a{display:flex;align-items:center}
-}
-@media (max-width:560px){
-  .barra{padding:0 12px}
-  .logo .marca{height:42px}
-  .gota{width:106px;height:96px;margin-left:-53px}
-  nav.menu{justify-content:space-between;gap:6px}
-  nav.menu a{font-size:clamp(.62rem,3.05vw,.8rem)}
-}
 @media (max-width:980px){
   .grilla,.pasos{grid-template-columns:repeat(2,1fr)}
   .tecnico{grid-template-columns:1fr 1fr}
@@ -189,8 +203,6 @@ footer a{color:#C9CDD4;text-decoration:none}
 @media (max-width:720px){
   section{padding:64px 0}
   .casos,.pasos,.tecnico{grid-template-columns:1fr}
-  .hero{min-height:min(82vh,680px)}
-  .datos{gap:18px}
 }
 @media (max-width:520px){
   .grilla{grid-template-columns:1fr}
@@ -202,9 +214,7 @@ footer a{color:#C9CDD4;text-decoration:none}
   .par.barras img{aspect-ratio:3/4}
   .par.cuatro img{aspect-ratio:3/4}
   .par img{aspect-ratio:4/3}
-  .barra .btn span{display:none}
   .btn{width:100%;justify-content:center}
-  .barra .btn{width:auto}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -213,39 +223,35 @@ footer a{color:#C9CDD4;text-decoration:none}
 
 <header>
   <div class="wrap barra">
-    <a class="logo" href="#inicio" aria-label="Zinguer Tech, inicio"><svg class="marca" viewBox="0 -2 758.7 236" aria-hidden="true"><path fill="#fff" d="M49.4 76.0H96.9V100.0H0.0V89.7L46.4 24.0H3.5V0.0H95.8V10.3ZM117.7 100.0V0.0H149.8V100.0ZM248.3 100.0 206.3 51.5V100.0H176.8V0.0H204.8L246.8 49.3V0.0H276.3V100.0ZM403.0 36.2H372.3Q372.3 29.9 366.8 26.1Q361.3 22.2 353.4 22.2Q342.1 22.2 336.3 28.3Q330.5 34.3 330.5 45.3V54.7Q330.5 65.7 336.3 71.7Q342.1 77.8 353.4 77.8Q361.3 77.8 366.8 74.1Q372.3 70.3 372.3 64.5H349.6V44.2H403.0V100.0H386.4L383.2 90.1Q369.6 101.7 347.5 101.7Q322.6 101.7 310.1 88.7Q297.6 75.7 297.6 50.0Q297.6 24.6 311.8 11.4Q326.0 -1.7 352.1 -1.7Q366.5 -1.7 378.0 2.6Q389.5 7.0 396.2 15.5Q403.0 24.0 403.0 36.2ZM476.8 101.7Q452.9 101.7 439.9 91.0Q426.9 80.2 426.9 59.7V0.0H459.0V59.3Q459.0 67.7 463.5 72.7Q468.0 77.8 476.6 77.8Q485.2 77.8 489.8 72.7Q494.3 67.6 494.3 59.3V0.0H526.5V59.7Q526.5 80.2 513.5 91.0Q500.6 101.7 476.8 101.7ZM552.0 0.0H638.5V24.0H584.1V37.8H630.6V60.8H584.1V76.0H639.5V100.0H552.0ZM736.5 58.1 758.7 100.0H722.7L705.0 63.5H693.0V100.0H660.9V0.0H722.1Q732.9 0.0 740.5 4.1Q748.1 8.3 752.0 15.3Q755.8 22.4 755.8 30.7Q755.8 39.8 750.9 47.2Q745.9 54.7 736.5 58.1ZM714.1 22.8H693.0V41.3H714.1Q717.9 41.3 720.5 38.6Q723.1 35.9 723.1 32.0Q723.1 28.1 720.5 25.4Q717.9 22.8 714.1 22.8Z"/><path fill="#4DB5EA" transform="translate(158.4 132)" d="M65.0 25.6V100.0H32.8V25.6H0.0V0.0H97.7V25.6ZM116.4 0.0H202.8V24.0H148.5V37.8H195.0V60.8H148.5V76.0H203.9V100.0H116.4ZM321.1 41.1H290.4Q290.4 32.4 285.8 27.3Q281.3 22.2 272.8 22.2Q263.1 22.2 258.5 28.3Q253.9 34.4 253.9 45.3V54.7Q253.9 65.4 258.5 71.6Q263.1 77.8 272.5 77.8Q281.8 77.8 286.6 73.0Q291.4 68.2 291.4 59.4H321.1Q321.1 79.9 308.5 90.8Q295.9 101.7 273.0 101.7Q247.4 101.7 234.2 88.7Q221.1 75.6 221.1 50.0Q221.1 24.4 234.2 11.3Q247.4 -1.7 273.0 -1.7Q295.2 -1.7 308.1 9.4Q321.1 20.5 321.1 41.1ZM409.8 100.0V62.1H374.5V100.0H342.4V0.0H374.5V36.5H409.8V0.0H441.9V100.0Z"/></svg></a>
-    <nav class="menu">
+    <a class="logo" href="#inicio" aria-label="Zinguer Tech, inicio"><img src="img/gota-z.svg" alt="" width="29" height="37">ZINGUER TECH</a>
+    <button class="menu-btn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu">
+      <svg class="abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="cerrar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <nav class="menu" id="menu">
       <a href="#servicios">Servicios</a>
       <a href="#trabajos">Antes y después</a>
       <a href="#detalle-tecnico">Detalle técnico</a>
       <a href="#como-trabajamos">Cómo trabajamos</a>
     </nav>
-    <a class="btn btn-sm" href="https://wa.me/5493492413228?text=Hola%20Zinguer%20Tech%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
-      <span>WhatsApp</span>
-    </a>
   </div>
-  <svg class="gota" viewBox="0 0 124 112" aria-hidden="true">
-    <defs><linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#4DB5EA"/><stop offset="1" stop-color="#1A86C7"/></linearGradient></defs>
-    <path fill="url(#agua)" d="M0 0H124V3C88 5 69 9 68 20C71 35 99 47 99 74A37 37 0 0 1 25 74C25 47 53 35 56 20C55 9 36 5 0 3Z"/><path fill="#fff" d="M40 50H84V62L59 84H85V97H39V85L64 63H40Z"/>
-  </svg>
 </header>
 
 <main>
   <section class="hero" id="inicio">
+    <picture class="hero-foto">
+      <source media="(max-width:560px)" srcset="img/portada-galpon-celular.jpg">
+      <img src="img/portada-galpon.jpg" alt="" fetchpriority="high">
+    </picture>
     <div class="wrap">
-      <span class="etiqueta">Impermeabilización y zinguería · Rafaela</span>
-      <h1>Soluciones para techos, <em>a medida</em> y sin goteras</h1>
-      <p>Canaletas, babetas, cubiertas metálicas y reparación de filtraciones para industrias, comercios y obras particulares en toda la región.</p>
+      <span class="etiqueta">Zinguería e impermeabilización · Rafaela y región</span>
+      <h1><span>Techos a medida </span><span>y <em>cero filtraciones</em>.</span></h1>
+      <p>Fabricación e instalación de canaletas, babetas y cubiertas metálicas para <b>industrias, comercios y viviendas</b>. Diagnóstico preciso y terminaciones garantizadas.</p>
       <a class="btn" href="https://wa.me/5493492413228?text=Hola%20Zinguer%20Tech%2C%20quiero%20solicitar%20una%20visita%20t%C3%A9cnica" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
-        Solicitar visita técnica por WhatsApp
+        Solicitar visita técnica
       </a>
-      <div class="datos">
-        <div><strong>Desde 2013</strong>Más de 13 años en techos</div>
-        <div><strong>A medida</strong>Plegados en nuestro taller</div>
-        <div><strong>Personal asegurado</strong>Póliza de accidentes personales</div>
-      </div>
+      <p class="confianza">Respondemos en el día · Presupuestos sin cargo en Rafaela</p>
     </div>
   </section>
 
@@ -460,7 +466,18 @@ footer a{color:#C9CDD4;text-decoration:none}
 </a>
 
 <script>
-(function(){var h=document.querySelector('header');function f(){h.classList.toggle('bajando',window.scrollY>60)}addEventListener('scroll',f,{passive:true});f()})();
+(function(){
+  // Menú desplegable del celular
+  var boton=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+  function abrir(si){menu.classList.toggle('abierto',si);boton.setAttribute('aria-expanded',si)}
+  boton.addEventListener('click',function(){abrir(!menu.classList.contains('abierto'))});
+  document.addEventListener('click',function(e){if(e.target.closest('nav.menu a')||!e.target.closest('header'))abrir(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('abierto')){abrir(false);boton.focus()}});
+
+  // El WhatsApp flotante aparece recién al dejar atrás la portada
+  var flotante=document.querySelector('.flotante');
+  new IntersectionObserver(function(c){flotante.classList.toggle('visible',!c[0].isIntersecting)},{rootMargin:'-40% 0px 0px 0px'}).observe(document.getElementById('inicio'));
+})();
 </script>
 </body>
 </html>
