@@ -75,6 +75,9 @@ section{padding:90px 0}
 .tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .tarjeta:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(24,26,31,.12)}
 .tarjeta img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.duo img,.grilla>.tarjeta:nth-child(n+4) .duo img{aspect-ratio:4/3}
+.tarjeta .cuerpo p+p{margin-top:8px}
 .collage{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:4/3}
 .collage img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;min-height:0}
 .collage img:first-child{grid-row:1 / 3}
@@ -237,10 +240,14 @@ footer a{color:#C9CDD4;text-decoration:none}
           </div>
         </article>
         <article class="tarjeta">
-          <img src="img/servicio-traslucidos.jpg" alt="Techo traslúcido sobre estructura metálica en un patio" loading="lazy" width="506" height="900">
+          <div class="duo">
+            <img src="img/servicio-traslucidos.jpg" alt="Techo traslúcido sobre estructura metálica en un patio" loading="lazy" width="506" height="900">
+            <img src="img/servicio-ventilacion.jpg" alt="Conducto de ventilación colocado sobre un techo de chapa" loading="lazy">
+          </div>
           <div class="cuerpo">
-            <h3>Techos traslúcidos e iluminación</h3>
-            <p>Colocación y recambio de chapas traslúcidas de fibra de vidrio y policarbonato para aprovechamiento de luz natural en galpones, talleres y viviendas. Sellado hermético de juntas, solapes y fijaciones.</p>
+            <h3>Accesorios para techos</h3>
+            <p><b>Traslúcidos y luz cenital.</b> Colocación y recambio de chapas traslúcidas de fibra de vidrio y policarbonato y claraboyas, para aprovechamiento de luz natural en galpones, talleres y viviendas. Sellado hermético de juntas, solapes y fijaciones.</p>
+            <p><b>Ventilación.</b> Colocación de conductos de ventilación tipo H y sombreretes en techos de chapa, con el encuentro entre el conducto y la chapa sellado para que no filtre.</p>
           </div>
         </article>
         <article class="tarjeta">
