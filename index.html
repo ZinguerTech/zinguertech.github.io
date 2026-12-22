@@ -94,7 +94,12 @@ section{padding:90px 0}
 .ficha li:first-child{border-top:0}
 .ficha b{color:var(--blanco);font-weight:700}
 .spec{display:inline-block;font-size:.75rem;font-weight:700;color:var(--celeste-claro);margin-left:6px;white-space:nowrap}
-.materiales{margin-top:34px;padding:22px 26px;border:1px dashed #3A3F48;border-radius:var(--radio);color:#AEB3BB;font-size:.93rem}
+.fijaciones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
+.fijaciones figure{position:relative;border-radius:var(--radio);overflow:hidden;border:1px solid #2E323A}
+.fijaciones img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.fijaciones figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:.78rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.9))}
+@media (max-width:720px){.fijaciones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.materiales{margin-top:18px;padding:22px 26px;border:1px dashed #3A3F48;border-radius:var(--radio);color:#AEB3BB;font-size:.93rem}
 .materiales b{color:var(--blanco)}
 .seguro{margin-top:26px;display:flex;align-items:center;gap:14px;background:var(--blanco);border:1px solid var(--linea);border-left:4px solid var(--naranja);border-radius:var(--radio);padding:18px 22px;color:var(--gris)}
 .seguro b{color:var(--texto)}
@@ -296,6 +301,12 @@ footer a{color:#C9CDD4;text-decoration:none}
             <li><b>Desagües enterrados y colectores suspendidos</b> <span class="spec">PVC 110 / 160</span><br>Desagües enterrados con cámaras de inspección y colectores suspendidos debajo de las canaletas.</li>
           </ul>
         </div>
+      </div>
+      <div class="fijaciones">
+        <figure><img src="img/mat-compriband.jpg" alt="Perfiles de compriband sobre chapa acanalada" loading="lazy"><figcaption>Compriband</figcaption></figure>
+        <figure><img src="img/mat-autoperforante.jpg" alt="Tornillo autoperforante sellado sobre chapa galvanizada" loading="lazy"><figcaption>Autoperforantes sellados</figcaption></figure>
+        <figure><img src="img/mat-tornillos-sellados.jpg" alt="Hilera de tornillos con sellado sobre la chapa" loading="lazy"><figcaption>Tornillos con sellado</figcaption></figure>
+        <figure><img src="img/mat-arandela.jpg" alt="Tornillo de techo con arandela de goma" loading="lazy"><figcaption>Arandelas de goma</figcaption></figure>
       </div>
       <p class="materiales"><b>Materiales que usamos:</b> chapa lisa galvanizada N°24 y N°22, chapa prepintada, Sika Flex A1, Sika tex, Recuplast techos y frentes, Elasticauch, membrana geotextil de 3,5 a 4,5 mm, Poximix, compriband, cortagotas de aluminio, tornillos autoperforantes y remaches. También proveemos plegados sin colocación.</p>
     </div>
