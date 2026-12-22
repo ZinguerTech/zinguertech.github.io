@@ -105,6 +105,10 @@ section{padding:90px 0}
 .par figcaption{position:absolute;top:12px;left:12px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:3px;background:rgba(24,26,31,.85);color:var(--blanco)}
 .par figure:last-child figcaption{background:var(--naranja)}
 .par.cuatro{grid-template-columns:repeat(4,1fr)}
+.par.cuatro img{aspect-ratio:3/4}
+.par.cuatro figure{display:flex;flex-direction:column}
+.par.cuatro figcaption{position:static;order:-1;border-radius:0;text-align:center;padding:7px 4px;background:#2E323A;letter-spacing:.08em}
+.par.cuatro figure:last-child figcaption{background:var(--naranja)}
 .pares:has(.cuatro){grid-template-columns:1fr 2fr}
 .caso-video{grid-column:2;grid-row:2;position:relative;margin:0}
 .texto-lado{grid-column:1;grid-row:2;align-self:center}
@@ -188,6 +192,7 @@ footer a{color:#C9CDD4;text-decoration:none}
   .pares,.pares:has(.cuatro){grid-template-columns:1fr}
   .caso-video,.texto-lado{grid-column:auto;grid-row:auto}
   .par.cuatro{grid-template-columns:1fr 1fr}
+  .par.cuatro img{aspect-ratio:3/4}
   .par img{aspect-ratio:4/3}
   .barra .btn span{display:none}
   .btn{width:100%;justify-content:center}
