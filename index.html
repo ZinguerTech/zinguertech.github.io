@@ -117,6 +117,13 @@ section{padding:90px 0}
 .tarjeta .cuerpo p+p{margin-top:8px}
 .tarjeta .h3-2{margin-top:16px}
 .tarjeta .nota{font-size:.82rem;color:var(--gris)}
+.obras{display:grid;grid-template-columns:3fr 2fr;gap:40px;align-items:center}
+.obras-fotos{gap:10px}
+.obras-fotos img,.obras-fotos figure img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radio)}
+.obras-fotos figure{margin:0}
+.obras-texto p{color:var(--gris);margin-top:8px}
+.obras-texto .nota{font-size:.85rem}
+@media (max-width:860px){.obras{grid-template-columns:1fr;gap:20px}}
 .duo figure{position:relative;margin:0}
 .duo figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:.75rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
 .collage{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:4/3}
@@ -298,6 +305,23 @@ footer a{color:#C9CDD4;text-decoration:none}
       <p class="intro">De chapa y de losa, con terminaciones prolijas y pensadas para durar.</p>
       <div class="grilla">
         <article class="tarjeta">
+          <img src="img/servicio-techos.jpg" alt="Cubierta de chapa terminada con aislación" loading="lazy" width="900" height="675">
+          <div class="cuerpo">
+            <h3>Techos de chapa</h3>
+            <p><b>Impermeabilización</b> con membrana líquida a base de poliuretano, de excelente calidad: sella filtraciones.</p>
+            <p><b>Aislación térmica proyectada</b> con membrana líquida y microesferas: reduce el calor interior.</p>
+            <p><b>Ajuste y recambio</b> de chapas, tornillos y arandelas, con tratamiento antióxido si hace falta.</p>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <img src="img/servicio-losa.jpg" alt="Terraza de losa impermeabilizada con membrana transitable roja" loading="lazy">
+          <div class="cuerpo">
+            <h3>Techos de losa y terrazas</h3>
+            <p><b>Membrana geotextil</b> de 3,5, 4 o 4,5 mm colocada con soplete, para cubiertas planas y terrazas transitables.</p>
+            <p><b>Membrana líquida</b> a base de poliuretano, de excelente calidad, para sellar filtraciones.</p>
+          </div>
+        </article>
+        <article class="tarjeta">
           <div class="collage">
             <img src="img/servicio-zingueria.jpg" alt="Colector ornamental y bajada pluvial de chapa plegada" loading="lazy" width="675" height="900">
             <img src="img/zing-canaleta-galeria.jpg" alt="Canaleta y colector en un alero" loading="lazy" width="900" height="675">
@@ -306,15 +330,6 @@ footer a{color:#C9CDD4;text-decoration:none}
           <div class="cuerpo">
             <h3>Zinguería a medida</h3>
             <p>Canaletas, babetas, cenefas, bajadas y cumbreras, todo hecho a medida en chapa galvanizada o prepintada.</p>
-          </div>
-        </article>
-        <article class="tarjeta">
-          <img src="img/servicio-techos.jpg" alt="Cubierta de chapa terminada con aislación" loading="lazy" width="900" height="675">
-          <div class="cuerpo">
-            <h3>Techos y cubiertas</h3>
-            <p><b>Impermeabilización</b> con membrana líquida a base de poliuretano, de excelente calidad: sella filtraciones.</p>
-            <p><b>Aislación térmica proyectada</b> con membrana líquida y microesferas: reduce el calor interior.</p>
-            <p><b>Ajuste y recambio</b> de chapas, tornillos y arandelas, con tratamiento antióxido si hace falta.</p>
           </div>
         </article>
         <article class="tarjeta">
@@ -329,17 +344,6 @@ footer a{color:#C9CDD4;text-decoration:none}
             <p>Colocación de extractores eólicos, conductos tipo H y sombreretes en techos de chapa.</p>
           </div>
         </article>
-        <article class="tarjeta">
-          <div class="duo">
-            <img src="img/obra-canaleta-galvanizada.jpg" alt="Casa con canaleta y bajadas de chapa galvanizada terminadas" loading="lazy" width="1200" height="675">
-            <figure><img src="img/seguridad-altura.jpg" style="object-position:34% 30%" alt="Imagen ilustrativa de trabajo en altura con casco, arnés y cuerda de seguridad" loading="lazy"></figure>
-          </div>
-          <div class="cuerpo">
-            <h3>Obras, equipo y seguridad</h3>
-            <p>Trabajo en altura prolijo y seguro, con personal asegurado, para empresas, instituciones y particulares.</p>
-            <p class="nota">Trabajo en altura con casco, arnés y cuerda de seguridad. La foto con arnés es ilustrativa.</p>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -350,6 +354,21 @@ footer a{color:#C9CDD4;text-decoration:none}
       <h2>Soluciones definitivas</h2>
       <p class="intro">Casos reales de nuestras obras: lo que encontramos al llegar y cómo quedó terminado.</p>
       <div class="casos">
+        <article class="caso ancho c3">
+          <div class="par">
+            <figure><img src="img/caso3-antes.jpg" alt="Encuentro entre la chapa y el muro mal sellado" loading="lazy"><figcaption>Antes</figcaption></figure>
+            <figure><img src="img/caso3-despues.jpg" alt="Babeta galvanizada nueva en el encuentro con el muro" loading="lazy"><figcaption>Después</figcaption></figure>
+          </div>
+          <div class="texto"><h3>Encuentro chapa y muro</h3><p>Un sellado viejo y quebrado era la entrada de agua. Lo reemplazamos por una babeta galvanizada plegada a medida.</p></div>
+        </article>
+        <article class="caso ancho losa">
+          <div class="par barras tres">
+            <figure><img src="img/caso4-antes.jpg" alt="Membrana despegada y rota sobre una losa" loading="lazy"><figcaption>Problema</figcaption></figure>
+            <figure><img src="img/caso4-colocacion.jpg" alt="Colocación de membrana geotextil con soplete" loading="lazy"><figcaption>Colocación</figcaption></figure>
+            <figure><img src="img/caso4-terminado.jpg" alt="Terraza transitable terminada con membrana geotextil" loading="lazy"><figcaption>Terminado</figcaption></figure>
+          </div>
+          <div class="texto"><h3>Losa con la membrana despegada</h3><p>Una membrana vieja, rota y despegada deja entrar la humedad. Retiramos lo dañado y colocamos membrana geotextil de 3,5 a 4,5 mm con soplete, para cubiertas planas, techos o terrazas transitables.</p></div>
+        </article>
         <article class="caso doble">
           <div class="pares">
           <div class="par">
@@ -366,24 +385,26 @@ footer a{color:#C9CDD4;text-decoration:none}
           <div class="texto texto-lado"><h3>Grietas y fisuras en muros</h3><p>El agua entraba por las grietas y fisuras del muro y de la carga. Las abrimos, limpiamos y sellamos con masilla elástica, y después impermeabilizamos el muro completo para cortar el ingreso de humedad.</p></div>
           </div>
         </article>
-        <article class="caso ancho c3">
-          <div class="par">
-            <figure><img src="img/caso3-antes.jpg" alt="Encuentro entre la chapa y el muro mal sellado" loading="lazy"><figcaption>Antes</figcaption></figure>
-            <figure><img src="img/caso3-despues.jpg" alt="Babeta galvanizada nueva en el encuentro con el muro" loading="lazy"><figcaption>Después</figcaption></figure>
-          </div>
-          <div class="texto"><h3>Encuentro chapa y muro</h3><p>Un sellado viejo y quebrado era la entrada de agua. Lo reemplazamos por una babeta galvanizada plegada a medida.</p></div>
-        </article>
-        <article class="caso ancho losa">
-          <div class="par barras tres">
-            <figure><img src="img/caso4-antes.jpg" alt="Membrana despegada y rota sobre una losa" loading="lazy"><figcaption>Problema</figcaption></figure>
-            <figure><img src="img/caso4-colocacion.jpg" alt="Colocación de membrana geotextil con soplete" loading="lazy"><figcaption>Colocación</figcaption></figure>
-            <figure><img src="img/caso4-terminado.jpg" alt="Terraza transitable terminada con membrana geotextil" loading="lazy"><figcaption>Terminado</figcaption></figure>
-          </div>
-          <div class="texto"><h3>Losa con la membrana despegada</h3><p>Una membrana vieja, rota y despegada deja entrar la humedad. Retiramos lo dañado y colocamos membrana geotextil de 3,5 a 4,5 mm con soplete, para cubiertas planas, techos o terrazas transitables.</p></div>
-        </article>
       </div>
     </div>
   </section>
+
+  <section class="claro" id="obras">
+    <div class="wrap obras">
+      <div class="duo obras-fotos">
+            <img src="img/obra-canaleta-galvanizada.jpg" alt="Casa con canaleta y bajadas de chapa galvanizada terminadas" loading="lazy" width="1200" height="675">
+            <figure><img src="img/seguridad-altura.jpg" style="object-position:34% 30%" alt="Imagen ilustrativa de trabajo en altura con casco, arnés y cuerda de seguridad" loading="lazy"></figure>
+          </div>
+      <div class="obras-texto">
+        <span class="etiqueta">Obras</span>
+        <h2>Equipo y seguridad</h2>
+            
+            <p>Trabajo en altura prolijo y seguro, con personal asegurado, para empresas, instituciones y particulares.</p>
+            <p class="nota">Trabajo en altura con casco, arnés y cuerda de seguridad. La foto con arnés es ilustrativa.</p>
+          </div>
+    </div>
+  </section>
+
 
   <section class="oscuro" id="detalle-tecnico">
     <div class="wrap">
@@ -392,13 +413,14 @@ footer a{color:#C9CDD4;text-decoration:none}
       <p class="intro">Medidas, materiales y procedimientos reales de nuestras obras, para que sepas exactamente qué se coloca.</p>
       <div class="tecnico">
         <div class="ficha">
-          <h3>Zinguería a medida</h3>
+          <h3>Techos de chapa y ventilación</h3>
           <ul>
-            <li><b>Babetas</b> <span class="spec">desarrollo 300 a 600 o a medida</span><br>Unen el muro o la carga con la chapa. Atornilladas a la pared, remachadas a la chapa y selladas con Sika Flex A1. También doble babeta para proteger el sellador.</li>
-            <li><b>Cenefas</b> <span class="spec">desarrollo 300 a 600 o a medida</span><br>Abrazan el canalón, atornilladas y con los solapes sellados. Ajustamos cenefas existentes.</li>
-            <li><b>Canaletas externas</b> <span class="spec">desarrollo 400 a 600</span><br>Sistema colgado sin ménsulas, con tapas, boca de desagüe y pendiente hacia la bajada.</li>
-            <li><b>Canaletas internas</b> <span class="spec">chapa N°22 · 600 u 800</span><br>Con cachimbo colector, compriband y salidas de emergencia.</li>
-            <li><b>Bajadas pluviales</b> <span class="spec">8x10, 10x12 o 15x15 cm</span><br>Rectangulares, con codo y contracodo.</li>
+            <li><b>Ajuste del techo</b><br>Tornillos nuevos, sellado de solapes, cortagotas y membrana base caucho.</li>
+            <li><b>Aislación térmica proyectada</b><br>Membrana líquida con microesferas: reduce el calor interior y sella filtraciones.</li>
+            <li><b>Tratamiento antióxido</b><br>Fosfatizante y 3 manos de convertidor de óxido.</li>
+            <li><b>Recambio</b><br>Chapas, tornillos, arandelas y compriband.</li>
+            <li><b>Ventilación y luz</b><br>Extractores eólicos de 6", sombreros tipo H, claraboyas y techos traslúcidos.</li>
+            <li><b>Desagües enterrados y colectores suspendidos</b> <span class="spec">PVC 110 / 160</span><br>Desagües enterrados con cámaras de inspección y colectores suspendidos debajo de las canaletas.</li>
           </ul>
         </div>
         <div class="ficha">
@@ -412,14 +434,13 @@ footer a{color:#C9CDD4;text-decoration:none}
           </ul>
         </div>
         <div class="ficha">
-          <h3>Techos de chapa y ventilación</h3>
+          <h3>Zinguería a medida</h3>
           <ul>
-            <li><b>Ajuste del techo</b><br>Tornillos nuevos, sellado de solapes, cortagotas y membrana base caucho.</li>
-            <li><b>Aislación térmica proyectada</b><br>Membrana líquida con microesferas: reduce el calor interior y sella filtraciones.</li>
-            <li><b>Tratamiento antióxido</b><br>Fosfatizante y 3 manos de convertidor de óxido.</li>
-            <li><b>Recambio</b><br>Chapas, tornillos, arandelas y compriband.</li>
-            <li><b>Ventilación y luz</b><br>Extractores eólicos de 6", sombreros tipo H, claraboyas y techos traslúcidos.</li>
-            <li><b>Desagües enterrados y colectores suspendidos</b> <span class="spec">PVC 110 / 160</span><br>Desagües enterrados con cámaras de inspección y colectores suspendidos debajo de las canaletas.</li>
+            <li><b>Babetas</b> <span class="spec">desarrollo 300 a 600 o a medida</span><br>Unen el muro o la carga con la chapa. Atornilladas a la pared, remachadas a la chapa y selladas con Sika Flex A1. También doble babeta para proteger el sellador.</li>
+            <li><b>Cenefas</b> <span class="spec">desarrollo 300 a 600 o a medida</span><br>Abrazan el canalón, atornilladas y con los solapes sellados. Ajustamos cenefas existentes.</li>
+            <li><b>Canaletas externas</b> <span class="spec">desarrollo 400 a 600</span><br>Sistema colgado sin ménsulas, con tapas, boca de desagüe y pendiente hacia la bajada.</li>
+            <li><b>Canaletas internas</b> <span class="spec">chapa N°22 · 600 u 800</span><br>Con cachimbo colector, compriband y salidas de emergencia.</li>
+            <li><b>Bajadas pluviales</b> <span class="spec">8x10, 10x12 o 15x15 cm</span><br>Rectangulares, con codo y contracodo.</li>
           </ul>
         </div>
       </div>
