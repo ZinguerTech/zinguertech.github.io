@@ -123,6 +123,7 @@ section{padding:90px 0}
 .obras-fotos figure{margin:0}
 .obras-texto p{color:var(--gris);margin-top:8px}
 .obras-texto .nota{font-size:.85rem}
+.caso .texto .nota{font-size:.82rem;opacity:.7;margin-top:6px}
 @media (max-width:860px){.obras{grid-template-columns:1fr;gap:20px}}
 .duo figure{position:relative;margin:0}
 .duo figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:.75rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
@@ -145,7 +146,8 @@ section{padding:90px 0}
 .par{display:grid;grid-template-columns:1fr 1fr}
 .caso.doble{grid-column:1 / -1}
 .caso.ancho{grid-column:1 / -1}
-.caso.c3 .par img{aspect-ratio:16/9}
+.caso.c3 .par.barras img{aspect-ratio:1/1}
+.caso.c3 .par.barras figure:first-child img{object-position:70% 50%}
 .caso.losa .par.barras img{aspect-ratio:4/3}
 .pares{display:grid;grid-template-columns:1fr 1fr;gap:3px}
 .par figure{position:relative}
@@ -230,7 +232,7 @@ footer a{color:#C9CDD4;text-decoration:none}
   .par.cuatro{grid-template-columns:1fr 1fr}
   .par.tres{grid-template-columns:1fr 1fr}
   .caso.losa .par.tres figure:last-child{grid-column:1 / -1}
-  .caso.c3 .par img{aspect-ratio:4/3}
+  .caso.c3 .par.barras img{aspect-ratio:1/1}
   .par.barras img{aspect-ratio:3/4}
   .par.cuatro img{aspect-ratio:3/4}
   .par img{aspect-ratio:4/3}
@@ -361,6 +363,13 @@ footer a{color:#C9CDD4;text-decoration:none}
       <h2>Soluciones definitivas</h2>
       <p class="intro">Casos reales de nuestras obras: lo que encontramos al llegar y cómo quedó terminado.</p>
       <div class="casos">
+        <article class="caso ancho c3">
+          <div class="par barras">
+            <figure><img src="img/caso3-problema.jpg" alt="Encuentro entre chapa y muro sellado con membrana líquida" loading="lazy"><figcaption>Problema</figcaption></figure>
+            <figure><img src="img/caso3-solucion.jpg" alt="Babeta de chapa galvanizada en el encuentro con el muro" loading="lazy"><figcaption>Solución</figcaption></figure>
+          </div>
+          <div class="texto"><h3>Encuentro chapa y muro</h3><p>En el encuentro entre chapa y muro, el sellado con membrana líquida es provisorio. La babeta de chapa, amurada y sellada, es la solución definitiva.</p></div>
+        </article>
         <article class="caso ancho losa">
           <div class="par barras tres">
             <figure><img src="img/caso4-antes.jpg" alt="Membrana despegada y rota sobre una losa" loading="lazy"><figcaption>Problema</figcaption></figure>
