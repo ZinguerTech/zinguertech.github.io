@@ -103,8 +103,8 @@ section{padding:90px 0}
 .par img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .par figcaption{position:absolute;top:12px;left:12px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:3px;background:rgba(24,26,31,.85);color:var(--blanco)}
 .par figure:last-child figcaption{background:var(--naranja)}
-.par.tres{grid-template-columns:1fr 1fr 1fr}
-.pares:has(.tres){grid-template-columns:1fr 1.5fr}
+.par.cuatro{grid-template-columns:repeat(4,1fr)}
+.pares:has(.cuatro){grid-template-columns:1fr 2fr}
 .caso .texto{padding:20px 22px 24px}
 .caso h3{font-size:1rem;margin-bottom:6px}
 .caso p{color:#AEB3BB;font-size:.93rem}
@@ -180,7 +180,8 @@ footer a{color:#C9CDD4;text-decoration:none}
 @media (max-width:520px){
   .grilla{grid-template-columns:1fr}
   .par{grid-template-columns:1fr}
-  .pares{grid-template-columns:1fr}
+  .pares,.pares:has(.cuatro){grid-template-columns:1fr}
+  .par.cuatro{grid-template-columns:1fr 1fr}
   .par img{aspect-ratio:4/3}
   .barra .btn span{display:none}
   .btn{width:100%;justify-content:center}
@@ -317,8 +318,9 @@ footer a{color:#C9CDD4;text-decoration:none}
             <figure><img src="img/caso1-antes.jpg" alt="Grietas en un muro por donde entraba el agua" loading="lazy"><figcaption>Antes</figcaption></figure>
             <figure><img src="img/caso1-despues.jpg" alt="Muro con las grietas selladas e impermeabilizado" loading="lazy"><figcaption>Después</figcaption></figure>
           </div>
-          <div class="par tres">
+          <div class="par cuatro">
             <figure><img src="img/caso2-antes.jpg" alt="Fisuras abiertas en la carga de un muro" loading="lazy"><figcaption>Antes</figcaption></figure>
+            <figure><img src="img/caso2-antes2.jpg" alt="Carga agrietada sobre la chapa antes de la reparación" loading="lazy"><figcaption>Antes</figcaption></figure>
             <figure><img src="img/caso2-despues.jpg" alt="Proceso de sellado de las fisuras de la carga" loading="lazy"><figcaption>Proceso de sellado</figcaption></figure>
             <figure><img src="img/caso2-final.jpg" alt="Carga del muro terminada con las fisuras selladas" loading="lazy"><figcaption>Después</figcaption></figure>
           </div>
