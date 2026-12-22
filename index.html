@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zinguer Tech | Zinguería, techos y filtraciones en Rafaela</title>
-<meta name="claude:search" content="Landing page de una empresa de zinguería y techos con portada oscura, tarjetas de servicios, galería de antes y después y botón de WhatsApp. Estilo técnico industrial en grafito y naranja. Sitio web de una sola página para un negocio de techos.">
+<meta name="claude:search" content="Landing page de una empresa de zinguería y techos con portada oscura, tarjetas de servicios, galería de antes y después y botón de WhatsApp. Estilo técnico industrial en grafito y celeste. Sitio web de una sola página para un negocio de techos.">
 <meta name="description" content="Zinguería a medida, techos y cubiertas metálicas, y reparación de filtraciones en Rafaela y la región. Pedí tu visita técnica por WhatsApp.">
 <meta property="og:title" content="Zinguer Tech | Zinguería y techos en Rafaela">
 <meta property="og:description" content="Zinguería e impermeabilización desde 2013. Canaletas, babetas, techos de chapa y reparación de goteras para industrias, comercios y casas de Rafaela y la región.">
@@ -14,239 +14,251 @@
 <link rel="preload" href="fonts/archivo-condensada.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 <style>
+/* Hallmark · redesign: full · theme: brand (Zinguer Tech) · genre: editorial · hero: Poster · copy: verbatim */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, las fotos vienen en muchas proporciones; cada servicio usa la composición que su foto admite */
 @font-face{font-family:"Archivo Condensada";src:url("fonts/archivo-condensada.woff2") format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Archivo";src:url("fonts/archivo-texto.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --grafito:#181A1F; --grafito-2:#22252C; --acero:#F4F5F7; --linea:#D9DCE1;
-  --naranja:#1A86C7; --naranja-osc:#136DA3; --celeste-claro:#4DB5EA; --texto:#1F2329; --gris:#5C6370; --blanco:#fff;
-  --radio:6px; --max:1180px;
+  --grafito:#181A1F; --grafito-barra:#1A1C21; --linea-oscura:#363B45; --negro-foto:#0E1014;
+  --acero:#F0F2F5; --blanco:#FDFEFF; --linea:#CDD2D9;
+  --celeste:#1A86C7; --celeste-boton:#1778B3; --celeste-osc:#136DA3; --celeste-claro:#4DB5EA;
+  --texto:#1F2329; --gris:#505763; --gris-claro:#BEC4CD; --claro:#E2E5E9; --whatsapp:#25D366;
+  --velo-1:rgba(18,20,25,.93); --velo-2:rgba(18,20,25,.84); --velo-3:rgba(18,20,25,.6); --velo-4:rgba(18,20,25,.2);
+  --sombra:0 6px 16px rgba(14,16,20,.3);
+  --titular:"Archivo Condensada","Arial Narrow",Arial,sans-serif;
+  --cuerpo:"Archivo","Segoe UI",Roboto,Arial,sans-serif;
+  --t-chico:.94rem; --t-base:1.0625rem; --t-guia:1.2rem; --t-item:1.5rem; --t-seccion:clamp(2.1rem,1.35rem + 3.1vw,3.6rem);
+  --space-xs:8px; --space-sm:12px; --space-md:16px; --space-lg:24px; --space-xl:40px; --space-2xl:64px; --space-3xl:96px; --space-4xl:128px;
+  --radio:4px; --max:1240px; --margen:20px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{font-family:"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--texto);background:var(--acero);line-height:1.6;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:clip}
+body{font:400 var(--t-base)/1.6 var(--cuerpo);color:var(--texto);background:var(--blanco);overflow-x:clip;font-synthesis:none;-webkit-font-smoothing:antialiased}
+img,video{display:block;width:100%;height:auto}
 a{color:inherit}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;line-height:1.1;letter-spacing:-.01em;text-transform:uppercase}
-h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:14px}
-.etiqueta{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--naranja);margin-bottom:10px}
-.intro{color:var(--gris);max-width:640px;font-size:1.05rem;margin-bottom:40px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--naranja);color:var(--blanco);font-weight:800;text-decoration:none;padding:15px 24px;border-radius:var(--radio);text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;transition:background .2s,transform .2s}
-.btn:hover{background:var(--naranja-osc);transform:translateY(-1px)}
-.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
-.btn-sm{padding:10px 16px;font-size:.82rem}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:3px}
+header :focus-visible,.hero :focus-visible,.oscuro :focus-visible,.cta :focus-visible,footer :focus-visible{outline-color:var(--blanco)}
+.wrap{max-width:calc(var(--max) + 2 * var(--margen));margin-inline:auto;padding-inline:var(--margen)}
+h1,h2{font-family:var(--titular);font-weight:900;text-transform:uppercase;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h2{font-size:var(--t-seccion);line-height:1.02;letter-spacing:-.005em;max-width:20ch}
+h3{font-size:var(--t-item);font-weight:750;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+.guia{font-size:var(--t-guia);line-height:1.5;color:var(--gris);max-width:58ch}
+.guia b{color:var(--texto)}
+.nota{font-size:var(--t-chico);color:var(--gris)}
+figcaption{font-size:var(--t-chico);font-weight:600;line-height:1.35;padding-top:var(--space-xs)}
+.foto{border-radius:var(--radio);object-fit:cover}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-sm);min-height:56px;padding:var(--space-sm) var(--space-lg);border-radius:var(--radio);background:var(--celeste-boton);color:var(--blanco);font-weight:700;font-size:var(--t-base);line-height:1.25;text-decoration:none;transition:background-color .12s ease-out}
+.btn:hover,.btn:active{background:var(--celeste-osc)}
+.btn svg{width:24px;height:24px;fill:currentColor;flex:none}
 
 /* Barra superior */
-header{position:sticky;top:0;z-index:50;background:#1A1C21;border-bottom:1px solid #2E323A}
+header{position:sticky;top:0;z-index:50;background:var(--grafito-barra);border-bottom:1px solid var(--linea-oscura)}
 .barra{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;color:var(--blanco);text-decoration:none;font-family:"Archivo Condensada","Arial Narrow",Arial,sans-serif;font-weight:900;font-size:1.45rem;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:var(--space-sm);color:var(--blanco);text-decoration:none;font-family:var(--titular);font-weight:900;font-size:1.45rem;line-height:1;letter-spacing:.02em;white-space:nowrap}
 .logo img{width:29px;height:37px}
-.menu-btn{display:none;width:48px;height:48px;margin-right:-12px;align-items:center;justify-content:center;background:none;border:0;border-radius:var(--radio);color:var(--blanco);cursor:pointer}
+.menu-btn{display:none;width:48px;height:48px;margin-right:calc(-1 * var(--space-sm));align-items:center;justify-content:center;background:none;border:0;border-radius:var(--radio);color:var(--blanco);cursor:pointer}
 .menu-btn svg{width:28px;height:28px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
 .menu-btn .cerrar,.menu-btn[aria-expanded="true"] .abrir{display:none}
 .menu-btn[aria-expanded="true"] .cerrar{display:block}
-nav.menu{display:flex;gap:28px;white-space:nowrap}
-nav.menu a{color:#C9CDD4;text-decoration:none;font-size:.92rem;font-weight:600}
+nav.menu{display:flex;gap:var(--space-lg);white-space:nowrap}
+nav.menu a{color:var(--gris-claro);text-decoration:none;font-size:1rem;font-weight:600;padding-block:var(--space-sm)}
 nav.menu a:hover{color:var(--blanco)}
-.logo:focus-visible,.menu-btn:focus-visible,nav.menu a:focus-visible,.hero .btn:focus-visible{outline:3px solid var(--celeste-claro);outline-offset:3px}
-@media (max-width:860px){
-  .js .menu-btn{display:flex}
-  .js nav.menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 20px 14px;background:#1A1C21;border-bottom:1px solid #2E323A;box-shadow:0 18px 30px rgba(0,0,0,.35);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
-  .js nav.menu.abierto{visibility:visible;opacity:1;transform:none}
-  .js nav.menu a{padding:15px 0;font-size:1.05rem;color:var(--blanco);border-top:1px solid #2E323A}
-  .js nav.menu a:first-child{border-top:0}
-}
 
-/* Portada (primero celular) */
-.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-start;min-height:min(calc(100vh - 65px),720px);min-height:min(calc(100svh - 65px),720px);padding:0;color:var(--blanco);background:var(--grafito)}
+/* Portada */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-start;min-height:min(calc(100svh - 65px),720px);color:var(--blanco);background:var(--grafito)}
 .hero-foto{position:absolute;inset:0;z-index:-2}
-.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,20,25,.78) 0%,rgba(18,20,25,.84) 30%,rgba(18,20,25,.8) 62%,rgba(18,20,25,.25) 100%)}
-.hero .wrap{width:100%;padding-top:40px;padding-bottom:56px}
-.hero .etiqueta{display:block;font-family:"Archivo Condensada","Arial Narrow",Arial,sans-serif;font-size:clamp(.66rem,3.1vw,.95rem);font-weight:700;letter-spacing:.1em;line-height:1.4;text-wrap:balance;margin-bottom:16px;color:var(--celeste-claro)}
-.hero h1{font-family:"Archivo Condensada","Arial Narrow",Arial,sans-serif;font-weight:900;font-size:clamp(1.5rem,8.6vw,4.75rem);line-height:1.02;letter-spacing:-.005em;word-spacing:.06em;margin-bottom:20px}
+.hero-foto img{height:100%;object-fit:cover;object-position:50% 100%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--velo-2) 0%,var(--velo-2) 58%,var(--velo-4) 100%)}
+.hero .wrap{width:100%;padding-block:var(--space-xl)}
+.hero h1{font-size:clamp(1.5rem,8.6vw,5.25rem);line-height:1.02;letter-spacing:-.005em;word-spacing:.06em;margin-bottom:var(--space-md)}
 .hero h1 span{display:block}
-.hero h1 em{font-style:normal;color:var(--celeste-claro);white-space:nowrap}
-.hero p{font-size:clamp(.9rem,3.9vw,1.06rem);line-height:1.55;color:#E2E5E9;max-width:580px;margin-bottom:28px}
-.hero p b{color:var(--blanco);font-weight:700}
-.hero .btn{width:100%;justify-content:center;min-height:58px;padding:16px 12px;border-radius:12px;background:#1778B3;font-size:clamp(.88rem,4vw,1rem)}
-.hero .btn:hover{background:var(--naranja-osc)}
-.hero .btn svg{width:24px;height:24px}
-.hero .confianza{font-family:"Archivo Condensada","Arial Narrow",Arial,sans-serif;font-weight:600;font-size:clamp(.8rem,3.5vw,.95rem);letter-spacing:.01em;line-height:1.5;color:#E2E5E9;text-align:center;text-wrap:balance;margin:14px 0 0}
-@media (min-width:561px){
-  .hero{align-items:center}
-  .hero::before{background:linear-gradient(95deg,rgba(18,20,25,.92) 0%,rgba(18,20,25,.84) 55%,rgba(18,20,25,.6) 100%)}
-  .hero-foto img{object-position:75% 75%}
-  .hero .btn{width:auto;padding:18px 32px}
-  .hero .confianza{text-align:left}
-}
-@media (min-width:861px){
-  .hero::before{background:linear-gradient(95deg,rgba(18,20,25,.93) 0%,rgba(18,20,25,.85) 45%,rgba(18,20,25,.35) 100%)}
-  .hero p{font-size:1.2rem}
-  .hero .confianza{font-size:1.02rem}
-}
+.hero .guia{color:var(--claro);max-width:54ch;font-size:clamp(1rem,.9rem + .5vw,1.2rem);margin-bottom:var(--space-lg)}
+.hero .guia b{color:var(--blanco)}
+.hero .btn{width:100%;min-height:58px}
+.confianza{margin-top:var(--space-md);font-weight:600;font-size:var(--t-chico);color:var(--claro)}
 
 /* Secciones */
-section{padding:90px 0}
-.claro{background:var(--acero)}
+section{padding-block:var(--space-2xl)}
+section.hero{padding-block:0}
+.acero{background:var(--acero)}
 .oscuro{background:var(--grafito);color:var(--blanco)}
-.oscuro .intro{color:#AEB3BB}
-.humedad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:32px}
-.humedad figure{position:relative;border-radius:var(--radio);overflow:hidden}
-.humedad img{width:100%;aspect-ratio:3/5;object-fit:cover}
-.humedad figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:.85rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
-.humedad .ancha{grid-column:span 2}
-.humedad .ancha img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:center 100%}
-@media (max-width:720px){.humedad img{aspect-ratio:3/4}.humedad{grid-template-columns:repeat(2,minmax(0,1fr))}.humedad .ancha{grid-column:1 / -1}.humedad .ancha img{position:static;height:auto;aspect-ratio:1/1}}
-.blanco{background:#fff}
-.mant{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px}
-.mant figure{position:relative;border-radius:var(--radio);overflow:hidden;margin:0}
-.mant img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.mant figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:.85rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
-.mant-texto{max-width:900px;margin-top:20px;color:var(--gris);font-size:1.02rem}
-.mant-texto p+p{margin-top:10px}
-.mant-texto b{color:var(--texto)}
-.oscuro .etiqueta{color:var(--celeste-claro)}
+.oscuro .guia,.oscuro .nota,.oscuro p{color:var(--gris-claro)}
+.oscuro b{color:var(--blanco)}
+.cabeza{display:grid;gap:var(--space-md);margin-bottom:var(--space-xl)}
+
+/* Goteras y humedad */
+.humedad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg) var(--space-sm);margin-bottom:var(--space-xl)}
+.humedad .ancha{grid-column:1 / -1}
+.humedad img{aspect-ratio:4/3}
+.humedad .ancha img{aspect-ratio:1/1;object-position:50% 100%}
+
+/* Mantenimiento */
+.mant{display:grid;gap:var(--space-xl)}
+.mant-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm)}
+.mant-fotos img{aspect-ratio:3/4}
+.mant-texto h2{margin-bottom:var(--space-lg)}
+.mant-texto p+p{margin-top:var(--space-md)}
 
 /* Servicios */
-.grilla{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
-.tarjeta:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(24,26,31,.12)}
-.tarjeta img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.duo img{aspect-ratio:2/3}
-.duo.con-ancha .ancha{grid-column:1 / -1;aspect-ratio:4/3}
-.duo.trio{grid-template-columns:repeat(3,1fr)}
-.duo.trio img{aspect-ratio:2/5}
-.duo.trio img:nth-child(2){object-position:0 50%}
-.tarjeta .cuerpo p+p{margin-top:8px}
-.tarjeta .h3-2{margin-top:16px}
-.tarjeta .nota{font-size:.82rem;color:var(--gris)}
-.obras{display:grid;grid-template-columns:3fr 2fr;gap:40px;align-items:center}
-.obras-fotos{gap:10px}
-.obras-fotos img,.obras-fotos figure img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radio)}
-.obras-fotos figure{margin:0}
-.obras-texto p{color:var(--gris);margin-top:8px}
-.obras-texto .nota{font-size:.85rem}
-.caso .texto .nota{font-size:.82rem;opacity:.7;margin-top:6px}
-@media (max-width:860px){.obras{grid-template-columns:1fr;gap:20px}}
-.duo figure{position:relative;margin:0}
-.duo figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:.75rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
-.collage{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:4/3}
-.collage img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;min-height:0}
-.collage4{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.collage4 img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
-.collage4 .grande{grid-column:1 / -1;aspect-ratio:2/1;object-position:center 35%}
-.collage4 .det{margin-top:3px}
-@media (max-width:520px){.collage4 img{aspect-ratio:2/3}.collage4 .grande{aspect-ratio:16/10}}
-.collage figure{position:relative;margin:0;min-height:0}
-.collage figure:first-child{grid-row:1 / 3}
-.collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:.68rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.85))}
-.tarjeta .cuerpo{padding:22px 22px 26px;border-top:4px solid var(--naranja);flex:1}
-.tarjeta.ancha{grid-column:1 / -1}
-@media (min-width:721px){.tarjeta.ancha .duo.con-ancha{grid-template-columns:2fr 1fr 1fr}.tarjeta.ancha .duo.con-ancha img,.tarjeta.ancha .duo.con-ancha .ancha{grid-column:auto;aspect-ratio:auto;height:400px;width:100%;object-fit:cover}}
-.tarjeta h3{font-size:1.08rem;margin-bottom:10px}
-.tarjeta p{color:var(--gris);font-size:.95rem}
+.servicio{display:grid;gap:var(--space-lg)}
+.wrap>.servicio,.wrap>.luz-vent{margin-top:var(--space-2xl)}
+.pareja{display:grid;gap:var(--space-2xl) var(--space-lg)}
+.servicio .dice{max-width:58ch}
+.servicio h3{margin-bottom:var(--space-sm)}
+.servicio p+p{margin-top:var(--space-sm)}
+.pareja .servicio{align-content:start}
+.pareja .foto{aspect-ratio:3/2}
+.tejas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xs)}
+.tejas img{aspect-ratio:2/5}
+.tejas img:nth-child(2){object-position:0 50%}
+.zing-grande{aspect-ratio:4/3}
+.tira{display:flex;gap:var(--space-sm);overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1 * var(--margen));padding-inline:var(--margen);scroll-padding-inline:var(--margen);padding-bottom:var(--space-sm)}
+.tira img{flex:0 0 42%;min-width:0;aspect-ratio:3/4;scroll-snap-align:start}
+.luz{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-xs)}
+.luz .foto{aspect-ratio:4/3}
+.luz .foto+.foto,.vent .foto{aspect-ratio:4/3;object-position:50% 60%}
 
 /* Antes y después */
-.casos{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-.caso{background:var(--grafito-2);border:1px solid #2E323A;border-radius:var(--radio);overflow:hidden}
-.par{display:grid;grid-template-columns:1fr 1fr}
-.caso.doble{grid-column:1 / -1}
-.caso.ancho{grid-column:1 / -1}
-.caso.c3 .par.barras img{aspect-ratio:4/3}
-.caso.c3 .par.barras figure:last-child img{object-position:0 50%}
-.caso.losa .par.barras img{aspect-ratio:4/3}
-.pares{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.par figure{position:relative}
-.par img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.par figcaption{position:absolute;top:12px;left:12px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:3px;background:rgba(24,26,31,.85);color:var(--blanco)}
-.par figure:last-child figcaption{background:var(--naranja)}
-.par.cuatro{grid-template-columns:repeat(4,1fr)}
-.par.tres{grid-template-columns:repeat(3,1fr)}
-.par.barras img{aspect-ratio:3/4}
-.par.barras figure{display:flex;flex-direction:column}
-.par.barras figcaption{position:static;order:-1;border-radius:0;text-align:center;padding:7px 4px;background:#2E323A;letter-spacing:.08em}
-.par.barras figure:last-child figcaption{background:var(--naranja)}
-.par.cuatro img{aspect-ratio:3/4}
-.par.cuatro figure{display:flex;flex-direction:column}
-.par.cuatro figcaption{position:static;order:-1;border-radius:0;text-align:center;padding:7px 4px;background:#2E323A;letter-spacing:.08em}
-.par.cuatro figure:last-child figcaption{background:var(--naranja)}
-.pares:has(.cuatro){grid-template-columns:1fr 2fr}
-.caso-video{grid-column:2;grid-row:2;position:relative;margin:0}
-.texto-lado{grid-column:1;grid-row:2;align-self:center}
-.caso-video video{display:block;width:100%;aspect-ratio:848/380;object-fit:cover;background:#000}
-.caso-video figcaption{position:absolute;top:12px;left:12px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:3px;background:var(--naranja);color:var(--blanco)}
-.caso .texto{padding:20px 22px 24px}
-.caso h3{font-size:1rem;margin-bottom:6px}
-.caso p{color:#AEB3BB;font-size:.93rem}
+.caso+.caso{margin-top:var(--space-2xl);padding-top:var(--space-2xl);border-top:1px solid var(--linea-oscura)}
+.caso{display:grid;gap:var(--space-lg)}
+.caso h3{margin-bottom:var(--space-sm)}
+.caso .dice{max-width:60ch}
+.caso .nota{margin-top:var(--space-sm)}
+.par{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-md) var(--space-xs)}
+.par img{aspect-ratio:16/10}
+.par figcaption{font-size:var(--t-base);font-weight:700;color:var(--gris-claro)}
+.par .listo figcaption{color:var(--celeste-claro)}
+.par.dos-cel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.par.dos-cel img{aspect-ratio:3/4}
+.losa .par,.par.grietas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.losa .par figure:nth-child(1){grid-column:1 / -1}
+.losa .par figure:nth-child(1) img{aspect-ratio:16/9}
+.losa .par figure:nth-child(n+2) img{aspect-ratio:1/1}
+.par.grietas img{aspect-ratio:3/4}
+.recorrido video{border-radius:var(--radio);aspect-ratio:848/380;object-fit:cover;background:var(--negro-foto)}
+
+/* Obras */
+.obras{display:grid;gap:var(--space-xl)}
+.obras-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm)}
+.obras-fotos img{aspect-ratio:1/1}
+.obras-texto h2{margin-bottom:var(--space-md)}
+.obras-texto .nota{margin-top:var(--space-md)}
 
 /* Detalle técnico */
-.tecnico{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.ficha{background:var(--grafito-2);border:1px solid #2E323A;border-radius:var(--radio);padding:26px}
-.ficha h3{font-size:1rem;margin-bottom:12px;color:var(--blanco)}
-.ficha ul{list-style:none}
-.ficha li{padding:9px 0;border-top:1px solid #2E323A;color:#C3C8CF;font-size:.93rem}
-.ficha li:first-child{border-top:0}
-.ficha b{color:var(--blanco);font-weight:700}
-.spec{display:inline-block;font-size:.75rem;font-weight:700;color:var(--celeste-claro);margin-left:6px;white-space:nowrap}
-.fijaciones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
-.fijaciones figure{position:relative;border-radius:var(--radio);overflow:hidden;border:1px solid #2E323A}
-.fijaciones img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.fijaciones figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:.78rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(24,26,31,.9))}
-@media (max-width:720px){.fijaciones{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.materiales{margin-top:18px;padding:22px 26px;border:1px dashed #3A3F48;border-radius:var(--radio);color:#AEB3BB;font-size:.93rem}
-.materiales b{color:var(--blanco)}
-.seguro{margin-top:26px;display:flex;align-items:center;gap:14px;background:var(--blanco);border:1px solid var(--linea);border-left:4px solid var(--naranja);border-radius:var(--radio);padding:18px 22px;color:var(--gris)}
-.seguro b{color:var(--texto)}
+.rubro{display:grid;gap:var(--space-md);padding-top:var(--space-lg);border-top:3px solid var(--blanco)}
+.rubro+.rubro{margin-top:var(--space-2xl)}
+.rubro dl>div{padding-block:var(--space-md);border-top:1px solid var(--linea-oscura)}
+.rubro dl>div:first-child{border-top:0;padding-top:0}
+.rubro dt{font-weight:700;line-height:1.35}
+.rubro .medida{display:block;color:var(--celeste-claro);font-weight:600;font-variant-numeric:tabular-nums}
+.rubro dd{color:var(--gris-claro);margin-top:var(--space-xs)}
+.fijaciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg) var(--space-sm);margin-top:var(--space-2xl)}
+.fijaciones img{aspect-ratio:1/1}
+.materiales{margin-top:var(--space-xl);max-width:75ch}
 
-/* Metodología */
-.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:paso}
-.paso{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:30px 26px;position:relative}
-.paso::before{counter-increment:paso;content:"0" counter(paso);font-family:"Arial Black",Arial,sans-serif;font-size:2.6rem;color:var(--naranja);line-height:1;display:block;margin-bottom:16px}
-.paso h3{font-size:1.05rem;margin-bottom:8px}
-.paso p{color:var(--gris);font-size:.95rem}
+/* Cómo trabajamos */
+.pasos{list-style:none;counter-reset:paso;display:grid;border-bottom:1px solid var(--linea)}
+.pasos li{counter-increment:paso;display:grid;grid-template-columns:3.25rem minmax(0,1fr);column-gap:var(--space-sm);padding-block:var(--space-lg);border-top:1px solid var(--linea)}
+.pasos li::before{content:counter(paso);grid-row:1 / 3;font-family:var(--titular);font-weight:900;font-size:3.5rem;line-height:.9;color:var(--celeste-osc)}
+.pasos p{margin-top:var(--space-xs);color:var(--gris)}
+.seguro{margin-top:var(--space-lg);font-size:var(--t-guia)}
 
 /* Llamado final */
-.cta{background:var(--naranja);color:var(--blanco);text-align:center}
-.cta h2{max-width:760px;margin:0 auto 14px}
-.cta p{max-width:560px;margin:0 auto 30px;font-size:1.08rem;color:#DDF0FA}
+.cta{background:var(--celeste);color:var(--blanco)}
+.cta .wrap{display:grid;gap:var(--space-lg)}
+.cta p{font-size:var(--t-guia);font-weight:700;line-height:1.45;max-width:46ch}
 .cta .btn{background:var(--grafito)}
-.cta .btn:hover{background:#000}
+.cta .btn:hover,.cta .btn:active{background:var(--negro-foto)}
 
-footer{background:var(--grafito);color:#8F95A0;padding:40px 0;font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
-footer a{color:#C9CDD4;text-decoration:none}
+footer{background:var(--grafito);color:var(--gris-claro);padding-block:var(--space-2xl)}
+footer .wrap{display:grid;gap:var(--space-lg)}
+footer .marca{display:flex;align-items:center;gap:var(--space-md);font-family:var(--titular);font-weight:900;font-size:clamp(2.2rem,1.4rem + 3.4vw,4rem);line-height:1;color:var(--blanco)}
+footer .marca img{width:auto;height:1.25em}
+footer .datos{display:grid;gap:var(--space-lg)}
+footer a{display:inline-block;padding-block:var(--space-xs);color:var(--blanco);text-decoration:none}
+footer a:hover{text-decoration:underline}
 
 /* WhatsApp flotante */
-.flotante{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .3s,opacity .3s,visibility .3s}
+.flotante{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--whatsapp);display:flex;align-items:center;justify-content:center;box-shadow:var(--sombra);transition:transform .22s ease-out,opacity .22s ease-out,visibility .22s}
 .js .flotante:not(.visible){opacity:0;visibility:hidden;transform:translateY(16px)}
-.flotante:hover{transform:scale(1.07)}
-.flotante svg{width:32px;height:32px;fill:#fff}
+.flotante svg{width:32px;height:32px;fill:var(--blanco)}
 
-@media (max-width:980px){
-  .grilla,.pasos{grid-template-columns:repeat(2,1fr)}
-  .tecnico{grid-template-columns:1fr 1fr}
+@media (max-width:860px){
+  .js .menu-btn{display:flex}
+  .js nav.menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:var(--space-xs) var(--margen) var(--space-md);background:var(--grafito-barra);border-bottom:1px solid var(--linea-oscura);box-shadow:var(--sombra);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+  .js nav.menu.abierto{visibility:visible;opacity:1;transform:none}
+  .js nav.menu a{padding-block:var(--space-md);font-size:1.05rem;color:var(--blanco);border-top:1px solid var(--linea-oscura)}
+  .js nav.menu a:first-child{border-top:0}
 }
-@media (max-width:720px){
-  section{padding:64px 0}
-  .casos,.pasos,.tecnico{grid-template-columns:1fr}
+@media (min-width:561px){
+  .hero{align-items:center}
+  .hero::before{background:linear-gradient(95deg,var(--velo-1) 0%,var(--velo-2) 45%,var(--velo-3) 65%,var(--velo-4) 100%)}
+  .hero-foto img{object-position:75% 75%}
+  .hero .btn{width:auto}
+  .par{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .luz{grid-template-columns:minmax(0,16fr) minmax(0,9fr)}
+  .luz .foto,.luz .foto+.foto{aspect-ratio:auto;height:400px}
+  .par.grietas img{aspect-ratio:16/10}
+  .par.dos-cel{grid-template-columns:repeat(4,minmax(0,1fr))}
+  footer .datos{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:520px){
-  .grilla{grid-template-columns:1fr}
-  .par{grid-template-columns:1fr}
-  .pares,.pares:has(.cuatro){grid-template-columns:1fr}
-  .caso-video,.texto-lado{grid-column:auto;grid-row:auto}
-  .par.cuatro{grid-template-columns:1fr 1fr}
-  .par.tres{grid-template-columns:1fr 1fr}
-  .caso.losa .par.tres figure:last-child{grid-column:1 / -1}
-  .caso.doble .par.barras{grid-template-columns:1fr 1fr}
-  .caso.c3 .par.barras img{aspect-ratio:4/3}
-  .par.barras img{aspect-ratio:3/4}
-  .par.cuatro img{aspect-ratio:3/4}
-  .par img{aspect-ratio:4/3}
-  .btn{width:100%;justify-content:center}
+@media (min-width:900px){
+  :root{--margen:40px}
+  section:not(.hero){padding-block:var(--space-4xl)}
+  section.acero{padding-block:var(--space-3xl)}
+  .cabeza{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-lg);align-items:end;margin-bottom:var(--space-2xl)}
+  .cabeza h2{grid-column:1 / 7}
+  .cabeza .guia{grid-column:7 / -1}
+
+  .humedad{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;column-gap:var(--space-lg)}
+  .humedad .ancha{grid-column:1;grid-row:1 / 3;display:flex;flex-direction:column}
+  .humedad .ancha img{flex:1;min-height:0;height:0;aspect-ratio:auto}
+  .humedad img{aspect-ratio:3/2}
+
+  .mant{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-2xl);align-items:center}
+  .mant-texto h2{max-width:14ch}
+
+  .wrap>.servicio,.wrap>.luz-vent{margin-top:var(--space-3xl)}
+  .pareja{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--space-xl)}
+  .pareja .foto{aspect-ratio:auto;height:440px}
+  .serv-tejas{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-xl);align-items:center}
+  .tejas{gap:var(--space-sm)}
+  .tejas img{aspect-ratio:2/3}
+  .serv-zing{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--space-lg) var(--space-xl);align-items:center}
+  .zing-grande{aspect-ratio:16/10}
+  .tira{grid-column:1 / -1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;padding:0;overflow:visible}
+  .luz-vent{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+  .luz-vent .foto,.luz-vent .luz .foto+.foto{height:420px}
+
+  .caso+.caso{margin-top:var(--space-3xl);padding-top:var(--space-3xl)}
+  .caso .dice.fila{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--space-lg);max-width:none}
+  .caso .dice.fila .cuenta{max-width:60ch}
+  .losa{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-xl);align-items:center}
+  .losa .par figure:nth-child(n+2) img{aspect-ratio:3/2}
+  .recorrido{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-xl);align-items:center}
+
+  .obras{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center}
+  .obras-texto{order:-1}
+  .obras-fotos{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .obras-fotos img{aspect-ratio:auto;height:440px}
+
+  .rubro{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--space-lg)}
+  .rubro h3{position:sticky;top:96px;align-self:start}
+  .rubro dl>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);column-gap:var(--space-lg)}
+  .rubro dd{margin-top:0}
+  .fijaciones{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+  .pasos{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--space-xl);border-bottom:0}
+  .pasos li{display:block;border-top:3px solid var(--texto)}
+  .pasos li::before{display:block;font-size:5.5rem;margin-bottom:var(--space-lg)}
+
+  .cta .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--space-2xl);align-items:end}
+  .cta h2{grid-row:1 / 3;max-width:16ch}
+  .cta .btn{justify-self:start}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:560px){.btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -274,106 +286,116 @@ footer a{color:#C9CDD4;text-decoration:none}
       <img src="img/portada-galpon.jpg" alt="" fetchpriority="high">
     </picture>
     <div class="wrap">
-      <span class="etiqueta">Zinguería e impermeabilización · Rafaela y región</span>
-      <h1><span>Techos a medida </span><span>y <em>cero filtraciones</em>.</span></h1>
-      <p>Fabricación e instalación de canaletas, babetas y cubiertas metálicas para <b>industrias, comercios y viviendas</b>. Diagnóstico preciso y terminaciones garantizadas.</p>
+      <h1><span>Techos a medida </span><span>y cero filtraciones.</span></h1>
+      <p class="guia"><b>Zinguería e impermeabilización en Rafaela y región.</b> Fabricación e instalación de canaletas, babetas y cubiertas metálicas para <b>industrias, comercios y viviendas</b>. Diagnóstico preciso y terminaciones garantizadas.</p>
       <a class="btn" href="https://wa.me/5493492413228?text=Hola%20Zinguer%20Tech%2C%20quiero%20solicitar%20una%20visita%20t%C3%A9cnica" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
         Solicitar visita técnica
       </a>
-      <p class="confianza">Respondemos en el día · Presupuestos sin cargo en Rafaela</p>
+      <p class="confianza">Respondemos en el día. Presupuestos sin cargo en Rafaela.</p>
     </div>
   </section>
 
-  <section class="blanco" id="humedad">
+  <section id="humedad">
     <div class="wrap">
-      <span class="etiqueta">Goteras y humedad</span>
-      <h2>¿Te pasa esto en casa?</h2>
-      <p class="intro">Manchas en el techo, pintura que se cae, cielorrasos descascarados o agujereados. Las causas más comunes: una membrana asfáltica gastada o despegada, una membrana líquida resquebrajada, la falta de babetas o una canaleta tapada. Encontramos por dónde entra el agua y reparamos el techo con una solución efectiva.</p>
+      <div class="cabeza">
+        <h2>¿Te pasa esto en casa?</h2>
+        <p class="guia"><b>Goteras y humedad.</b> Manchas en el techo, pintura que se cae, cielorrasos descascarados o agujereados. Las causas más comunes: una membrana asfáltica gastada o despegada, una membrana líquida resquebrajada, la falta de babetas o una canaleta tapada. Encontramos por dónde entra el agua y reparamos el techo con una solución efectiva.</p>
+      </div>
       <div class="humedad">
-        <figure class="ancha"><img src="img/humedad-gotera.jpg" alt="Gotera desde un cielorraso manchado cayendo en un balde" loading="lazy"><figcaption>Goteras</figcaption></figure>
-        <figure><img src="img/humedad-rincon.jpg" alt="Rincón del cielorraso con el yeso descascarado por humedad" loading="lazy"><figcaption>Rincones descascarados</figcaption></figure>
-        <figure><img src="img/humedad-cielorraso.jpg" alt="Manchas amarillas de humedad a lo largo del cielorraso" loading="lazy"><figcaption>Manchas de humedad</figcaption></figure>
+        <figure class="ancha"><img class="foto" src="img/humedad-gotera.jpg" alt="Gotera desde un cielorraso manchado cayendo en un balde" loading="lazy"><figcaption>Goteras</figcaption></figure>
+        <figure><img class="foto" src="img/humedad-rincon.jpg" alt="Rincón del cielorraso con el yeso descascarado por humedad" loading="lazy"><figcaption>Rincones descascarados</figcaption></figure>
+        <figure><img class="foto" src="img/humedad-cielorraso.jpg" alt="Manchas amarillas de humedad a lo largo del cielorraso" loading="lazy"><figcaption>Manchas de humedad</figcaption></figure>
       </div>
       <a class="btn" href="https://wa.me/5493492413228?text=Hola%20Zinguer%20Tech%2C%20tengo%20humedad%20en%20el%20techo%20y%20quiero%20una%20visita" target="_blank" rel="noopener">Mandanos una foto por WhatsApp</a>
     </div>
   </section>
 
-  <section class="claro" id="mantenimiento">
-    <div class="wrap">
-      <span class="etiqueta">Mantenimiento</span>
-      <h2>Limpieza y reparación de canaletas y techos</h2>
-      <div class="mant">
-        <figure><img src="img/canaleta-sucia.jpg" alt="Canaleta tapada con hojas secas y basura" loading="lazy"><figcaption>Tapada con hojas</figcaption></figure>
-        <figure><img src="img/servicio-filtraciones.jpg" alt="Canaleta limpia pero perforada por el óxido" loading="lazy"><figcaption>Perforada por el óxido</figcaption></figure>
-      </div>
+  <section class="acero" id="mantenimiento">
+    <div class="wrap mant">
       <div class="mant-texto">
+        <h2>Limpieza y reparación de canaletas y techos</h2>
         <p><b>Limpieza de canaletas.</b> Sacamos hojas, tierra y basura para que el agua corra libre hasta la bajada.</p>
         <p><b>Reparación.</b> Detectamos por dónde filtra la canaleta o el techo y lo reparamos. Al terminar, hacemos una prueba de agua con manguera para verificar que esté todo solucionado.</p>
+      </div>
+      <div class="mant-fotos">
+        <figure><img class="foto" src="img/canaleta-sucia.jpg" alt="Canaleta tapada con hojas secas y basura" loading="lazy"><figcaption>Tapada con hojas</figcaption></figure>
+        <figure><img class="foto" src="img/servicio-filtraciones.jpg" alt="Canaleta limpia pero perforada por el óxido" loading="lazy"><figcaption>Perforada por el óxido</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section class="blanco" id="servicios">
+  <section id="servicios">
     <div class="wrap">
-      <span class="etiqueta">Servicios</span>
-      <h2>Resolvemos todo tipo de techos</h2>
-      <p class="intro">De chapa, losa y tejas, con terminaciones prolijas y pensadas para durar.</p>
-      <div class="grilla">
-        <article class="tarjeta">
-          <img src="img/servicio-techos.jpg" alt="Cubierta de chapa terminada con aislación" loading="lazy" width="900" height="675">
-          <div class="cuerpo">
+      <div class="cabeza">
+        <h2>Resolvemos todo tipo de techos</h2>
+        <p class="guia">De chapa, losa y tejas, con terminaciones prolijas y pensadas para durar.</p>
+      </div>
+
+      <div class="pareja">
+        <article class="servicio">
+          <img class="foto" src="img/servicio-techos.jpg" alt="Cubierta de chapa terminada con aislación" loading="lazy" width="900" height="675">
+          <div class="dice">
             <h3>Techos de chapa</h3>
             <p><b>Impermeabilización</b> con membrana líquida a base de poliuretano, de excelente calidad: sella filtraciones.</p>
             <p><b>Aislación térmica proyectada</b> con membrana líquida y microesferas: reduce el calor interior.</p>
             <p><b>Ajuste y recambio</b> de chapas, tornillos y arandelas, con tratamiento antióxido si hace falta.</p>
           </div>
         </article>
-        <article class="tarjeta">
-          <img src="img/servicio-losa.jpg" alt="Terraza de losa impermeabilizada con membrana transitable roja" loading="lazy">
-          <div class="cuerpo">
+        <article class="servicio">
+          <img class="foto" src="img/servicio-losa.jpg" alt="Terraza de losa impermeabilizada con membrana transitable roja" loading="lazy">
+          <div class="dice">
             <h3>Techos de losa y terrazas</h3>
             <p><b>Membrana geotextil</b> de 3,5, 4 o 4,5 mm colocada con soplete, para cubiertas planas y terrazas transitables.</p>
             <p><b>Membrana líquida</b> a base de poliuretano, de excelente calidad, para sellar filtraciones.</p>
           </div>
         </article>
-        <article class="tarjeta">
-          <div class="duo trio">
-            <img src="img/tejas-rajada.jpg" alt="Teja cerámica rajada" loading="lazy">
-            <img src="img/tejas-encuentro-muro.jpg" alt="Encuentro de tejas rojas con un muro, marcado en celeste" loading="lazy">
-            <img src="img/tejas-negras-muro.jpg" alt="Encuentro de tejas negras con un muro, marcado en celeste" loading="lazy">
+      </div>
+
+      <article class="servicio serv-tejas">
+        <div class="dice">
+          <h3>Techos de tejas</h3>
+          <p>Cambiamos las tejas rotas y colocamos babetas o cerramientos metálicos plegados a medida en el encuentro con el muro, para cortar el ingreso de humedad.</p>
+          <p class="nota">En celeste, dónde va el cerramiento metálico.</p>
+        </div>
+        <div class="tejas">
+          <img class="foto" src="img/tejas-rajada.jpg" alt="Teja cerámica rajada" loading="lazy">
+          <img class="foto" src="img/tejas-encuentro-muro.jpg" alt="Encuentro de tejas rojas con un muro, marcado en celeste" loading="lazy">
+          <img class="foto" src="img/tejas-negras-muro.jpg" alt="Encuentro de tejas negras con un muro, marcado en celeste" loading="lazy">
+        </div>
+      </article>
+
+      <article class="servicio serv-zing">
+        <img class="foto zing-grande" src="img/zing-canaleta-negra.jpg" alt="Canaleta y bajada de chapa prepintada negra con colector en una galería" loading="lazy">
+        <div class="dice">
+          <h3>Zinguería a medida</h3>
+          <p>Canaletas, babetas, cenefas, bajadas y cumbreras, todo hecho a medida en chapa galvanizada o prepintada.</p>
+        </div>
+        <div class="tira" role="group" aria-label="Más fotos de zinguería" tabindex="0">
+          <img class="foto" src="img/zing-casa-ladrillo.jpg" alt="Cenefa y bajada de chapa prepintada negra en una casa de ladrillo" loading="lazy">
+          <img class="foto" src="img/zing-canaleta-galvanizada.jpg" alt="Canaleta y bajada de chapa galvanizada en el alero de una casa" loading="lazy">
+          <img class="foto" src="img/zing-canaleta-blanca.jpg" alt="Canaleta y bajada de chapa prepintada blanca sobre un muro" loading="lazy">
+          <img class="foto" src="img/zing-union-bajada.jpg" alt="Detalle de la unión de la canaleta con la bajada" loading="lazy">
+          <img class="foto" src="img/servicio-zingueria.jpg" alt="Detalle del colector de chapa prepintada negra" loading="lazy">
+          <img class="foto" src="img/zing-bajada-muro.jpg" alt="Bajada de chapa prepintada negra sobre un muro blanco" loading="lazy">
+        </div>
+      </article>
+
+      <div class="pareja luz-vent">
+        <article class="servicio">
+          <div class="luz">
+            <img class="foto" src="img/traslucido-galeria.jpg" alt="Galería con techo de chapa traslúcida y la luz natural sobre la pared de ladrillo" loading="lazy">
+            <img class="foto" src="img/servicio-traslucidos.jpg" alt="Techo traslúcido sobre estructura metálica en un patio" loading="lazy" width="506" height="900">
           </div>
-          <div class="cuerpo">
-            <h3>Techos de tejas</h3>
-            <p>Cambiamos las tejas rotas y colocamos babetas o cerramientos metálicos plegados a medida en el encuentro con el muro, para cortar el ingreso de humedad.</p>
-            <p class="nota">En celeste, dónde va el cerramiento metálico.</p>
-          </div>
-        </article>
-        <article class="tarjeta">
-          <div class="collage4">
-            <img class="grande" src="img/zing-canaleta-negra.jpg" alt="Canaleta y bajada de chapa prepintada negra con colector en una galería" loading="lazy">
-            <img src="img/zing-casa-ladrillo.jpg" alt="Cenefa y bajada de chapa prepintada negra en una casa de ladrillo" loading="lazy">
-            <img src="img/zing-canaleta-galvanizada.jpg" alt="Canaleta y bajada de chapa galvanizada en el alero de una casa" loading="lazy">
-            <img src="img/zing-canaleta-blanca.jpg" alt="Canaleta y bajada de chapa prepintada blanca sobre un muro" loading="lazy">
-            <img class="det" src="img/zing-union-bajada.jpg" alt="Detalle de la unión de la canaleta con la bajada" loading="lazy">
-            <img class="det" src="img/servicio-zingueria.jpg" alt="Detalle del colector de chapa prepintada negra" loading="lazy">
-            <img class="det" src="img/zing-bajada-muro.jpg" alt="Bajada de chapa prepintada negra sobre un muro blanco" loading="lazy">
-          </div>
-          <div class="cuerpo">
-            <h3>Zinguería a medida</h3>
-            <p>Canaletas, babetas, cenefas, bajadas y cumbreras, todo hecho a medida en chapa galvanizada o prepintada.</p>
-          </div>
-        </article>
-        <article class="tarjeta ancha">
-          <div class="duo con-ancha">
-            <img class="ancha" src="img/traslucido-galeria.jpg" alt="Galería con techo de chapa traslúcida y la luz natural sobre la pared de ladrillo" loading="lazy">
-            <img src="img/servicio-traslucidos.jpg" alt="Techo traslúcido sobre estructura metálica en un patio" loading="lazy" width="506" height="900">
-            <img src="img/servicio-ventilacion.jpg" alt="Salida de ventilación en H de chapa galvanizada con la base sellada sobre el techo" loading="lazy">
-          </div>
-          <div class="cuerpo">
+          <div class="dice">
             <h3>Traslúcidos y luz cenital</h3>
             <p>Colocamos chapas traslúcidas de policarbonato para sumar luz natural en galpones, talleres, viviendas y galerías. También reemplazamos traslúcidas viejas por chapa acanalada galvanizada o por traslúcidas nuevas.</p>
-            <h3 class="h3-2">Ventilación</h3>
+          </div>
+        </article>
+        <article class="servicio vent">
+          <img class="foto" src="img/servicio-ventilacion.jpg" alt="Salida de ventilación en H de chapa galvanizada con la base sellada sobre el techo" loading="lazy">
+          <div class="dice">
+            <h3>Ventilación</h3>
             <p>Colocación de extractores eólicos, conductos tipo H y sombreretes en techos de chapa.</p>
           </div>
         </article>
@@ -383,129 +405,128 @@ footer a{color:#C9CDD4;text-decoration:none}
 
   <section class="oscuro" id="trabajos">
     <div class="wrap">
-      <span class="etiqueta">Antes y después</span>
-      <h2>Soluciones definitivas</h2>
-      <p class="intro">Casos reales de nuestras obras: lo que encontramos al llegar y cómo quedó terminado.</p>
-      <div class="casos">
-        <article class="caso ancho c3">
-          <div class="par barras">
-            <figure><img src="img/caso3-problema.jpg" alt="Membrana líquida agrietada en el encuentro entre chapa y muro" loading="lazy"><figcaption>Problema</figcaption></figure>
-            <figure><img src="img/caso3-solucion.jpg" alt="Babeta de chapa galvanizada sellada contra el muro" loading="lazy"><figcaption>Solución</figcaption></figure>
-          </div>
-          <div class="texto"><h3>Encuentro chapa y muro</h3><p>En el encuentro entre chapa y muro, el sellado con membrana líquida es provisorio. La babeta de chapa, amurada y sellada, es la solución definitiva.</p><p class="nota">Las fotos son de obras distintas.</p></div>
-        </article>
-        <article class="caso ancho losa">
-          <div class="par barras tres">
-            <figure><img src="img/caso4-antes.jpg" alt="Membrana despegada y rota sobre una losa" loading="lazy"><figcaption>Problema</figcaption></figure>
-            <figure><img src="img/caso4-colocacion.jpg" alt="Colocación de membrana geotextil con soplete" loading="lazy"><figcaption>Colocación</figcaption></figure>
-            <figure><img src="img/caso4-terminado.jpg" alt="Terraza transitable terminada con membrana geotextil" loading="lazy"><figcaption>Terminado</figcaption></figure>
-          </div>
-          <div class="texto"><h3>Losa con la membrana despegada</h3><p>Una membrana vieja, rota y despegada deja entrar la humedad. Retiramos lo dañado y colocamos membrana geotextil de 3,5 a 4,5 mm con soplete, para cubiertas planas, techos o terrazas transitables.</p></div>
-        </article>
-        <article class="caso doble">
-          <div class="pares">
-          <div class="par barras">
-            <figure><img src="img/caso1-antes.jpg" alt="Grietas en un muro por donde entraba el agua" loading="lazy"><figcaption>Antes</figcaption></figure>
-            <figure><img src="img/caso1-despues.jpg" alt="Muro con las grietas selladas e impermeabilizado" loading="lazy"><figcaption>Después</figcaption></figure>
-          </div>
-          <div class="par cuatro">
-            <figure><img src="img/caso2-antes.jpg" alt="Fisuras abiertas en la carga de un muro" loading="lazy"><figcaption>Antes</figcaption></figure>
-            <figure><img src="img/caso2-antes2.jpg" alt="Carga agrietada sobre la chapa antes de la reparación" loading="lazy"><figcaption>Antes</figcaption></figure>
-            <figure><img src="img/caso2-despues.jpg" alt="Proceso de sellado de las fisuras de la carga" loading="lazy"><figcaption>Proceso de sellado</figcaption></figure>
-            <figure><img src="img/caso2-final.jpg" alt="Carga del muro terminada con las fisuras selladas" loading="lazy"><figcaption>Después</figcaption></figure>
-          </div>
-          <figure class="caso-video"><video src="img/caso2-video.mp4" poster="img/caso2-video.jpg" muted loop playsinline controls preload="none" aria-label="Recorrido del encuentro entre la chapa y la carga ya sellado"></video><figcaption>Así quedó</figcaption></figure>
-          <div class="texto texto-lado"><h3>Grietas y fisuras en muros</h3><p>El agua entraba por las grietas y fisuras del muro y de la carga. Las abrimos, limpiamos y sellamos con masilla elástica, y después impermeabilizamos el muro completo para cortar el ingreso de humedad.</p></div>
-          </div>
-        </article>
+      <div class="cabeza">
+        <h2>Soluciones definitivas</h2>
+        <p class="guia"><b>Antes y después.</b> Casos reales de nuestras obras: lo que encontramos al llegar y cómo quedó terminado.</p>
+      </div>
+
+      <article class="caso">
+        <div class="par">
+          <figure><img class="foto" src="img/caso3-problema.jpg" alt="Membrana líquida agrietada en el encuentro entre chapa y muro" loading="lazy"><figcaption>Problema</figcaption></figure>
+          <figure class="listo"><img class="foto" src="img/caso3-solucion.jpg" alt="Babeta de chapa galvanizada sellada contra el muro" loading="lazy"><figcaption>Solución</figcaption></figure>
+        </div>
+        <div class="dice fila"><h3>Encuentro chapa y muro</h3><div class="cuenta"><p>En el encuentro entre chapa y muro, el sellado con membrana líquida es provisorio. La babeta de chapa, amurada y sellada, es la solución definitiva.</p><p class="nota">Las fotos son de obras distintas.</p></div></div>
+      </article>
+
+      <article class="caso losa">
+        <div class="dice"><h3>Losa con la membrana despegada</h3><p>Una membrana vieja, rota y despegada deja entrar la humedad. Retiramos lo dañado y colocamos membrana geotextil de 3,5 a 4,5 mm con soplete, para cubiertas planas, techos o terrazas transitables.</p></div>
+        <div class="par">
+          <figure><img class="foto" src="img/caso4-antes.jpg" alt="Membrana despegada y rota sobre una losa" loading="lazy"><figcaption>Problema</figcaption></figure>
+          <figure><img class="foto" src="img/caso4-colocacion.jpg" alt="Colocación de membrana geotextil con soplete" loading="lazy"><figcaption>Colocación</figcaption></figure>
+          <figure class="listo"><img class="foto" src="img/caso4-terminado.jpg" alt="Terraza transitable terminada con membrana geotextil" loading="lazy"><figcaption>Terminado</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="caso">
+        <div class="par grietas">
+          <figure><img class="foto" src="img/caso1-antes.jpg" alt="Grietas en un muro por donde entraba el agua" loading="lazy"><figcaption>Antes</figcaption></figure>
+          <figure class="listo"><img class="foto" src="img/caso1-despues.jpg" alt="Muro con las grietas selladas e impermeabilizado" loading="lazy"><figcaption>Después</figcaption></figure>
+        </div>
+        <div class="par dos-cel">
+          <figure><img class="foto" src="img/caso2-antes.jpg" alt="Fisuras abiertas en la carga de un muro" loading="lazy"><figcaption>Antes</figcaption></figure>
+          <figure><img class="foto" src="img/caso2-antes2.jpg" alt="Carga agrietada sobre la chapa antes de la reparación" loading="lazy"><figcaption>Antes</figcaption></figure>
+          <figure><img class="foto" src="img/caso2-despues.jpg" alt="Proceso de sellado de las fisuras de la carga" loading="lazy"><figcaption>Proceso de sellado</figcaption></figure>
+          <figure class="listo"><img class="foto" src="img/caso2-final.jpg" alt="Carga del muro terminada con las fisuras selladas" loading="lazy"><figcaption>Después</figcaption></figure>
+        </div>
+        <div class="caso recorrido">
+          <figure class="listo"><video src="img/caso2-video.mp4" poster="img/caso2-video.jpg" muted loop playsinline controls preload="none" aria-label="Recorrido del encuentro entre la chapa y la carga ya sellado"></video><figcaption>Así quedó</figcaption></figure>
+          <div class="dice"><h3>Grietas y fisuras en muros</h3><p>El agua entraba por las grietas y fisuras del muro y de la carga. Las abrimos, limpiamos y sellamos con masilla elástica, y después impermeabilizamos el muro completo para cortar el ingreso de humedad.</p></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="acero" id="obras">
+    <div class="wrap obras">
+      <div class="obras-fotos">
+        <img class="foto" src="img/obra-canaleta-galvanizada.jpg" alt="Casa con canaleta y bajadas de chapa galvanizada terminadas" loading="lazy" width="1200" height="675">
+        <img class="foto" src="img/seguridad-altura.jpg" style="object-position:34% 30%" alt="Imagen ilustrativa de trabajo en altura con casco, arnés y cuerda de seguridad" loading="lazy">
+      </div>
+      <div class="obras-texto">
+        <h2>Equipo y seguridad</h2>
+        <p>Trabajo en altura prolijo y seguro, con personal asegurado, para empresas, instituciones y particulares.</p>
+        <p class="nota">Trabajo en altura con casco, arnés y cuerda de seguridad. La foto de la derecha es ilustrativa.</p>
       </div>
     </div>
   </section>
-
-  <section class="claro" id="obras">
-    <div class="wrap obras">
-      <div class="duo obras-fotos">
-            <img src="img/obra-canaleta-galvanizada.jpg" alt="Casa con canaleta y bajadas de chapa galvanizada terminadas" loading="lazy" width="1200" height="675">
-            <figure><img src="img/seguridad-altura.jpg" style="object-position:34% 30%" alt="Imagen ilustrativa de trabajo en altura con casco, arnés y cuerda de seguridad" loading="lazy"></figure>
-          </div>
-      <div class="obras-texto">
-        <span class="etiqueta">Obras</span>
-        <h2>Equipo y seguridad</h2>
-            
-            <p>Trabajo en altura prolijo y seguro, con personal asegurado, para empresas, instituciones y particulares.</p>
-            <p class="nota">Trabajo en altura con casco, arnés y cuerda de seguridad. La foto de la derecha es ilustrativa.</p>
-          </div>
-    </div>
-  </section>
-
 
   <section class="oscuro" id="detalle-tecnico">
     <div class="wrap">
-      <span class="etiqueta">Detalle técnico</span>
-      <h2>Cómo resolvemos cada parte del techo</h2>
-      <p class="intro">Medidas, materiales y procedimientos reales de nuestras obras, para que sepas exactamente qué se coloca.</p>
-      <div class="tecnico">
-        <div class="ficha">
-          <h3>Techos de chapa y ventilación</h3>
-          <ul>
-            <li><b>Ajuste del techo</b><br>Tornillos nuevos, sellado de solapes, cortagotas y membrana base caucho.</li>
-            <li><b>Aislación térmica proyectada</b><br>Membrana líquida con microesferas: reduce el calor interior y sella filtraciones.</li>
-            <li><b>Tratamiento antióxido</b><br>Fosfatizante y 3 manos de convertidor de óxido.</li>
-            <li><b>Recambio</b><br>Chapas, tornillos, arandelas y compriband.</li>
-            <li><b>Ventilación y luz</b><br>Extractores eólicos de 6", sombreros tipo H, claraboyas y techos traslúcidos.</li>
-            <li><b>Desagües enterrados y colectores suspendidos</b> <span class="spec">PVC 110 / 160</span><br>Desagües enterrados con cámaras de inspección y colectores suspendidos debajo de las canaletas.</li>
-          </ul>
-        </div>
-        <div class="ficha">
-          <h3>Impermeabilización</h3>
-          <ul>
-            <li><b>Losas con membrana líquida</b><br>Limpieza y lavado, grietas abiertas y selladas con Sika Flex A1, manto Sika tex y 3 manos cruzadas de Recuplast techos.</li>
-            <li><b>Membrana geotextil transitable</b> <span class="spec">3,5, 4 o 4,5 mm</span><br>Colocada con soplete sobre imprimación asfáltica y solapes cuchareados.</li>
-            <li><b>Cargas y muros</b><br>Recuplast frentes o techos con Sika tex.</li>
-            <li><b>Canaletas existentes</b><br>Desoxidante, convertidor, Elasticauch con Sika tex y terminación en Recuplast blanco.</li>
-            <li><b>Grietas</b><br>Se abren con amoladora y se rellenan con burlete, Sikaflex y Poximix.</li>
-          </ul>
-        </div>
-        <div class="ficha">
-          <h3>Zinguería a medida</h3>
-          <ul>
-            <li><b>Babetas</b> <span class="spec">desarrollo 300 a 600 o a medida</span><br>Unen el muro o la carga con la chapa. Atornilladas a la pared, remachadas a la chapa y selladas con Sika Flex A1. También doble babeta para proteger el sellador.</li>
-            <li><b>Cenefas</b> <span class="spec">desarrollo 300 a 600 o a medida</span><br>Abrazan el canalón, atornilladas y con los solapes sellados. Ajustamos cenefas existentes.</li>
-            <li><b>Canaletas externas</b> <span class="spec">desarrollo 400 a 600</span><br>Sistema colgado sin ménsulas, con tapas, boca de desagüe y pendiente hacia la bajada.</li>
-            <li><b>Canaletas internas</b> <span class="spec">chapa N°22 · 600 u 800</span><br>Con cachimbo colector, compriband y salidas de emergencia.</li>
-            <li><b>Bajadas pluviales</b> <span class="spec">8x10, 10x12 o 15x15 cm</span><br>Rectangulares, con codo y contracodo.</li>
-          </ul>
-        </div>
+      <div class="cabeza">
+        <h2>Cómo resolvemos cada parte del techo</h2>
+        <p class="guia"><b>Detalle técnico.</b> Medidas, materiales y procedimientos reales de nuestras obras, para que sepas exactamente qué se coloca.</p>
+      </div>
+      <div class="rubro">
+        <h3>Techos de chapa y ventilación</h3>
+        <dl>
+          <div><dt>Ajuste del techo</dt><dd>Tornillos nuevos, sellado de solapes, cortagotas y membrana base caucho.</dd></div>
+          <div><dt>Aislación térmica proyectada</dt><dd>Membrana líquida con microesferas: reduce el calor interior y sella filtraciones.</dd></div>
+          <div><dt>Tratamiento antióxido</dt><dd>Fosfatizante y 3 manos de convertidor de óxido.</dd></div>
+          <div><dt>Recambio</dt><dd>Chapas, tornillos, arandelas y compriband.</dd></div>
+          <div><dt>Ventilación y luz</dt><dd>Extractores eólicos de 6", sombreros tipo H, claraboyas y techos traslúcidos.</dd></div>
+          <div><dt>Desagües enterrados y colectores suspendidos <span class="medida">PVC 110 / 160</span></dt><dd>Desagües enterrados con cámaras de inspección y colectores suspendidos debajo de las canaletas.</dd></div>
+        </dl>
+      </div>
+      <div class="rubro">
+        <h3>Impermeabilización</h3>
+        <dl>
+          <div><dt>Losas con membrana líquida</dt><dd>Limpieza y lavado, grietas abiertas y selladas con Sika Flex A1, manto Sika tex y 3 manos cruzadas de Recuplast techos.</dd></div>
+          <div><dt>Membrana geotextil transitable <span class="medida">3,5, 4 o 4,5 mm</span></dt><dd>Colocada con soplete sobre imprimación asfáltica y solapes cuchareados.</dd></div>
+          <div><dt>Cargas y muros</dt><dd>Recuplast frentes o techos con Sika tex.</dd></div>
+          <div><dt>Canaletas existentes</dt><dd>Desoxidante, convertidor, Elasticauch con Sika tex y terminación en Recuplast blanco.</dd></div>
+          <div><dt>Grietas</dt><dd>Se abren con amoladora y se rellenan con burlete, Sikaflex y Poximix.</dd></div>
+        </dl>
+      </div>
+      <div class="rubro">
+        <h3>Zinguería a medida</h3>
+        <dl>
+          <div><dt>Babetas <span class="medida">desarrollo 300 a 600 o a medida</span></dt><dd>Unen el muro o la carga con la chapa. Atornilladas a la pared, remachadas a la chapa y selladas con Sika Flex A1. También doble babeta para proteger el sellador.</dd></div>
+          <div><dt>Cenefas <span class="medida">desarrollo 300 a 600 o a medida</span></dt><dd>Abrazan el canalón, atornilladas y con los solapes sellados. Ajustamos cenefas existentes.</dd></div>
+          <div><dt>Canaletas externas <span class="medida">desarrollo 400 a 600</span></dt><dd>Sistema colgado sin ménsulas, con tapas, boca de desagüe y pendiente hacia la bajada.</dd></div>
+          <div><dt>Canaletas internas <span class="medida">chapa N°22, 600 u 800</span></dt><dd>Con cachimbo colector, compriband y salidas de emergencia.</dd></div>
+          <div><dt>Bajadas pluviales <span class="medida">8x10, 10x12 o 15x15 cm</span></dt><dd>Rectangulares, con codo y contracodo.</dd></div>
+        </dl>
       </div>
       <div class="fijaciones">
-        <figure><img src="img/mat-compriband.jpg" alt="Perfiles de compriband sobre chapa acanalada" loading="lazy"><figcaption>Compriband</figcaption></figure>
-        <figure><img src="img/mat-autoperforante.jpg" alt="Tornillo autoperforante sellado sobre chapa galvanizada" loading="lazy"><figcaption>Autoperforante sellado</figcaption></figure>
-        <figure><img src="img/mat-babeta.jpg" alt="Babeta galvanizada nueva entre el techo de chapa y la pared" loading="lazy"><figcaption>Babetas plegadas a medida</figcaption></figure>
-        <figure><img src="img/mat-tensor.jpg" alt="Tensor con el anclaje sellado sobre la carga" loading="lazy"><figcaption>Detalles sellados</figcaption></figure>
+        <figure><img class="foto" src="img/mat-compriband.jpg" alt="Perfiles de compriband sobre chapa acanalada" loading="lazy"><figcaption>Compriband</figcaption></figure>
+        <figure><img class="foto" src="img/mat-autoperforante.jpg" alt="Tornillo autoperforante sellado sobre chapa galvanizada" loading="lazy"><figcaption>Autoperforante sellado</figcaption></figure>
+        <figure><img class="foto" src="img/mat-babeta.jpg" alt="Babeta galvanizada nueva entre el techo de chapa y la pared" loading="lazy"><figcaption>Babetas plegadas a medida</figcaption></figure>
+        <figure><img class="foto" src="img/mat-tensor.jpg" alt="Tensor con el anclaje sellado sobre la carga" loading="lazy"><figcaption>Detalles sellados</figcaption></figure>
       </div>
       <p class="materiales"><b>Materiales que usamos:</b> chapa lisa galvanizada N°24 y N°22, chapa prepintada, Sika Flex A1, Sika tex, Recuplast techos y frentes, Elasticauch, membrana geotextil de 3,5 a 4,5 mm, Poximix, compriband, cortagotas de aluminio, tornillos autoperforantes y remaches. También proveemos plegados sin colocación.</p>
     </div>
   </section>
 
-  <section class="claro" id="como-trabajamos">
+  <section id="como-trabajamos">
     <div class="wrap">
-      <span class="etiqueta">Metodología</span>
-      <h2>Cómo trabajamos</h2>
-      <p class="intro">Cuatro pasos claros, sin sorpresas.</p>
-      <div class="pasos">
-        <div class="paso"><h3>Relevamiento en obra</h3><p>Vamos a tu obra en Rafaela y la zona, tomamos medidas y fotos del problema.</p></div>
-        <div class="paso"><h3>Presupuesto itemizado</h3><p>Detallamos materiales, corte y plegado, y colocación, para que sepas qué pagás.</p></div>
-        <div class="paso"><h3>Plegado en taller</h3><p>Fabricamos cada pieza a medida, en chapa galvanizada o prepintada.</p></div>
-        <div class="paso"><h3>Colocación prolija</h3><p>Retiramos el sellador o la membrana vieja, colocamos, atornillamos, remachamos y sellamos.</p></div>
+      <div class="cabeza">
+        <h2>Cómo trabajamos</h2>
+        <p class="guia">Cuatro pasos claros, sin sorpresas.</p>
       </div>
-      <div class="seguro"><b>Personal asegurado.</b> Todo nuestro equipo trabaja con póliza de accidentes personales.</div>
+      <ol class="pasos">
+        <li><h3>Relevamiento en obra</h3><p>Vamos a tu obra en Rafaela y la zona, tomamos medidas y fotos del problema.</p></li>
+        <li><h3>Presupuesto itemizado</h3><p>Detallamos materiales, corte y plegado, y colocación, para que sepas qué pagás.</p></li>
+        <li><h3>Plegado en taller</h3><p>Fabricamos cada pieza a medida, en chapa galvanizada o prepintada.</p></li>
+        <li><h3>Colocación prolija</h3><p>Retiramos el sellador o la membrana vieja, colocamos, atornillamos, remachamos y sellamos.</p></li>
+      </ol>
+      <p class="seguro"><b>Personal asegurado.</b> Todo nuestro equipo trabaja con póliza de accidentes personales.</p>
     </div>
   </section>
 
   <section class="cta">
     <div class="wrap">
       <h2>¿Tenés una gotera o una obra en marcha?</h2>
-      <p>Mandanos fotos por WhatsApp o por mail a <a href="mailto:ztech.raf@gmail.com" style="color:#fff;font-weight:700">ztech.raf@gmail.com</a> y coordinamos una visita técnica en Rafaela y la región.</p>
+      <p>Mandanos fotos por WhatsApp o por mail a <a href="mailto:ztech.raf@gmail.com">ztech.raf@gmail.com</a> y coordinamos una visita técnica en Rafaela y la región.</p>
       <a class="btn" href="https://wa.me/5493492413228?text=Hola%20Zinguer%20Tech%2C%20quiero%20solicitar%20una%20visita%20t%C3%A9cnica" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
         WhatsApp 3492 413228
@@ -516,8 +537,11 @@ footer a{color:#C9CDD4;text-decoration:none}
 
 <footer>
   <div class="wrap">
-    <div><img src="img/gota-z.svg" alt="Logo Zinguer Tech" width="40" height="51" style="margin-bottom:10px"><strong style="color:#fff">ZINGUER TECH</strong> · Impermeabilización y zinguería desde 2013<br>Domingo Silva 162, Rafaela, Santa Fe</div>
-    <div><a href="https://wa.me/5493492413228" target="_blank" rel="noopener">WhatsApp 3492 413228</a><br><a href="https://www.instagram.com/zinguertech/" target="_blank" rel="noopener">Instagram @zinguertech</a><br><a href="mailto:ztech.raf@gmail.com">ztech.raf@gmail.com</a></div>
+    <div class="marca"><img src="img/gota-z.svg" alt="" width="40" height="51">ZINGUER TECH</div>
+    <div class="datos">
+      <p>Impermeabilización y zinguería desde 2013<br>Domingo Silva 162, Rafaela, Santa Fe</p>
+      <p><a href="https://wa.me/5493492413228" target="_blank" rel="noopener">WhatsApp 3492 413228</a><br><a href="https://www.instagram.com/zinguertech/" target="_blank" rel="noopener">Instagram @zinguertech</a><br><a href="mailto:ztech.raf@gmail.com">ztech.raf@gmail.com</a></p>
+    </div>
   </div>
 </footer>
 
