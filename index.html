@@ -38,7 +38,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(24,26,31,.96);backdrop-f
 .logo{font-family:"Arial Black",Arial,sans-serif;color:var(--blanco);text-decoration:none;font-size:1.25rem;letter-spacing:.06em}
 .logo span{color:var(--celeste-claro)}
 .logo{display:flex;align-items:center;gap:12px}
-.logo img{width:42px;height:42px;background:#fff;border-radius:8px;padding:3px;object-fit:contain}
+.logo img{width:52px;height:52px;background:#fff;border-radius:9px;padding:3px;object-fit:contain;flex:none}
+.logo .nombre{display:flex;flex-direction:column;line-height:1}
+.logo .z{color:#fff;font-size:1.4rem;font-weight:900;letter-spacing:.05em}
+.logo .t{color:var(--celeste-claro);font-size:1.4rem;font-weight:900;letter-spacing:.36em;margin-top:3px}
 nav.menu{display:flex;gap:26px}
 nav.menu a{color:#C9CDD4;text-decoration:none;font-size:.9rem;font-weight:600}
 nav.menu a:hover{color:var(--blanco)}
@@ -168,7 +171,7 @@ footer a{color:#C9CDD4;text-decoration:none}
 
 <header>
   <div class="wrap barra">
-    <a class="logo" href="#inicio"><img src="img/logo-zn.png" alt="" width="42" height="42"><span style="color:#fff">ZINGUER</span><span>TECH</span></a>
+    <a class="logo" href="#inicio"><img src="img/logo-zn.png" alt="" width="52" height="52"><span class="nombre"><span class="z">ZINGUER</span><span class="t">TECH</span></span></a>
     <nav class="menu">
       <a href="#servicios">Servicios</a>
       <a href="#trabajos">Antes y después</a>
