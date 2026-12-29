@@ -383,6 +383,7 @@ const P = {
       <div class="tres"><span>Entró<b class="n">${plata(c.entro)}</b></span><span>Salió<b class="n">${plata(c.salio)}</b></span><span>Falta pagar<b class="n">${plata(c.falta)}</b></span></div>`) +
       `<div class="acc">${[['Gasto', 'sale', 'nuevo'], ['Ingreso', 'entra', 'nuevo'], ['Pagos', 'pagos', 'tab'], ['Análisis', 'analisis', 'tab']].map(([t, i, a]) =>
         `<button data-a="${a}" data-v="${a === 'tab' ? i : t}"><span>${ic(i)}</span>${t}</button>`).join('')}</div>
+      ${ambito === 'Empresa' && S.usuario.admin ? '<section><button class="gran sec" data-a="pase">Pasar plata a la Casa</button></section>' : ''}
       ${viejo || demas.length ? '<section>' : ''}${viejo ? `<div class="aviso">${ic('alerta')}<div>Hay <b class="n">${plata(viejo)}</b> sin pagar de meses anteriores. No está restado del disponible.</div></div>` : ''}
       ${demas.map(x => `<div class="aviso">${ic('alerta')}<div><b>${esc(x.concepto)}</b> vino <b class="n">${plata(x.real - x.estimado)}</b> más caro de lo estimado.</div></div>`).join('')}${viejo || demas.length ? '</section>' : ''}
       <section><div class="cab"><h2>Vence en 7 días</h2><button data-a="tab" data-v="pagos">Ver todos</button></div>
@@ -502,6 +503,12 @@ function interpretar(s) {
   r.detalle = d ? cap(d) : ''; return r;
 }
 const nuevoMov = tipo => { F = { k: 'mov', tipo, ambito, monto: 0, categoria: '', detalle: '', medio: leer('medio') || 'Mercado Pago', fecha: hoy(), obs: '' }; formMov(); };
+function formPase() {
+  redibujar(`<form id="f">${cabeza('Pasar plata a la Casa')}
+    <p>Se anota de una sola vez como gasto en Empresa y como ingreso en Casa.</p>
+    ${campoMonto('Cuánto pasás')}<div><span class="lab">Cómo se pasó</span>${chips('medio', MEDIOS)}</div>${campoFecha('Fecha')}
+    ${pie('Pasar a la Casa')}</form>`);
+}
 function formPagar(x, previo = {}) {
   F = { k: 'pagar', x, monto: x.estimado, fecha: hoy(), medio: leer('medio') || 'Mercado Pago', categoria: catDeFijo(x), repetir: true, ...previo }; dibPagar();
 }
@@ -560,6 +567,7 @@ const A = {
   cat: v => { const m = mes; A.tab('movs'); mes = m; busca = v; filtro = 'Gasto'; pintar(); },
   verpagos: v => { verPagos = v; pintar(); },
   nuevo: v => nuevoMov(v),
+  pase: () => { F = { k: 'pase', ambito: 'Empresa', monto: 0, medio: leer('medio') || 'Mercado Pago', fecha: hoy() }; formPase(); },
   editar: (v, b) => { const m = S.movs[b.dataset.i]; F = { k: 'mov', ref: m, ...m }; formMov(); },
   pagar: (v, b) => formPagar(S.fijos[b.dataset.i]),
   espago: (v, b) => { const x = S.fijos[b.dataset.i]; $('#hoja').innerHTML = ''; formPagar(x, { monto: F.monto || x.estimado, medio: F.medio, fecha: F.fecha }); },
@@ -568,7 +576,7 @@ const A = {
   pagado: (v, b) => { const x = S.fijos[b.dataset.i]; confirmar(esc(x.concepto), `Pagado ${esc(nomDia(x.fecha).toLowerCase())}: ${pesos(x.real)}. Si fue un error, podés deshacerlo. Vuelve a pendiente y se borra el gasto que se había anotado.`, 'Deshacer el pago', () => enviar({ op: 'despagar', fijoRef: x }, 'Pago deshecho')); },
   borrarmov: () => { const m = F.ref; confirmar('Borrar movimiento', `Se borra «${esc(m.detalle)}» por ${pesos(m.monto)}. Si era el pago de un gasto fijo, ese gasto vuelve a pendiente.`, 'Borrar', () => enviar({ op: 'borrarMov', movRef: m }, 'Movimiento borrado')); },
   borrarfijo: () => { const x = F.ref; confirmar('Borrar gasto fijo', `Se borra «${esc(x.concepto)}» que vence ${esc(nomDia(x.vence).toLowerCase())}.`, 'Borrar', () => enviar({ op: 'borrarFijo', fijoRef: x }, 'Gasto fijo borrado')); },
-  elige: (v, b) => { F[b.dataset.c] = v; F.k === 'mov' ? formMov() : F.k === 'pagar' ? dibPagar() : formFijo(); },
+  elige: (v, b) => { F[b.dataset.c] = v; F.k === 'mov' ? formMov() : F.k === 'pagar' ? dibPagar() : F.k === 'pase' ? formPase() : formFijo(); },
   cerrar: () => $('#hoja').close(), ajustes, actualizar,
   instalar: async () => { instalar.prompt(); await instalar.userChoice; instalar = null; $('#hoja').close(); },
   copiar: () => navigator.clipboard.writeText(codigo).then(() => aviso('Código copiado. No lo compartas.'), () => aviso('No pude copiarlo.')),
@@ -600,6 +608,11 @@ document.addEventListener('submit', e => {
     const mov = { fecha: F.fecha, ambito: F.ambito, tipo: F.tipo, categoria: F.categoria, detalle: F.detalle.trim(), monto: F.monto, medio: F.medio, obs: F.obs };
     const aCasa = F.categoria === 'Retiro del taller' && F.ambito === 'Empresa' && F.tipo === 'Gasto' && F.aCasa !== false;
     enviar(F.ref ? { op: 'editarMov', mov, movRef: F.ref } : { op: 'agregarMov', mov, aCasa }, `${F.tipo} de ${pesos(F.monto)} guardado en ${NOMBRE[F.ambito]}`);
+  }
+  if (F.k === 'pase') {
+    if (!F.fecha) return mal('Falta la fecha.');
+    guardar('medio', F.medio);
+    enviar({ op: 'agregarMov', aCasa: true, mov: { fecha: F.fecha, ambito: 'Empresa', tipo: 'Gasto', categoria: 'Retiro del taller', detalle: 'Pase a la casa', monto: F.monto, medio: F.medio, obs: '' } }, `${pesos(F.monto)} pasaron de Empresa a Casa`);
   }
   if (F.k === 'pagar') {
     if (!F.fecha) return mal('Falta la fecha.');
