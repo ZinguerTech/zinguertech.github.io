@@ -100,7 +100,7 @@ dialog header{display:flex;align-items:center;justify-content:space-between}
 .pie .link{text-align:center}.pel{color:var(--mal)!important}
 .err{color:var(--mal);font-weight:700}
 .tog{display:flex;gap:12px;align-items:center;min-height:44px}
-.tog input{width:24px;height:24px;accent-color:var(--act);flex:none}
+.tog[hidden]{display:none}.tog input{width:24px;height:24px;accent-color:var(--act);flex:none}
 .pista{background:var(--fill);border-radius:14px;padding:12px 14px;font-size:15px;display:flex;align-items:center;gap:12px;justify-content:space-between}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 18px;font-weight:700;z-index:9;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}
 #toast.ver{opacity:1;transform:none}
@@ -165,14 +165,17 @@ const ICONOS = {
   "Educación": '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/> <path d="M22 10v6"/> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
   "Hogar": '<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/> <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/> <path d="M4 18v2"/> <path d="M20 18v2"/> <path d="M12 4v9"/>',
   "Salidas": '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/> <path d="M7 2v20"/> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  "Seguros": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  "Créditos": '<rect width="20" height="14" x="2" y="5" rx="2"/> <line x1="2" x2="22" y1="10" y2="10"/>',
+  "Actividades": '<path d="M14.4 14.4 9.6 9.6"/> <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/> <path d="m21.5 21.5-1.4-1.4"/> <path d="M3.9 3.9 2.5 2.5"/> <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
   "Otros": '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>'
 };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[n] || ICONOS.Otros}</svg>`;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const CATS = {
-  Casa: { Gasto: ['Supermercado', 'Servicios', 'Alquiler', 'Combustible', 'Salud', 'Educación', 'Hogar', 'Salidas', 'Impuestos', 'Otros'], Ingreso: ['Ingreso familiar', 'Otros'] },
-  Empresa: { Gasto: ['Materiales e insumos', 'Herramientas', 'Sueldos', 'Alquiler', 'Servicios', 'Impuestos', 'Combustible', 'Retiro del taller', 'Otros'], Ingreso: ['Ventas', 'Otros'] }
+  Casa: { Gasto: ['Supermercado', 'Servicios', 'Alquiler', 'Combustible', 'Salud', 'Educación', 'Hogar', 'Actividades', 'Salidas', 'Impuestos', 'Seguros', 'Créditos', 'Sueldos', 'Otros'], Ingreso: ['Ingreso familiar', 'Otros'] },
+  Empresa: { Gasto: ['Materiales e insumos', 'Herramientas', 'Sueldos', 'Alquiler', 'Servicios', 'Impuestos', 'Combustible', 'Seguros', 'Créditos', 'Retiro del taller', 'Otros'], Ingreso: ['Ventas', 'Otros'] }
 };
 const MEDIOS = ['Mercado Pago', 'Efectivo', 'Transferencia', 'Tarjeta'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -259,10 +262,12 @@ const Demo = {
     }
     if (p.op === 'borrarMov') { const f = fijos.find(y => this.pareja(m, y)); if (f) pend(f); quitar(movs, m); }
     if (p.op === 'pagar') {
+      const resto = p.parcial ? x.estimado - p.monto : 0;
+      if (resto > 0) { fijos.push(pend({ ...x, estimado: resto })); x.estimado = p.monto; }
       Object.assign(x, { pagado: true, fecha: p.fecha, real: p.monto, por: 'Luis' });
       movs.push({ fecha: p.fecha, ambito: x.ambito, tipo: 'Gasto', categoria: p.categoria, detalle: x.concepto, monto: p.monto, medio: p.medio, por: 'Luis', obs: '' });
       const ym = masMes(x.vence.slice(0, 7), 1), [a, me] = ym.split('-').map(Number);
-      if (p.repetir && !fijos.some(y => y.ambito === x.ambito && y.concepto === x.concepto && y.vence.startsWith(ym)))
+      if (!(resto > 0) && p.repetir && !fijos.some(y => y.ambito === x.ambito && y.concepto === x.concepto && y.vence.startsWith(ym)))
         fijos.push(pend({ ...x, vence: ym + '-' + dos(Math.min(+x.vence.slice(8), new Date(a, me, 0).getDate())), estimado: p.monto }));
     }
     if (p.op === 'despagar') { const y = movs.find(q => this.pareja(q, x)); if (y) quitar(movs, y); pend(x); }
@@ -335,17 +340,21 @@ function cuentas(ym) {
 const catDeFijo = x => {
   const t = llano(x.concepto), hay = r => r.test(t);
   if (hay(/alquil/)) return 'Alquiler';
-  if (hay(/monotrib|impuest|iva|afip|arca|tasa|inmobil|patente|brutos/)) return 'Impuestos';
+  if (hay(/monotrib|impuest|iva|afip|arca|tasa|inmobil|patente|brutos|\bapi\b/)) return 'Impuestos';
   if (hay(/obra social|prepaga|medic/)) return 'Salud';
-  if (hay(/colegio|escuela|cuota esc|univers|jardin/)) return 'Educación';
-  if (hay(/sueldo|aguinaldo/) && x.ambito === 'Empresa') return 'Sueldos';
-  if (hay(/luz|gas\b|agua|internet|celular|telefon|wifi|cable|seguro|epe\b/)) return 'Servicios';
+  if (hay(/colegio|escuela|cuota esc|univers|jardin|ingles/)) return 'Educación';
+  if (hay(/seguro|accident|sancor|saveiro/)) return 'Seguros';
+  if (hay(/credito|prestamo|macro/)) return 'Créditos';
+  if (hay(/futbol|baile|gimnas|club|teatro/)) return 'Actividades';
+  if (hay(/lacteo|super/) && x.ambito === 'Casa') return 'Supermercado';
+  if (hay(/sueldo|aguinaldo/)) return 'Sueldos';
+  if (hay(/luz|gas\b|agua|internet|celular|telefon|wifi|cable|claro|epe\b/)) return 'Servicios';
   return 'Otros';
 };
 
 /* ---------- Pantallas ---------- */
 const filaMov = m => `<li><button class="it" data-a="editar" data-i="${S.movs.indexOf(m)}"><span class="ic">${ic(m.categoria)}</span>
-  <span class="t"><b>${esc(m.detalle)}</b><small>${esc(m.categoria)}, ${esc(m.medio)}</small></span>
+  <span class="t"><b>${esc(m.detalle)}</b><small>${esc([m.categoria, m.medio].filter(Boolean).join(', '))}</small></span>
   <span class="m n ${m.tipo === 'Ingreso' ? 'mas' : ''}">${m.tipo === 'Ingreso' ? '+' : '-'}${plata(m.monto)}<small>${esc(m.por === 'Esposa' ? 'Mily' : m.por === 'Automático MP' ? 'Auto MP' : m.por)}</small></span></button></li>`;
 const filaFijo = x => {
   const i = S.fijos.indexOf(x), v = x.vence < hoy();
@@ -496,13 +505,16 @@ const nuevoMov = tipo => { F = { k: 'mov', tipo, ambito, monto: 0, categoria: ''
 function formPagar(x, previo = {}) {
   F = { k: 'pagar', x, monto: x.estimado, fecha: hoy(), medio: leer('medio') || 'Mercado Pago', categoria: catDeFijo(x), repetir: true, ...previo }; dibPagar();
 }
+// Si se pagó bastante menos de lo estimado, se propone dejar el resto pendiente.
+const esParcial = () => F.monto > 0 && F.monto < F.x.estimado && (F.parcial ?? F.monto < F.x.estimado * .8);
+const resto = () => F.monto > 0 && F.monto < F.x.estimado ? `<label class="tog pista" style="justify-content:start"><input type="checkbox" id="parcial" ${esParcial() ? 'checked' : ''}>Es un pago parcial. Dejar ${pesos(F.x.estimado - F.monto)} pendientes</label>` : '';
 function dibPagar() {
   const x = F.x, cats = CATS[x.ambito].Gasto;
   redibujar(`<form id="f">${cabeza('Pagar ' + esc(x.concepto))}
     <p>${NOMBRE[x.ambito]}. ${x.vence < hoy() ? 'Venció' : 'Vence'} ${esc(nomDia(x.vence).toLowerCase())}, estimado ${pesos(x.estimado)}.</p>
-    ${campoMonto('Cuánto se pagó')}<div><span class="lab">Cómo se pagó</span>${chips('medio', MEDIOS)}</div>${campoFecha('Fecha de pago')}
+    ${campoMonto('Cuánto se pagó')}<div id="resto">${resto()}</div><div><span class="lab">Cómo se pagó</span>${chips('medio', MEDIOS)}</div>${campoFecha('Fecha de pago')}
     <div><span class="lab">Categoría</span>${chips('categoria', cats, true)}</div>
-    <label class="tog"><input type="checkbox" id="repetir" ${F.repetir ? 'checked' : ''}>Anotarlo también para el mes que viene</label>
+    <label class="tog" id="otromes" ${esParcial() ? 'hidden' : ''}><input type="checkbox" id="repetir" ${F.repetir ? 'checked' : ''}>Anotarlo también para el mes que viene</label>
     ${pie('Marcar como pagado')}</form>`);
 }
 function formFijo() {
@@ -569,9 +581,10 @@ document.addEventListener('input', e => {
   const i = e.target;
   if (i.id === 'busca') { busca = i.value; $('#lista').innerHTML = listaMovs(); return; }
   if (!F || !i.closest('#f')) return;
-  if (i.id === 'monto') { const fin = i.value.length - i.selectionStart; i.value = conPuntos(i.value); const p = Math.max(0, i.value.length - fin); i.setSelectionRange(p, p); F.monto = aNum(i.value); return; }
+  if (i.id === 'monto') { const fin = i.value.length - i.selectionStart; i.value = conPuntos(i.value); const p = Math.max(0, i.value.length - fin); i.setSelectionRange(p, p); F.monto = aNum(i.value); if (F.k === 'pagar') { $('#resto').innerHTML = resto(); $('#otromes').hidden = esParcial(); } return; }
   if (i.id === 'rapido') { F.rapido = i.value; const r = interpretar(i.value); Object.keys(r).forEach(k => { if (r[k]) F[k] = r[k]; }); formMov(); return; }
   F[i.id] = i.type === 'checkbox' ? i.checked : i.value;
+  if (i.id === 'parcial') $('#otromes').hidden = esParcial();
   if (i.id === 'detalle' && F.k === 'mov') $('#pista').innerHTML = pista();
 });
 document.addEventListener('submit', e => {
@@ -591,7 +604,7 @@ document.addEventListener('submit', e => {
   if (F.k === 'pagar') {
     if (!F.fecha) return mal('Falta la fecha.');
     guardar('medio', F.medio);
-    enviar({ op: 'pagar', fijoRef: F.x, monto: F.monto, fecha: F.fecha, medio: F.medio, categoria: F.categoria, repetir: F.repetir }, `${F.x.concepto} quedó pagado`);
+    enviar({ op: 'pagar', fijoRef: F.x, monto: F.monto, fecha: F.fecha, medio: F.medio, categoria: F.categoria, repetir: F.repetir, parcial: esParcial() }, esParcial() ? `Pago anotado. Quedan ${pesos(F.x.estimado - F.monto)} de ${F.x.concepto}` : `${F.x.concepto} quedó pagado`);
   }
   if (F.k === 'fijo') {
     if (!F.concepto.trim()) return mal('Poné el nombre del gasto fijo.');
