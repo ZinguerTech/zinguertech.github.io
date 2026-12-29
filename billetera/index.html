@@ -472,7 +472,18 @@ function formMov() {
 }
 function redibujar(html) {
   const h = $('#hoja'); h.dataset.ambito = F.x ? F.x.ambito : F.ambito;
-  if (h.open && $('#f')) { const y = h.scrollTop, a = document.activeElement?.id; h.innerHTML = html; h.scrollTop = y; if (a) document.getElementById(a)?.focus({ preventScroll: true }); }
+  if (h.open && $('#f')) {
+    const y = h.scrollTop, act = document.activeElement, f = $('#f');
+    // El campo donde se está escribiendo no se toca: si se rehace, el teclado del celular vuelve el cursor al principio.
+    const fijo = act?.matches('input') && f.contains(act) && act.id && [...f.children].find(n => n.contains(act));
+    const t = document.createElement('template'); t.innerHTML = html;
+    const nuevos = fijo ? [...t.content.firstElementChild.children] : [], k = nuevos.findIndex(n => n.querySelector('#' + act.id));
+    if (k >= 0) {
+      [...f.children].forEach(n => n !== fijo && n.remove());
+      fijo.before(...nuevos.slice(0, k)); fijo.after(...nuevos.slice(k + 1));
+    } else h.innerHTML = html;
+    h.scrollTop = y;
+  }
   else abrir(html);
 }
 function pista() {
@@ -497,6 +508,8 @@ function interpretar(s) {
     [/farmacia|medico|dentista|remedio/, 'Salud'], [/colegio|escuela|libro|curso/, 'Educación'], [/cena|restaurant|cine|salida|helado|pizza/, 'Salidas'], [/mueble|limpieza|ferreter/, 'Hogar'],
     [/chapa|material|sellador|tornillo|membrana|insumo/, 'Materiales e insumos'], [/herramienta|amoladora|taladro|disco/, 'Herramientas'], [/sueldo|jornal/, 'Sueldos'], [/monotributo|impuesto|\biva\b|patente/, 'Impuestos'], [/retiro/, 'Retiro del taller']];
   const k = reglas.find(([x]) => x.test(t)); if (k) r.categoria = k[1];
+  // "Saqué 200 mil de la empresa para la casa": sale de Empresa y se suma como ingreso en Casa.
+  if (S.usuario.admin && /\b(saque|sacamos|pase|pasamos|retire|retiro)\b/.test(t) && /\b(taller|empresa)\b.*\bcasa\b/.test(t)) Object.assign(r, { tipo: 'Gasto', ambito: 'Empresa', categoria: 'Retiro del taller' });
   const d = s.replace(/(\d[\d.,]*)\s*(mil(l[oó]n(es)?)?|k|palos?|lucas?)?(?![\wáéíóú])/i, ' ')
     .replace(/(?<![\wáéíóúñ])(pagu[eé]|pagamos|gast[eé]|gastamos|compr[eé]|compramos|cobr[eé]|cobramos|entr[oó]|entraron|pesos|ayer|hoy|((por|con|en)\s+)?(mercado ?pago|mp|efectivo|transferencia|tarjeta))(?![\wáéíóúñ])/gi, ' ')
     .replace(/[$]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^((de|en|por|para|la|el|del|un|una)\s+)+/i, '').replace(/\s+(por|con|en|de)$/i, '').trim();
