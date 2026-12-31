@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob:; frame-src 'self'; connect-src 'self' https://api.github.com https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
+<title>Administrador | Zinguer Tech</title>
+<link rel="icon" type="image/svg+xml" href="../img/gota-z.svg">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="entrada" hidden>
+  <img src="../img/gota-z.svg" alt="" width="44" height="56">
+  <h1>Administrador</h1>
+  <p>Para entrar necesitás tu clave de GitHub. Se crea una sola vez y queda guardada en este teléfono o computadora.</p>
+  <ol>
+    <li>Tocá <a id="crear" target="_blank" rel="noopener">Crear mi clave</a> y entrá con tu usuario de GitHub.</li>
+    <li>En <b>Repository access</b>, elegí <b>Only select repositories</b> y marcá <b>zinguertech.github.io</b>. El resto ya viene completo.</li>
+    <li>Tocá <b>Generate token</b>, copiá la clave y pegala acá abajo.</li>
+  </ol>
+  <form id="form-entrada">
+    <input type="text" name="usuario" autocomplete="username" value="zinguertech" hidden>
+    <label for="clave">Clave</label>
+    <input id="clave" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" required>
+    <p class="error" role="alert" hidden></p>
+    <button class="btn">Entrar</button>
+  </form>
+  <p class="chico">No le pases esta clave a nadie: quien la tenga puede cambiar tu web.</p>
+</main>
+
+<div id="panel" hidden>
+  <header>
+    <p><b>Tocá una foto para cambiarla</b></p>
+    <button id="ver-visitas" class="btn claro" type="button">Visitas</button>
+    <button id="salir" class="btn claro" type="button">Salir</button>
+  </header>
+  <p id="aviso" role="status" hidden></p>
+  <iframe id="web" title="Tu web, para tocar y cambiar las fotos"></iframe>
+</div>
+
+<dialog id="hoja" aria-labelledby="hoja-titulo">
+  <form id="form-foto">
+    <h2 id="hoja-titulo">Cambiar foto</h2>
+    <div class="marco"><img id="muestra" alt="Así se va a ver"></div>
+    <label class="btn" for="archivo">Elegir otra foto</label>
+    <input id="archivo" type="file" accept="image/*">
+    <p id="chica" class="chico" hidden>Esta foto es chica y puede verse borrosa.</p>
+    <div id="bloque-acomodar"><label for="acomodar">Acomodar el recorte</label><input id="acomodar" type="range" min="0" max="100" value="50"></div>
+    <div id="bloque-alt"><label for="alt">Qué se ve en la foto <span>(lo lee Google)</span></label><input id="alt" type="text" maxlength="160"></div>
+    <div id="bloque-pie"><label for="pie">Texto debajo de la foto</label><input id="pie" type="text" maxlength="80"></div>
+    <div id="bloque-anteriores" hidden><p class="rotulo">Fotos anteriores</p><div id="anteriores"></div></div>
+    <p class="error" role="alert" hidden></p>
+    <div class="acciones"><button class="btn claro" type="button" data-cerrar>Cancelar</button><button class="btn" id="guardar">Guardar en la web</button></div>
+  </form>
+</dialog>
+
+<dialog id="visitas" aria-labelledby="visitas-titulo">
+  <h2 id="visitas-titulo">Visitas</h2>
+  <form id="form-visitas" hidden>
+    <p>Falta conectar el contador, que es gratis. Se hace una sola vez.</p>
+    <ol>
+      <li>Creá tu cuenta en <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">GoatCounter</a>. En <b>Code</b> poné, por ejemplo, <b>zinguertech</b>.</li>
+      <li>En <b>Settings</b>, activá <b>Region</b> y agregá <b>AR</b> a la lista de países, para ver la provincia.</li>
+      <li>En tu usuario, entrá a <b>API</b> y creá una clave con el permiso <b>Read statistics</b>.</li>
+    </ol>
+    <label for="gc-codigo">Código (Code)</label>
+    <input id="gc-codigo" type="text" autocapitalize="off" spellcheck="false" pattern="[a-z0-9\-]+" required placeholder="zinguertech">
+    <label for="gc-clave">Clave de GoatCounter</label>
+    <input id="gc-clave" type="password" autocomplete="off" required>
+    <p class="error" role="alert" hidden></p>
+    <div class="acciones"><button class="btn claro" type="button" data-cerrar>Cerrar</button><button class="btn">Conectar</button></div>
+  </form>
+  <div id="datos-visitas" hidden>
+    <div class="periodos" role="group" aria-label="Período">
+      <button type="button" data-dias="1">Hoy</button><button type="button" data-dias="7">7 días</button><button type="button" data-dias="30" aria-pressed="true">30 días</button><button type="button" data-dias="0">Todo</button>
+    </div>
+    <p class="total"><b id="total">…</b> visitas</p>
+    <div id="barras"></div>
+    <div class="ejes"><span id="desde"></span><span id="hasta"></span></div>
+    <div class="listas"><div><h3>Desde qué lugar</h3><ul id="lugares"></ul></div><div><h3>Cómo llegaron</h3><ul id="origenes"></ul></div></div>
+    <p class="chico">El lugar es aproximado: sale de la conexión a internet. Tus propias visitas desde este equipo no se cuentan.</p>
+    <p class="error" role="alert" hidden></p>
+    <div class="acciones"><button class="btn claro" type="button" data-cerrar>Cerrar</button></div>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
