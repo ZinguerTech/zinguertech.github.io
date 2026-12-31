@@ -280,7 +280,7 @@ const Demo = {
 };
 
 /* ---------- Conexión con la planilla ---------- */
-const publicada = /(^|\.)github\.io$|^localhost$/.test(location.hostname);
+const publicada = /(^|\.)(zinguertech\.com|github\.io)$|^localhost$/.test(location.hostname);
 let codigo = null, demo = !publicada, S = null, sinSenal = false;
 const partir = s => { const m = String(s).trim().match(/([\w-]{20,})\.([0-9a-f]{64})\s*$/); return m && { id: m[1], clave: m[2], todo: m[0].trim() }; };
 const destino = id => (location.hostname === 'localhost' ? '/api/' : 'https://script.google.com/macros/s/') + id + '/exec';
