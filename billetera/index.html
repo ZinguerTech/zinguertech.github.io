@@ -296,7 +296,11 @@ async function pedir(p) {
   } catch { return { error: 'No pude conectar con la planilla. Revisá la señal y probá de nuevo.', codigo: 'red' }; }
   return r;
 }
-function tomar(r) { r.movs.forEach(m => { if (m.categoria === 'Combustible') m.categoria = 'Vehículo y combustible'; }); S = r; sinSenal = false; if (!demo) guardar('datos', r); if (!r.usuario.admin) ambito = 'Casa'; }
+// Mily carga sobre todo gastos de la casa: su app se abre en Casa y lo nuevo se anota en Casa, salvo que elija Empresa.
+let abierta = false;
+const esMily = () => /mil/i.test(S?.usuario.nombre || '');
+const alAbrir = () => { if (!abierta && esMily()) ambito = 'Casa'; abierta = true; };
+function tomar(r) { r.movs.forEach(m => { if (m.categoria === 'Combustible') m.categoria = 'Vehículo y combustible'; }); S = r; sinSenal = false; if (!demo) guardar('datos', r); if (!r.usuario.admin) ambito = 'Casa'; alAbrir(); }
 async function actualizar() {
   const r = await pedir({ op: 'estado' });
   if (r.error) {
@@ -325,7 +329,7 @@ async function enviar(p, listo) {
   }
   tomar(r); $('#hoja').close(); pintar(); aviso(listo);
 }
-function salir(msg) { codigo = null; S = null; guardar('codigo'); guardar('datos'); history.replaceState(null, '', location.pathname); bienvenida(msg); }
+function salir(msg) { abierta = false; codigo = null; S = null; guardar('codigo'); guardar('datos'); history.replaceState(null, '', location.pathname); bienvenida(msg); }
 
 /* ---------- Cuentas ---------- */
 let ambito = leer('ambito') || 'Casa', tab = 'inicio', mes = hoy().slice(0, 7), ocultar = !!leer('ocultar'), busca = '', filtro = '', verPagos = 'falta';
@@ -518,7 +522,7 @@ function interpretar(s) {
     .replace(/[$]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^((de|en|por|para|la|el|del|un|una)\s+)+/i, '').replace(/\s+(por|con|en|de)$/i, '').trim();
   r.detalle = d ? cap(d) : ''; return r;
 }
-const nuevoMov = tipo => { F = { k: 'mov', tipo, ambito, monto: 0, categoria: '', detalle: '', medio: leer('medio') || 'Mercado Pago', fecha: hoy(), obs: '' }; formMov(); };
+const nuevoMov = tipo => { F = { k: 'mov', tipo, ambito: esMily() ? 'Casa' : ambito, monto: 0, categoria: '', detalle: '', medio: leer('medio') || 'Mercado Pago', fecha: hoy(), obs: '' }; formMov(); };
 function formPase() {
   redibujar(`<form id="f">${cabeza('Pasar plata a la Casa')}
     <p>Se anota de una sola vez como gasto en Empresa y como ingreso en Casa.</p>
@@ -568,7 +572,7 @@ function bienvenida(msg = '') {
 }
 async function entrar(c) {
   codigo = c.todo; demo = false; guardar('codigo', codigo);
-  S = leer('datos'); if (S) { if (!S.usuario.admin) ambito = 'Casa'; pintar(); } else $('#app').innerHTML = '<p class="vacio" style="padding-top:40vh">Abriendo la billetera…</p>';
+  S = leer('datos'); if (S) { if (!S.usuario.admin) ambito = 'Casa'; alAbrir(); pintar(); } else $('#app').innerHTML = '<p class="vacio" style="padding-top:40vh">Abriendo la billetera…</p>';
   await actualizar();
 }
 
@@ -587,7 +591,7 @@ const A = {
   editar: (v, b) => { const m = S.movs[b.dataset.i]; F = { k: 'mov', ref: m, ...m }; formMov(); },
   pagar: (v, b) => formPagar(S.fijos[b.dataset.i]),
   espago: (v, b) => { const x = S.fijos[b.dataset.i]; $('#hoja').innerHTML = ''; formPagar(x, { monto: F.monto || x.estimado, medio: F.medio, fecha: F.fecha }); },
-  nuevofijo: () => { F = { k: 'fijo', concepto: '', ambito, monto: 0, vence: hoy() }; formFijo(); },
+  nuevofijo: () => { F = { k: 'fijo', concepto: '', ambito: esMily() ? 'Casa' : ambito, monto: 0, vence: hoy() }; formFijo(); },
   fijo: (v, b) => { const x = S.fijos[b.dataset.i]; F = { k: 'fijo', ref: x, concepto: x.concepto, ambito: x.ambito, monto: x.estimado, vence: x.vence }; formFijo(); },
   pagado: (v, b) => { const x = S.fijos[b.dataset.i]; confirmar(esc(x.concepto), `Pagado ${esc(nomDia(x.fecha).toLowerCase())}: ${pesos(x.real)}. Si fue un error, podés deshacerlo. Vuelve a pendiente y se borra el gasto que se había anotado.`, 'Deshacer el pago', () => enviar({ op: 'despagar', fijoRef: x }, 'Pago deshecho')); },
   borrarmov: () => { const m = F.ref; confirmar('Borrar movimiento', `Se borra «${esc(m.detalle)}» por ${pesos(m.monto)}. Si era el pago de un gasto fijo, ese gasto vuelve a pendiente.`, 'Borrar', () => enviar({ op: 'borrarMov', movRef: m }, 'Movimiento borrado')); },
@@ -645,7 +649,13 @@ $('#hoja').addEventListener('click', e => { if (e.target === e.currentTarget && 
 $('#hoja').addEventListener('cancel', e => { if (guardando) e.preventDefault(); });
 $('#hoja').addEventListener('close', () => { $('#hoja').innerHTML = ''; F = null; });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && S && !demo && !$('#hoja').open) actualizar(); });
+let oculta = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { oculta = Date.now(); return; }
+  if (!S || demo || $('#hoja').open) return;
+  if (Date.now() - oculta > 12e4) { abierta = false; alAbrir(); pintar(); }
+  actualizar();
+});
 
 /* ---------- Arranque ---------- */
 if (publicada) {
