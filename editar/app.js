@@ -37,10 +37,10 @@ function atributo(tag, n, v) {
   const limpio = tag.replace(new RegExp(`\\s${n}="[^"]*"`), '');
   return v == null ? limpio : limpio.replace(/\s*\/?>$/, () => ` ${n}="${esc(v)}">`);
 }
-// c: {ruta, rutaCelular, ancho, alto, posicion, alt, pie}; lo que falta no se toca.
-function cambiarHtml(html, b, c) {
-  const re = new RegExp(`<img\\b[^>]*\\ssrc="${regBase(b)}"[^>]*>`);
-  const m = html.match(re);
+// c: {ruta, rutaCelular, ancho, alto, posicion, alt, pie}; lo que falta no se toca. n: cuál, si la foto está en más de un lugar.
+function cambiarHtml(html, b, c, n = 0) {
+  const re = new RegExp(`<img\\b[^>]*\\ssrc="${regBase(b)}"[^>]*>`, 'g');
+  const m = [...html.matchAll(re)][n];
   if (!m) throw new Error('No encontré esa foto en la web. Recargá la página y probá de nuevo.');
   let tag = m[0];
   if (c.ruta) {
@@ -130,12 +130,12 @@ $('web').addEventListener('load', () => {
   const d = $('web').contentDocument;
   if (!d || !d.querySelector('.hero-foto')) return;
   const estilo = d.createElement('style');
-  estilo.textContent = 'main img{cursor:pointer}main img.foto{outline:3px dashed #1A86C7;outline-offset:-3px}.hero{cursor:pointer}.flotante{display:none!important}';
+  estilo.textContent = 'main img{cursor:pointer}main img{outline:3px dashed #1A86C7;outline-offset:-3px}.prob img{outline-color:#fff}.hero{cursor:pointer}.movil{display:none!important}';
   d.head.append(estilo);
   d.addEventListener('click', ev => {
     const link = ev.target.closest('a');
     if (link && (link.getAttribute('href') || '').startsWith('#')) return;
-    if (ev.target.closest('.menu-btn')) return;
+    if (ev.target.closest('.lista button, summary')) return;
     ev.preventDefault();
     if (ev.target.closest('video')) return avisar('El video no se cambia desde acá.', 5);
     const img = ev.target.closest('main img') || (ev.target.closest('.hero') && d.querySelector('.hero-foto img'));
@@ -146,7 +146,8 @@ $('web').addEventListener('load', () => {
 let actual = null;
 function abrirHoja(img) {
   const caja = img.getBoundingClientRect(), pie = img.nextElementSibling;
-  actual = { img, base: base(img.dataset.nueva || img.getAttribute('src')), portada: !!img.closest('.hero-foto'), pie: pie && pie.tagName === 'FIGCAPTION' ? pie : null, origen: null, anterior: null };
+  const suBase = i => base(i.dataset.nueva || i.getAttribute('src') || '');
+  actual = { img, n: [...img.ownerDocument.querySelectorAll('main img')].filter(i => suBase(i) === suBase(img)).indexOf(img), base: base(img.dataset.nueva || img.getAttribute('src')), portada: !!img.closest('.hero-foto'), pie: pie && pie.tagName === 'FIGCAPTION' ? pie : null, origen: null, anterior: null };
   error($('hoja')); $('archivo').value = ''; $('chica').hidden = true;
   $('muestra').src = img.currentSrc || img.src;
   $('muestra').style.objectPosition = $('web').contentWindow.getComputedStyle(img).objectPosition;
@@ -199,7 +200,7 @@ $('form-foto').addEventListener('submit', async ev => {
       } else if (a.anterior) {
         c.ruta = a.anterior; c.ancho = $('muestra').naturalWidth; c.alto = $('muestra').naturalHeight; vista = $('muestra').src;
       }
-      await guardarEnWeb('Foto cambiada desde el administrador: ' + (c.alt || 'portada'), archivos, h => cambiarHtml(h, a.base, c));
+      await guardarEnWeb('Foto cambiada desde el administrador: ' + (c.alt || 'portada'), archivos, h => cambiarHtml(h, a.base, c, a.n));
       if (vista) { a.img.dataset.nueva = c.ruta; const s = a.portada && a.img.parentElement.querySelector('source'); if (s) s.remove(); a.img.src = vista; }
       if (a.movida) a.img.style.objectPosition = `${c.posicion}% ${c.posicion}%`;
       if (!a.portada) a.img.alt = c.alt;
