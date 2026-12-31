@@ -51,7 +51,17 @@
 <meta name="theme-color" content="#181A1F">
 <link rel="icon" type="image/svg+xml" href="img/gota-z.svg">
 <link rel="preload" href="fonts/archivo-condensada.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js')</script>
+<script>
+(function(h){
+  h.classList.add('js');
+  // Sin movimiento para quien lo pidió en su equipo ni dentro del administrador
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]editar=/.test(location.search))return;
+  h.classList.add('mov');
+  // La entrada animada se ve una sola vez por visita
+  try{if(sessionStorage.getItem('zt-entrada'))return;sessionStorage.setItem('zt-entrada','1')}catch(e){}
+  if(!location.hash)h.classList.add('abre');
+})(document.documentElement);
+</script>
 <style>
 /* Hallmark · redesign: full · theme: brand (Zinguer Tech) · genre: editorial · hero: Poster · copy: verbatim */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, las fotos vienen en muchas proporciones; cada servicio usa la composición que su foto admite */
@@ -219,6 +229,44 @@ footer .datos{display:grid;gap:var(--space-lg)}
 footer a{display:inline-block;padding-block:var(--space-xs);color:var(--blanco);text-decoration:none}
 footer a:hover{text-decoration:underline}
 
+/* Entrada: cae la gota, se dibuja la Z, aparece el nombre y se levanta la chapa */
+.entrada{display:none}
+.abre .entrada{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--grafito);color:var(--blanco);animation:levanta .6s cubic-bezier(.7,0,.2,1) 1.75s forwards}
+.entrada div{display:flex;align-items:center;gap:.28em;font:900 clamp(2rem,9vw,5rem)/1 var(--titular);white-space:nowrap}
+.entrada svg{width:.95em;height:1.21em;overflow:visible;transform-origin:50% 100%;animation:cae .45s cubic-bezier(.5,0,.9,.6) both,aplasta .5s ease-out .45s}
+.entrada .z{fill:none;stroke:var(--blanco);stroke-width:13;stroke-dasharray:1;stroke-dashoffset:1;animation:traza .5s cubic-bezier(.5,0,.2,1) .7s forwards}
+.entrada span{clip-path:inset(0 100% 0 0);animation:descubre .55s cubic-bezier(.6,0,.2,1) .95s forwards}
+@keyframes cae{from{transform:translateY(-70vh)}}
+@keyframes aplasta{25%{transform:scale(1.18,.8)}60%{transform:scale(.95,1.06)}}
+@keyframes traza{to{stroke-dashoffset:0}}
+@keyframes descubre{to{clip-path:inset(0)}}
+@keyframes levanta{to{transform:translateY(-100%);visibility:hidden}}
+
+/* Movimiento al bajar */
+.mov .sube{opacity:0;transform:translateY(32px)}
+.mov .sube.ya{opacity:1;transform:none;transition:opacity .7s ease-out var(--d,0s),transform .9s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+.mov .sube img{clip-path:inset(0 100% 0 0)}
+.mov .sube.ya img{clip-path:inset(0);transition:clip-path 1s cubic-bezier(.6,0,.15,1) var(--d,0s)}
+.mov .hero h1 span,.mov .hero .guia,.mov .hero .btn{animation:asoma .9s cubic-bezier(.16,1,.3,1) backwards}
+.mov .hero h1 span+span{animation-delay:.1s}
+.mov .hero .guia{animation-delay:.2s}
+.mov .hero .btn{animation-delay:.3s}
+.mov.abre .hero h1 span{animation-delay:1.95s}
+.mov.abre .hero h1 span+span{animation-delay:2.05s}
+.mov.abre .hero .guia{animation-delay:2.15s}
+.mov.abre .hero .btn{animation-delay:2.25s}
+@keyframes asoma{from{opacity:0;transform:translateY(36px)}}
+
+/* Piezas que plegamos */
+.piezas{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xl) var(--space-lg)}
+.piezas svg{display:block;width:100%;max-width:190px;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:var(--space-sm)}
+.piezas .obra{stroke:var(--gris-claro);stroke-width:1.6}
+.piezas polyline{stroke:var(--celeste);stroke-width:3.4}
+.piezas b{display:block;font-size:1.15rem;line-height:1.25}
+.piezas span{display:block;font-size:var(--t-chico);line-height:1.4;color:var(--gris)}
+.mov .piezas .obra{opacity:0;transition:opacity .6s}
+.mov .piezas .plegada .obra{opacity:1}
+
 /* WhatsApp flotante */
 .flotante{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--whatsapp);display:flex;align-items:center;justify-content:center;box-shadow:var(--sombra);transition:transform .22s ease-out,opacity .22s ease-out,visibility .22s}
 .js .flotante:not(.visible){opacity:0;visibility:hidden;transform:translateY(16px)}
@@ -273,6 +321,7 @@ footer a:hover{text-decoration:underline}
   .serv-zing{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--space-lg) var(--space-xl);align-items:center}
   .zing-grande{aspect-ratio:16/10}
   .tira{grid-column:1 / -1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;padding:0;overflow:visible}
+  .piezas{grid-column:1 / -1;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:var(--space-lg)}
   .luz-vent{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
   .luz-vent .foto,.luz-vent .luz .foto+.foto{height:420px}
 
@@ -307,6 +356,7 @@ footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
+<div class="entrada" aria-hidden="true"><div><svg viewBox="10 0 80 102"><path fill="#2F9AD6" d="M50 0C54 20 88 38 88 64A38 38 0 0 1 12 64C12 38 46 20 50 0Z"/><path class="z" pathLength="1" d="M27 44.5H66L34 80.5H74"/></svg><span>ZINGUER TECH</span></div></div>
 
 <header>
   <div class="wrap barra">
@@ -425,6 +475,13 @@ footer a:hover{text-decoration:underline}
           <img class="foto" src="img/servicio-zingueria.jpg" alt="Detalle del colector de chapa prepintada negra" loading="lazy">
           <img class="foto" src="img/zing-bajada-muro.jpg" alt="Bajada de chapa prepintada negra sobre un muro blanco" loading="lazy">
         </div>
+        <ul class="piezas" aria-label="Piezas que plegamos">
+          <li><svg viewBox="0 0 120 90" aria-hidden="true"><path class="obra" d="M20 6V84 M20 12l-8 8 M20 28l-8 8 M20 44l-8 8 M20 60l-8 8 M20 76l-8 8"/><polyline points="22,20 28,20 28,64 84,64 84,30 76,30"/></svg><b>Canaletas</b><span>Externas, desarrollo 400 a 600</span></li>
+          <li><svg viewBox="0 0 120 90" aria-hidden="true"><path class="obra" d="M20 6V84 M20 12l-8 8 M20 28l-8 8 M20 44l-8 8 M20 60l-8 8 M20 76l-8 8M30 76q5 -8 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/><polyline points="32,12 26,18 26,50 88,60 88,68"/></svg><b>Babetas</b><span>Desarrollo 300 a 600 o a medida</span></li>
+          <li><svg viewBox="0 0 120 90" aria-hidden="true"><path class="obra" d="M10 34q5 -8 10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/><polyline points="50,20 90,20 90,74 80,74 80,68"/></svg><b>Cenefas</b><span>Desarrollo 300 a 600 o a medida</span></li>
+          <li><svg viewBox="0 0 120 90" aria-hidden="true"><path class="obra" d="M28 6V84 M28 12l-8 8 M28 28l-8 8 M28 44l-8 8 M28 60l-8 8 M28 76l-8 8"/><polyline points="42,24 42,70 88,70 88,20 38,20"/></svg><b>Bajadas</b><span>8x10, 10x12 o 15x15 cm</span></li>
+          <li><svg viewBox="0 0 120 90" aria-hidden="true"><path class="obra" d="M14 76L60 44L106 76"/><polyline points="14,66 14,56 60,24 106,56 106,66"/></svg><b>Cumbreras</b><span>A medida</span></li>
+        </ul>
       </article>
 
       <div class="pareja luz-vent">
@@ -610,6 +667,62 @@ footer a:hover{text-decoration:underline}
   function mostrar(){flotante.classList.toggle('visible',!enPortada&&!enCierre)}
   new IntersectionObserver(function(c){enPortada=c[c.length-1].isIntersecting;mostrar()},{rootMargin:'-40% 0px 0px 0px'}).observe(document.getElementById('inicio'));
   new IntersectionObserver(function(c){enCierre=c[c.length-1].isIntersecting;mostrar()}).observe(document.querySelector('.cta .btn'));
+
+  // Movimiento
+  var html=document.documentElement;
+  if(html.classList.contains('abre')){
+    var tapa=document.querySelector('.entrada'),sacar=function(){tapa.remove();html.classList.remove('abre')};
+    tapa.addEventListener('click',sacar);setTimeout(sacar,3300);
+  }
+  if(html.classList.contains('mov')){
+    // Una foto tapada no se carga sola (loading="lazy"): se la pide y se espera, como mucho un segundo y medio
+    var mostrarYa=function(x){
+      var foto=x.querySelector('img'),ya=function(){x.classList.add('ya')};
+      if(!foto)return ya();
+      foto.loading='eager';setTimeout(ya,1500);foto.decode().then(ya,ya);
+    };
+    var ojo=new IntersectionObserver(function(c){c.forEach(function(e){if(e.isIntersecting){ojo.unobserve(e.target);mostrarYa(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    var preparar=function(sel,clase,paso){document.querySelectorAll(sel).forEach(function(x){
+      x.classList.add(clase);
+      if(paso)x.style.setProperty('--d',[].indexOf.call(x.parentElement.children,x)*paso+'s');
+      ojo.observe(x);
+    })};
+    preparar('main section:not(.hero) h2,.cabeza .guia,.servicio .dice,.caso .dice,.mant-texto p,.rubro','sube');
+    preparar('.pasos li','sube',.1);
+    preparar('.humedad figure,.mant-fotos figure,.par figure','sube',.12);
+
+    // Plegado: cada pieza arranca como chapa plana y se dobla hasta su forma final
+    var plegar=function(svg){
+      var linea=svg.querySelector('polyline'),fin=linea.getAttribute('points'),n=fin.split(' ').map(function(p){return p.split(',').map(Number)});
+      var lados=[],k=0,i;
+      for(i=0;i<n.length-1;i++){var dx=n[i+1][0]-n[i][0],dy=n[i+1][1]-n[i][1];lados.push({l:Math.hypot(dx,dy),a:Math.atan2(dy,dx)});if(lados[i].l>lados[k].l)k=i}
+      var giro=function(a,b){var d=b-a;return Math.atan2(Math.sin(d),Math.cos(d))};
+      var base=lados[k].a,plana=Math.abs(base)>Math.PI/2+.01?Math.PI*Math.sign(base):0;
+      var suave=function(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+      var medio=[(n[k][0]+n[k+1][0])/2,(n[k][1]+n[k+1][1])/2],pliegues=n.length-2;
+      var dibujar=function(t){
+        // Primero los bordes, al final los pliegues grandes, como en la plegadora
+        var dobla=function(v){var lejos=v<=k?v-1:n.length-2-v;return suave(t*(pliegues+1)/2-lejos*.7)};
+        var a0=plana+(base-plana)*suave(t*1.4-.4),h=lados[k].l/2,q=[];
+        q[k]=[medio[0]-Math.cos(a0)*h,medio[1]-Math.sin(a0)*h];q[k+1]=[medio[0]+Math.cos(a0)*h,medio[1]+Math.sin(a0)*h];
+        for(var j=k+1,a=a0;j<lados.length;j++){a+=giro(lados[j-1].a,lados[j].a)*dobla(j);q[j+1]=[q[j][0]+Math.cos(a)*lados[j].l,q[j][1]+Math.sin(a)*lados[j].l]}
+        for(j=k-1,a=a0;j>=0;j--){a-=giro(lados[j].a,lados[j+1].a)*dobla(j+1);q[j]=[q[j+1][0]-Math.cos(a)*lados[j].l,q[j+1][1]-Math.sin(a)*lados[j].l]}
+        var xs=q.map(function(p){return p[0]}),min=Math.min.apply(0,xs),max=Math.max.apply(0,xs),e=Math.min(1,114/(max-min)),cx=(min+max)/2;
+        var corre=Math.max(0,3-(cx-(max-min)*e/2))-Math.max(0,cx+(max-min)*e/2-117);
+        linea.setAttribute('points',q.map(function(p){return (cx+(p[0]-cx)*e+corre).toFixed(1)+','+(45+(p[1]-45)*e).toFixed(1)}).join(' '));
+      };
+      dibujar(0);
+      return function(espera){
+        var ini;requestAnimationFrame(function paso(t){
+          ini=ini||t+espera;var v=(t-ini)/1700;
+          if(v<1){dibujar(Math.max(0,v));requestAnimationFrame(paso)}
+          else{linea.setAttribute('points',fin);svg.classList.add('plegada')}
+        });
+      };
+    };
+    var piezas=new Map(),taller=new IntersectionObserver(function(c){c.forEach(function(e){if(e.isIntersecting){taller.unobserve(e.target);var p=piezas.get(e.target);p.f(p.d)}})},{threshold:.6});
+    document.querySelectorAll('.piezas svg').forEach(function(x,i){piezas.set(x,{f:plegar(x),d:300+i*180});taller.observe(x)});
+  }
 
   // Contador de visitas (GoatCounter, sin cookies). Se activa desde /editar/ y no cuenta a quien administra la web.
   var codigo=document.querySelector('meta[name="zt-visitas"]').content,propia=window.top!==window||navigator.webdriver;
