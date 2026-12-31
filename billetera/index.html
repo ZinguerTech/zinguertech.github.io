@@ -161,7 +161,7 @@ const ICONOS = {
   "Servicios": '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
   "Impuestos": '<line x1="3" x2="21" y1="22" y2="22"/> <line x1="6" x2="6" y1="18" y2="11"/> <line x1="10" x2="10" y1="18" y2="11"/> <line x1="14" x2="14" y1="18" y2="11"/> <line x1="18" x2="18" y1="18" y2="11"/> <polygon points="12 2 20 7 4 7"/>',
   "Supermercado": '<circle cx="8" cy="21" r="1"/> <circle cx="19" cy="21" r="1"/> <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
-  "Combustible": '<line x1="3" x2="15" y1="22" y2="22"/> <line x1="4" x2="14" y1="9" y2="9"/> <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/> <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>',
+  "Vehículo y combustible": '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/> <circle cx="7" cy="17" r="2"/> <path d="M9 17h6"/> <circle cx="17" cy="17" r="2"/>',
   "Salud": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/> <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
   "Educación": '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/> <path d="M22 10v6"/> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
   "Hogar": '<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/> <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/> <path d="M4 18v2"/> <path d="M20 18v2"/> <path d="M12 4v9"/>',
@@ -175,8 +175,8 @@ const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const CATS = {
-  Casa: { Gasto: ['Supermercado', 'Servicios', 'Alquiler', 'Combustible', 'Salud', 'Educación', 'Hogar', 'Actividades', 'Salidas', 'Impuestos', 'Seguros', 'Créditos', 'Sueldos', 'Otros'], Ingreso: ['Ingreso familiar', 'Otros'] },
-  Empresa: { Gasto: ['Materiales e insumos', 'Herramientas', 'Sueldos', 'Alquiler', 'Servicios', 'Impuestos', 'Combustible', 'Seguros', 'Créditos', 'Retiro del taller', 'Otros'], Ingreso: ['Ventas', 'Otros'] }
+  Casa: { Gasto: ['Supermercado', 'Servicios', 'Alquiler', 'Vehículo y combustible', 'Salud', 'Educación', 'Hogar', 'Actividades', 'Salidas', 'Impuestos', 'Seguros', 'Créditos', 'Sueldos', 'Otros'], Ingreso: ['Ingreso familiar', 'Otros'] },
+  Empresa: { Gasto: ['Materiales e insumos', 'Herramientas', 'Sueldos', 'Alquiler', 'Servicios', 'Impuestos', 'Vehículo y combustible', 'Seguros', 'Créditos', 'Retiro del taller', 'Otros'], Ingreso: ['Ventas', 'Otros'] }
 };
 const MEDIOS = ['Mercado Pago', 'Efectivo', 'Transferencia', 'Tarjeta'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -228,11 +228,11 @@ const Demo = {
       mov(dd(ym, 1), 'Casa', 'Ingreso', 'Ingreso familiar', 'Aporte de Luis (retiro del taller)', k(900000), 'Transferencia', 'Luis');
       mov(dd(ym, 2), 'Empresa', 'Gasto', 'Materiales e insumos', 'Chapa galvanizada', k(620000), 'Mercado Pago', 'Luis');
       mov(dd(ym, 3), 'Casa', 'Gasto', 'Supermercado', 'Compra grande', k(186000), 'Tarjeta', 'Esposa');
-      mov(dd(ym, 8), 'Casa', 'Gasto', 'Combustible', 'Nafta', k(62000), 'Mercado Pago', 'Luis');
+      mov(dd(ym, 8), 'Casa', 'Gasto', 'Vehículo y combustible', 'Nafta', k(62000), 'Mercado Pago', 'Luis');
       mov(dd(ym, 12), 'Casa', 'Gasto', 'Supermercado', 'Compra semanal', k(132000), 'Tarjeta', 'Esposa');
       mov(dd(ym, 15), 'Empresa', 'Ingreso', 'Ventas', 'Canaletas y babetas', k(1150000), 'Mercado Pago', 'Luis');
       mov(dd(ym, 18), 'Casa', 'Gasto', 'Salud', 'Farmacia', k(28500), 'Efectivo', 'Esposa');
-      mov(dd(ym, 21), 'Empresa', 'Gasto', 'Combustible', 'Gasoil camioneta', k(94000), 'Tarjeta', 'Luis');
+      mov(dd(ym, 21), 'Empresa', 'Gasto', 'Vehículo y combustible', 'Gasoil camioneta', k(94000), 'Tarjeta', 'Luis');
       mov(dd(ym, 23), 'Casa', 'Gasto', 'Salidas', 'Cena en familia', k(74000), 'Mercado Pago', 'Luis');
       [['Casa', 'Alquiler casa', 480000, 'Alquiler', 1], ['Empresa', 'Alquiler taller', 550000, 'Alquiler', 1], ['Casa', 'Luz casa', 40000, 'Servicios', 1]].forEach(([a, c, e, cat, n]) => {
         const real = c === 'Luz casa' && i === 5 ? 45000 : e;
@@ -296,7 +296,7 @@ async function pedir(p) {
   } catch { return { error: 'No pude conectar con la planilla. Revisá la señal y probá de nuevo.', codigo: 'red' }; }
   return r;
 }
-function tomar(r) { S = r; sinSenal = false; if (!demo) guardar('datos', r); if (!r.usuario.admin) ambito = 'Casa'; }
+function tomar(r) { r.movs.forEach(m => { if (m.categoria === 'Combustible') m.categoria = 'Vehículo y combustible'; }); S = r; sinSenal = false; if (!demo) guardar('datos', r); if (!r.usuario.admin) ambito = 'Casa'; }
 async function actualizar() {
   const r = await pedir({ op: 'estado' });
   if (r.error) {
@@ -338,13 +338,15 @@ function cuentas(ym) {
   const falta = suma(fijosA().filter(x => !x.pagado && x.vence.startsWith(ym)), x => x.estimado);
   return { entro, salio, falta, saldo: entro - salio - falta };
 }
+const VEHICULO = /\b(spin|saveiro|chevrolet|autos?|camionetas?|motos?|vehiculos?|nafta|gasoil|combustible|patente|vtv|peajes?|estacionamiento|mecanico|gomeria|lavadero|lavado(?! de ropa)|alineacion|amortiguador(es)?|embrague)\b|cambios? de aceite/;
 const catDeFijo = x => {
   const t = llano(x.concepto), hay = r => r.test(t);
+  if (hay(VEHICULO)) return 'Vehículo y combustible';
   if (hay(/alquil/)) return 'Alquiler';
-  if (hay(/monotrib|impuest|iva|afip|arca|tasa|inmobil|patente|brutos|\bapi\b/)) return 'Impuestos';
+  if (hay(/monotrib|impuest|iva|afip|arca|tasa|inmobil|brutos|\bapi\b/)) return 'Impuestos';
   if (hay(/obra social|prepaga|medic/)) return 'Salud';
   if (hay(/colegio|escuela|cuota esc|univers|jardin|ingles/)) return 'Educación';
-  if (hay(/seguro|accident|sancor|saveiro/)) return 'Seguros';
+  if (hay(/seguro|accident|sancor/)) return 'Seguros';
   if (hay(/credito|prestamo|macro/)) return 'Créditos';
   if (hay(/futbol|baile|gimnas|club|teatro/)) return 'Actividades';
   if (hay(/lacteo|super/) && x.ambito === 'Casa') return 'Supermercado';
@@ -505,9 +507,9 @@ function interpretar(s) {
   if (S.usuario.admin) { if (/\b(taller|empresa)\b/.test(t)) r.ambito = 'Empresa'; else if (/\bcasa\b/.test(t)) r.ambito = 'Casa'; }
   if (/mercado ?pago|\bmp\b/.test(t)) r.medio = 'Mercado Pago'; else if (/efectivo/.test(t)) r.medio = 'Efectivo'; else if (/transfer/.test(t)) r.medio = 'Transferencia'; else if (/tarjeta|credito|debito/.test(t)) r.medio = 'Tarjeta';
   if (/\bayer\b/.test(t)) r.fecha = masDias(hoy(), -1);
-  const reglas = [[/super\b|supermercado|almacen|carnicer|verduler|panader/, 'Supermercado'], [/\bluz\b|\bgas\b|\bagua\b|internet|celular|telefono/, 'Servicios'], [/alquiler/, 'Alquiler'], [/nafta|gasoil|combustible/, 'Combustible'],
+  const reglas = [[VEHICULO, 'Vehículo y combustible'], [/super\b|supermercado|almacen|carnicer|verduler|panader/, 'Supermercado'], [/\bluz\b|\bgas\b|\bagua\b|internet|celular|telefono/, 'Servicios'], [/alquiler/, 'Alquiler'], 
     [/farmacia|medico|dentista|remedio/, 'Salud'], [/colegio|escuela|libro|curso/, 'Educación'], [/cena|restaurant|cine|salida|helado|pizza/, 'Salidas'], [/mueble|limpieza|ferreter/, 'Hogar'],
-    [/chapa|material|sellador|tornillo|membrana|insumo/, 'Materiales e insumos'], [/herramienta|amoladora|taladro|disco/, 'Herramientas'], [/sueldo|jornal/, 'Sueldos'], [/monotributo|impuesto|\biva\b|patente/, 'Impuestos'], [/retiro/, 'Retiro del taller']];
+    [/chapa|material|sellador|tornillo|membrana|insumo/, 'Materiales e insumos'], [/herramienta|amoladora|taladro|disco/, 'Herramientas'], [/sueldo|jornal/, 'Sueldos'], [/monotributo|impuesto|\biva\b/, 'Impuestos'], [/retiro/, 'Retiro del taller']];
   const k = reglas.find(([x]) => x.test(t)); if (k) r.categoria = k[1];
   // "Saqué 200 mil de la empresa para la casa": sale de Empresa y se suma como ingreso en Casa.
   if (S.usuario.admin && /\b(saque|sacamos|pase|pasamos|retire|retiro)\b/.test(t) && /\b(taller|empresa)\b.*\bcasa\b/.test(t)) Object.assign(r, { tipo: 'Gasto', ambito: 'Empresa', categoria: 'Retiro del taller' });
