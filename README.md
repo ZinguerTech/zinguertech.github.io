@@ -2,7 +2,7 @@
 
 Web de Zinguer Tech - Impermeabilización y Zinguería, Rafaela (Santa Fe).
 
-https://zinguertech.github.io
+https://zinguertech.com
 
 ## Administrador
 

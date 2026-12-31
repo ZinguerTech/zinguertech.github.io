@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zinguertech.github.io/sitemap.xml
+Sitemap: https://zinguertech.com/sitemap.xml
