@@ -1,6 +1,8 @@
 // Administrador de la web: cambia fotos guardando directo en el repositorio de GitHub.
 // La clave (token) vive solo en este equipo y viaja solo a api.github.com.
 'use strict';
+// La clave nunca se carga en una página sin candado
+if(location.protocol==='http:'&&location.hostname.endsWith('zinguertech.com'))location.replace('https:'+location.href.slice(5));
 const REPO = 'zinguertech/zinguertech.github.io', RAMA = 'main';
 const $ = id => document.getElementById(id);
 const leer = k => { try { return localStorage.getItem('zt-' + k); } catch { return null; } };
