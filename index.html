@@ -47,6 +47,7 @@
  ]
 }
 </script>
+<meta name="zt-visitas" content="">
 <meta name="theme-color" content="#181A1F">
 <link rel="icon" type="image/svg+xml" href="img/gota-z.svg">
 <link rel="preload" href="fonts/archivo-condensada.woff2" as="font" type="font/woff2" crossorigin>
@@ -609,6 +610,14 @@ footer a:hover{text-decoration:underline}
   function mostrar(){flotante.classList.toggle('visible',!enPortada&&!enCierre)}
   new IntersectionObserver(function(c){enPortada=c[c.length-1].isIntersecting;mostrar()},{rootMargin:'-40% 0px 0px 0px'}).observe(document.getElementById('inicio'));
   new IntersectionObserver(function(c){enCierre=c[c.length-1].isIntersecting;mostrar()}).observe(document.querySelector('.cta .btn'));
+
+  // Contador de visitas (GoatCounter, sin cookies). Se activa desde /editar/ y no cuenta a quien administra la web.
+  var codigo=document.querySelector('meta[name="zt-visitas"]').content,propia=window.top!==window||navigator.webdriver;
+  try{propia=propia||localStorage.getItem('zt-no-contar')}catch(e){}
+  if(/^[a-z0-9-]+$/.test(codigo)&&!propia){
+    var url='https://'+codigo+'.goatcounter.com/count?p=%2F&t='+encodeURIComponent(document.title)+'&r='+encodeURIComponent(document.referrer)+'&s='+screen.width+'&q='+encodeURIComponent(location.search)+'&rnd='+Math.random().toString(36).slice(2,7);
+    if(!navigator.sendBeacon||!navigator.sendBeacon(url))new Image().src=url;
+  }
 })();
 </script>
 </body>
