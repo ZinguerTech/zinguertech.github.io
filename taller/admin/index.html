@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8">
+<title>Taller, administrador</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0e5685"><link rel="manifest" href="/taller/admin/app.webmanifest"><link rel="icon" href="/taller/icono-192.png"><link rel="apple-touch-icon" href="/taller/icono-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151b);--ink:light-dark(#1b1f26,#eef3f7);--sub:light-dark(#4c545f,#a9b6c2);--chapa:light-dark(#e6ecf1,#1d262f);--linea:light-dark(#c6ced6,#35424f);--banda:light-dark(#0e5685,#0b3f62);--cel:light-dark(#1571ab,#6fc0ee);--sobre:light-dark(#fff,#0b1a26);--go:#25d366;--goink:#08210f;--mal:light-dark(#b5310f,#ff9a7a);--malbg:light-dark(#ffe6dd,#45200f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1{font-size:clamp(32px,8vw,44px);line-height:1.05;font-weight:750;font-stretch:84%;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.1;font-weight:730;font-stretch:88%;margin:32px 0 12px}
+h3{font-size:20px;line-height:1.15;font-weight:700;font-stretch:90%}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:6px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--chapa)}
+:focus-visible{outline:3px solid var(--cel);outline-offset:2px}
+.w{max-width:960px;margin:auto;padding-inline:16px}
+.banda{background:var(--banda);color:#fff;padding:20px 0 24px}
+.banda :focus-visible{outline-color:#fff}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hora{font-size:clamp(64px,21vw,116px);font-weight:800;font-stretch:76%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:10px 0 6px}
+.lk{display:grid;place-items:center;text-decoration:none;font-weight:700;background:#25d366;color:#06210f}.big{width:100%;min-height:72px;font-size:22px;border-radius:8px}
+.go{background:var(--go);color:var(--goink)}.pri{background:var(--cel);color:var(--sobre)}
+.cla{background:#fff;color:#0e5685}.lin{background:none;border:1.5px solid currentColor}
+.sub{color:var(--sub);font-size:15px}.banda .sub{color:#d5e6f2}
+.num{font-variant-numeric:tabular-nums}
+.ahora{background:var(--go);color:var(--goink);padding:14px 0}
+.ahora b.t{font-size:30px;font-stretch:80%;font-variant-numeric:tabular-nums}
+.ahora button{background:var(--goink);color:#fff}
+.aviso{background:var(--malbg);color:var(--mal);padding:12px 0;font-weight:600}
+.ejem{padding:8px 0;background:var(--chapa);font-size:14px;color:var(--sub)}
+.tar{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:none;border-bottom:1px solid var(--linea);border-radius:0;padding:12px 0;min-height:60px;font-weight:600;font-size:17px}
+.tar i{flex:none;width:32px;height:32px;border:2px solid var(--sub);border-radius:6px;display:grid;place-items:center}
+.tar[aria-pressed=true] i{background:var(--cel);border-color:var(--cel);color:var(--sobre)}
+.tar[aria-pressed=true]{color:var(--sub)}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cajas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.caja{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--chapa);border-radius:10px;padding:16px;font-weight:400;align-items:stretch}
+.caja .cli{font-size:26px;font-weight:760;font-stretch:84%;line-height:1.05}
+.pasos{display:flex;gap:4px;margin-top:auto;padding-top:6px}
+.pasos span{flex:1;border-top:6px solid var(--linea);padding-top:5px;font-size:13px;color:var(--sub)}
+.pasos .ok{border-color:var(--cel);color:var(--ink)}.pasos .run{border-color:var(--go);color:var(--ink);font-weight:700}
+.chip{display:inline-block;border-radius:4px;padding:3px 9px;font-size:14px;font-weight:700;background:var(--malbg);color:var(--mal)}
+.chip.ok{background:var(--cel);color:var(--sobre)}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}
+.datos b{display:block;font-size:21px;font-stretch:86%;line-height:1.15}
+.et{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
+.et .t{font-size:22px;font-weight:750;font-stretch:84%}
+.et .bs{grid-column:1/-1;display:flex;gap:8px}.et .bs button{flex:1}
+.pza{background:var(--chapa);border-radius:10px;padding:16px;margin-bottom:12px}
+.pza svg.perf{display:block;width:100%;max-width:440px;margin:8px auto}
+.tira{display:flex;height:44px;background:var(--bg);border:2px solid var(--ink);margin:6px 0}
+.tira span{display:grid;place-items:center;font-size:13px;overflow:hidden;font-weight:600}.tira span+span{border-left:2px dashed var(--cel)}
+.nota{border-bottom:1px solid var(--linea);padding:12px 0}.nota .fila{flex-wrap:nowrap}.nota button{flex:none}
+.lis li{padding:8px 0 8px 18px;position:relative}.lis li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:3px;background:var(--cel)}
+pre{white-space:pre-wrap;font:inherit;background:var(--chapa);border-radius:10px;padding:16px;margin:0;overflow-wrap:anywhere}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:7px 0}
+.bar div{height:26px;background:var(--chapa)}.bar div i{display:block;height:100%;background:var(--cel)}.bar.ob div i{background:var(--ink)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.bar small{grid-column:2/-1;color:var(--sub);font-size:13px;margin-top:-6px}
+details{border-bottom:1px solid var(--linea)}summary{padding:14px 0;cursor:pointer;font-weight:650;min-height:48px}details pre{margin-bottom:14px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom,0);z-index:5}
+nav .w{display:flex;padding-inline:6px}nav button{flex:1;background:none;border-radius:0;display:grid;justify-items:center;gap:2px;font-size:13px;padding:8px 2px;color:var(--sub);min-height:60px}
+nav button[aria-current=true]{color:var(--cel);box-shadow:inset 0 3px var(--cel)}
+#mic{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:68px;height:68px;border-radius:50%;background:var(--cel);color:var(--sobre);display:grid;place-items:center;padding:0;z-index:4;box-shadow:0 4px 14px #0005}#mic svg{width:32px;height:32px}
+dialog{border:0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));margin:auto auto 0;width:min(100%,560px);max-width:none;border-radius:16px 16px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+dialog h2{margin:0 0 12px}dialog .pie{display:flex;gap:8px;margin-top:16px}dialog .pie button{flex:1}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ops button{min-height:44px;padding:8px 12px;font-weight:600}.ops [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+textarea,input{width:100%;border:1.5px solid var(--sub);border-radius:6px;background:var(--bg);padding:12px;font-size:17px;min-height:48px}
+#hablar{width:96px;height:96px;border-radius:50%;margin:8px auto;display:grid;place-items:center;padding:0}#hablar svg{width:44px;height:44px}#hablar.on{background:var(--mal);color:var(--bg)}
+.banda .ops button[aria-pressed]{background:transparent;color:#fff;border:1.5px solid #fff}.banda .ops button[aria-pressed=true]{background:#fff;color:#0e5685}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.fotos figure{margin:0}.fotos figure>button:first-child{padding:0;width:100%;overflow:hidden;background:var(--chapa)}.fotos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}#dfo{max-width:none;max-height:none;width:100%;height:100%;padding:0;border:0;border-radius:0;margin:0;background:#000}#dfo button{width:100%;height:100%;padding:0;background:none}#dfo img{width:100%;height:100%;object-fit:contain}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos .big{min-height:96px;padding:8px}
+.hs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--linea)}label{font-size:15px;font-weight:600}
+.step{display:grid;grid-template-columns:64px 1fr 64px;gap:8px}.step input{text-align:center;font-size:26px;font-weight:750}.step button{font-size:26px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(156px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 14px;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#toast[hidden],[hidden]{display:none!important}#toast button{background:none;text-decoration:underline;min-height:44px}
+.corte{display:block;width:100%;max-width:620px;margin:8px 0}
+.tira small{font-size:13px}.pza+.pza{margin-top:12px}.cod{display:flex;justify-content:space-between;gap:10px;flex:1;flex-wrap:wrap}.cod span{font-weight:500}
+.marca{display:inline-block;min-width:26px;text-align:center;border:2px solid var(--ink);border-radius:4px;font-weight:800;padding:0 5px}
+img{display:block;width:100%;height:auto;margin-bottom:12px;background:#fff}
+.cad{display:flex;gap:4px;margin:10px 0 4px}.cad div{background:var(--bg);border:2px solid var(--ink);padding:5px 3px;text-align:center;font-size:13px;line-height:1.25;overflow:hidden;min-width:44px}.cad b{display:block}.cad span{display:flex;justify-content:space-between;gap:2px}
+button:disabled{opacity:.5;cursor:default}
+.modo{background:var(--ink);color:var(--bg)}.modo .w{display:flex;gap:6px;padding-block:6px}.modo button{flex:1;background:none;min-height:44px;font-size:15px}.modo [aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.med{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.med>div{width:84px;display:grid;gap:4px}.med select{padding:4px;min-height:44px}.med input{text-align:center;padding:8px 4px}
+.lon{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr) 44px;gap:6px;align-items:end;margin-bottom:8px}.lon input{padding:8px 6px}.lon button{padding:0;min-height:48px;font-size:22px}
+select{width:100%;min-height:48px;font:inherit;font-size:17px;border:1.5px solid var(--sub);border-radius:6px;background:var(--bg);color:inherit;padding:8px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:24px;min-height:24px;flex:none}
+.pegado{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--linea);padding:12px 0;display:flex;gap:8px;z-index:3}.pegado button{flex:1}
+.cambios li{padding:3px 0}
+</style></head><body>
+<main id="app"><div class="banda"><div class="w"><h1>Taller Zinguer Tech</h1><p class="sub" id="carga">Cargando las fichas…</p></div></div></main>
+<button id="mic" data-a="voz" aria-label="Hablar: dejar una nota o avisar que falta algo" hidden></button>
+<nav hidden><div class="w" id="nav"></div></nav>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="dvoz"><h2 id="vt">Contame</h2><p class="sub" id="vf"></p>
+<div class="ops" id="vtipo"></div>
+<button id="hablar" class="pri" data-a="hablar" aria-label="Hablar"></button>
+<p class="sub" id="vh" style="text-align:center;margin-bottom:10px"></p>
+<div class="ops" id="vrap"></div><p id="vpl" style="font-size:15px;font-weight:600" hidden>¿En qué pieza?</p><div class="ops" id="vpz" style="max-height:112px;overflow-y:auto"></div>
+<textarea id="vtxt" rows="3" aria-label="Texto de la nota" placeholder="Lo que digas aparece acá"></textarea>
+<div class="pie"><button data-a="cerrar">Cancelar</button><button class="pri" data-a="guardarVoz">Guardar</button></div></dialog>
+
+<dialog id="dfin"><h2 id="ft"></h2><label for="fm" id="fl"></label>
+<div class="step"><button data-a="menos" aria-label="Menos">−</button><input id="fm" inputmode="decimal"><button data-a="mas" aria-label="Más">+</button></div>
+<p style="margin-top:16px;font-weight:600;font-size:15px" id="fpt"></p><div class="ops" id="fp"></div>
+<div class="pie"><button data-a="cerrar">Cancelar</button><button class="go" data-a="confFin">Etapa terminada</button></div></dialog>
+
+<dialog id="dimp"><h2>Importar fichas</h2><p class="sub">Elegí el archivo de datos que acompaña a la ficha. Si ya está cargada, se actualiza y en el taller ven qué cambió.</p><input type="file" id="ia" accept=".json,application/json" aria-label="Archivo de fichas" style="margin:12px 0"><ul class="lis" id="il"></ul><p class="aviso" id="ie" role="alert" hidden style="padding:10px"></p>
+<div class="pie"><button data-a="cerrar">Cancelar</button><button class="go" id="ib" data-a="confImp" disabled>Cargar</button></div></dialog>
+
+<dialog id="dem"><h2>Cambiar de empleado</h2><p class="sub">El teléfono de la persona actual deja de entrar. Sus horarios, tiempos y reportes quedan guardados a su nombre. La persona nueva empieza de cero y recibe su propio código.</p><label for="ne" style="display:block;margin-top:14px">Nombre de la persona nueva</label><input id="ne" maxlength="40" autocomplete="off" style="width:100%">
+<div class="pie"><button data-a="cerrar">Cancelar</button><button class="go" data-a="confEmp">Dar de baja y crear código</button></div></dialog>
+
+<input type="file" id="ifo" accept="image/*" multiple hidden>
+<dialog id="dfo"><button data-a="cerrar" aria-label="Cerrar foto"><img id="fog" alt="Foto de la obra"></button></dialog>
+
+<dialog id="dhor"><h2>Corregir horarios</h2><div id="hl"></div><p class="aviso" id="he" hidden style="padding:10px"></p>
+<div class="pie"><button data-a="cerrar">Cancelar</button><button class="pri" data-a="guardarHor">Guardar</button></div></dialog>
+
+<script>window.INDEP={"rol":"admin","config":{"apiKey":"AIzaSyDkzdDsdFu0gDjvlYZ7YHQMpcpojlfcU7Q","authDomain":"taller-zinguertech.firebaseapp.com","projectId":"taller-zinguertech","storageBucket":"taller-zinguertech.firebasestorage.app","messagingSenderId":"386071818151","appId":"1:386071818151:web:32720b99d09272172d1082"}}</script><script src="/taller/nube.js"></script>
+<script>{
+const $=i=>document.getElementById(i),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P={ok:'<path d="M5 13l4 4L19 7"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',hoy:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',trab:'<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',rep:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>',ctl:'<path d="M5 20V11M12 20V4M19 20v-6"/>',stop:'<rect x="7" y="7" width="10" height="10"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const p2=n=>String(n).padStart(2,'0');
+const dia=t=>{const d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const hm=t=>{const d=new Date(t);return p2(d.getHours())+':'+p2(d.getMinutes())};
+const dur=ms=>{const m=Math.round(ms/6e4);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+p2(m%60)+' min':'')};
+const crono=ms=>{const s=Math.max(0,Math.floor(ms/1e3));return Math.floor(s/3600)+':'+p2(Math.floor(s/60)%60)+':'+p2(s%60)};
+const fec=k=>new Date(k+'T12:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+const dec=(n,d=1)=>(+n||0).toLocaleString('es-AR',{maximumFractionDigits:d});
+const S={fichas:[],avance:[],tramos:[],jornadas:[],notas:[],config:[]},vio={};if(window.INDEP?.rol==='admin')S.equipos=[];
+let codigo='',quita='';
+let modo='admin',ed=null,ed0=null;
+let db,dic,dueno=false,tab='hoy',abierta=null,voz=null,fin=null,hor=null,oye=false,base='',listo=false;
+
+// ---- datos ----
+const hoy=()=>dia(Date.now());
+// Empleado actual: los horarios de cada persona quedan a su nombre
+const pers=()=>S.config.find(c=>c.id==='empleado')||{nombre:'Ezequiel',clave:''},emp=()=>pers().nombre,de=x=>x.quien||'Ezequiel';
+// Ayudantes: no usan la app, el que la maneja marca por ellos
+const personas=()=>[pers(),...(S.config.find(c=>c.id==='ayudantes')?.lista||[]).filter(a=>a.activo).map(a=>({nombre:a.nombre,clave:'a-'+a.id}))];
+const jorP=(p,k)=>S.jornadas.find(j=>j.dia===k&&(j.clave||'')===p.clave)||{id:k+(p.clave?'_'+p.clave:''),dia:k,clave:p.clave,quien:p.nombre,tramos:[],tareas:{}};
+const jor=k=>jorP(pers(),k),esPers=j=>personas().some(p=>p.clave===(j.clave||''));
+const lista=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l.at(-1);
+const abiertoEn=p=>{const t=jorP(p,hoy()).tramos.at(-1);return t&&!t.fin?t.lugar||'taller':null};
+const hicieron=t=>t.quienes||[de(t)];
+const tareas=()=>S.config.find(c=>c.id==='tareas')?.lista||[{id:'limpieza',txt:'Limpiar el taller'},{id:'herramientas',txt:'Acomodar las herramientas'},{id:'chapas',txt:'Preparar las chapas a cortar'}];
+const ava=id=>S.avance.find(a=>a.id===id)||{id,etapas:{}};
+const corre=()=>S.tramos.find(t=>!t.fin&&de(t)===emp());
+const dentro=j=>(j.tramos||[]).some(t=>!t.fin);
+const suma=(l,f=()=>1)=>l.reduce((a,t)=>f(t)?a+((t.fin||Date.now())-t.ini):a,0);
+const tEt=(f,e)=>suma(S.tramos,t=>t.ficha===f&&t.etapa===e);
+const faltas=f=>S.notas.filter(n=>n.tipo==='falta'&&!n.resuelta&&(!f||n.ficha===f));
+const nomEt=(f,e)=>f?.etapas.find(x=>x.id===e)?.nombre||e;
+const ficha=id=>S.fichas.find(f=>f.id===id);
+const base_=(f,e)=>['corte','plegado'].includes(e)?f.metrosLonja||f.metros:f.metros;
+const cambio=f=>(f.version||1)>(ava(f.id).visto||1)&&f.version>1;
+const completa=f=>f.etapas.every(e=>ava(f.id).etapas?.[e.id]);
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+// Se ve al instante y se guarda; si falla, avisa y vuelve atrás
+async function graba(col,id,data){
+  const viejo=S[col].find(x=>x.id===id),{id:_,...limpio}=data;
+  S[col]=[...S[col].filter(x=>x.id!==id),{id,...limpio}];pinta();
+  try{await db.doc(col+'/'+id).set(JSON.parse(JSON.stringify(limpio)));return true}
+  catch(e){S[col]=S[col].filter(x=>x.id!==id);if(viejo)S[col].push(viejo);pinta();aviso('No se guardó. Revisá la conexión y probá de nuevo.');return false}
+}
+const grabaJ=j=>graba('jornadas',j.id,j);
+async function frena(cuando=Date.now()){const t=corre();return t?graba('tramos',t.id,{...t,fin:Math.max(cuando,t.ini)}):true}
+// Si alguien entra, sale o cambia de lugar, la etapa sigue a nombre de los que quedaron
+async function equipo(n){const r=corre();if(!r)return true;const l=ficha(r.ficha)?.etapas.find(e=>e.id===r.etapa)?.lugar||'taller',q=personas().filter(p=>abiertoEn(p)===l).map(p=>p.nombre);
+  if(String(q)===String(hicieron(r)))return true;if(!await frena(n))return false;return q.length?graba('tramos',nid(),{ficha:r.ficha,etapa:r.etapa,quien:emp(),quienes:q,ini:Math.max(n,r.ini),fin:null}):true}
+
+// ---- dibujo del perfil ----
+function perfil(segs){
+  let x=0,y=0;const pts=[[0,0]];
+  for(const s of segs){const a=s.dir*Math.PI/180;x+=s.v*Math.cos(a);y+=s.v*Math.sin(a);pts.push([x,y])}
+  const X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]),x0=Math.min(...X),y0=Math.min(...Y),W=Math.max(...X)-x0||1,H=Math.max(...Y)-y0||1,k=Math.min(230/W,130/H);
+  const q=pts.map(p=>[(p[0]-x0)*k+(360-W*k)/2,(p[1]-y0)*k+38]),cx=180,cy=38+H*k/2;
+  const et=segs.map((s,i)=>{const[a,b]=[q[i],q[i+1]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;let nx=b[1]-a[1],ny=a[0]-b[0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;if((nx*(mx-cx)+ny*(my-cy)<0)!==(s.lado<0)){nx=-nx;ny=-ny}
+    const fin=i===segs.length-1&&s.v*k<34,L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,lx=fin?b[0]+(b[0]-a[0])/L*18:mx+nx*24,ly=fin?b[1]+(b[1]-a[1])/L*16:my+ny*18;return`<text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${h(s.mm)}</text>`}).join('');
+  return`<svg class="perf" viewBox="0 0 360 ${H*k+76}" role="img" aria-label="Perfil plegado, medidas en centímetros"><polyline points="${q.map(p=>p.join()).join(' ')}" fill="none" stroke="var(--cel)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>${et}</svg>`}
+const cm=n=>dec(n,2),suma1=a=>a.reduce((x,y)=>x+y,0);
+const angulos=l=>l.angs?l.angs.map((a,i)=>a?cm(l.izq[i])+' a '+a:'').filter(Boolean).join(', '):l.ang||'';
+const corto=l=>l.codigo.split('-').slice(1).join('-')||l.codigo;
+const ancho=l=>{const a=suma1(l.izq),b=suma1(l.der||l.izq);return a===b?cm(a):cm(a)+' a '+cm(b)};
+const calibre=m=>'N° '+m.calibre+(m.confirmar?' (a confirmar)':'');
+// Plano de corte: la chapa a escala con cada lonja en su lugar. Sin posición cargada, no se inventa el dibujo.
+const admin=()=>dueno&&modo==='admin';
+const rev=f=>admin()||f.estado==='revision'?'disabled':'';
+function plano(ls,gen){if(!ls.every(l=>l.pos))return'';const k=1.5;
+  return`<svg class="corte" viewBox="-1 -1 368 185" role="img" aria-label="Plano de corte de la chapa, 244 por 122 centímetros"><rect width="366" height="183" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>${ls.map((l,i)=>{const[x,y]=l.pos,a=suma1(l.izq)*k,b=suma1(l.der||l.izq)*k,X=x*k,Y=y*k,W=l.largo*k;
+    return`<polygon points="${X},${Y} ${X+W},${Y} ${X+W},${Y+b} ${X},${Y+a}" fill="var(--chapa)" stroke="var(--ink)" stroke-width="1.5"/><text x="${X+W/2}" y="${Y+Math.min(a,b)/2+5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${gen?'Lonja '+(i+1):h(corto(l))}${W>200?' · '+h(ancho(l))+' × '+cm(l.largo):''}</text>`}).join('')}</svg>`}
+function vCorte(f){const a=ava(f.id),G=[];
+  for(const c of[...new Set(f.lonjas.map(l=>l.chapa))].sort((x,y)=>x-y)){const ls=f.lonjas.filter(l=>l.chapa===c).sort((x,y)=>x.pos&&y.pos?x.pos[1]-y.pos[1]||x.pos[0]-y.pos[0]:0),k=JSON.stringify(ls.map(l=>[l.pos,l.largo,cm(suma1(l.izq)),l.der])),u=G.at(-1);if(u&&u.k===k&&ls[0].pos)u.c.push([c,ls]);else G.push({k,c:[[c,ls]]})}
+  const mk=(l,i)=>l.marcas?`<b class="marca">${h(l.marcas[i])}</b>`:'';
+  return G.map(g=>{const v=g.c.length>1,[c0,l0]=g.c[0],r=f.retazos?.[c0];
+    return`<div class="pza"><h3>${v?`Chapas ${c0} a ${g.c.at(-1)[0]}, todas iguales`:'Chapa '+c0}</h3>${plano(l0,v)}${v?`<p class="sub">Lonjas de ${h(ancho(l0[0]))} × ${cm(l0[0].largo)} cm</p>`:`<ul>${l0.map(l=>`<li class="cod" style="padding:5px 0"><b>${h(l.codigo)}</b><span>${mk(l,0)} ${h(ancho(l))} × ${cm(l.largo)} ${mk(l,1)}</span></li>`).join('')}</ul>`}${r?`<p class="sub">Retazo: ${r.map(h).join(' y ')}</p>`:''}
+    ${g.c.map(([c,ls])=>{const ok=!!a.chapas?.[c];return`<button class="tar" ${rev(f)} ${v?'':'style="border:0"'} data-a="chapa" data-f="${h(f.id)}" data-c="${c}" aria-pressed="${ok}"><i>${ok?ic('ok'):''}</i>${v?`<span><b>Chapa ${c}</b><br><span class="sub">${ls.map(l=>mk(l,0)+' '+h(l.codigo)+' '+mk(l,1)).join(' &nbsp; ')}</span></span>`:ok?'Chapa cortada':'Marcar chapa cortada'}</button>`}).join('')}</div>`}).join('')+(f.tapas?`<div class="pza"><h3>${f.tapas} tapas de canaleta</h3><p class="sub">Se hacen con retazos.</p></div>`:'')}
+function vArmado(f){const a=ava(f.id);return f.tramos.map(t=>{const ls=f.lonjas.filter(l=>l.tramo===t.id),tot=suma1(ls.map(l=>l.largo)),ok=!!a.armadas?.[t.id];
+  return`<div class="pza"><h3>${h(t.nombre)}, ${cm(t.metros)} m</h3><p class="sub">${t.bajada?'Bajada '+h(t.bajada):'De arriba hacia abajo'}</p><div class="cad">${ls.map(l=>`<div style="flex:${l.largo/tot*100} 1 44px"><b>${h(corto(l))}</b>${cm(l.largo)}<span><b>${h(l.marcas?.[0]||'')}</b><b>${h(l.marcas?.[1]||'')}</b></span></div>`).join('')}</div><button class="tar" ${rev(f)} style="border:0" data-a="armada" data-f="${h(f.id)}" data-t="${h(t.id)}" aria-pressed="${ok}"><i>${ok?ic('ok'):''}</i>${ok?'Armada':'Marcar armada'}</button></div>`}).join('')}
+const acum=a=>{let t=0;return a.slice(0,-1).map(x=>cm(Math.round((t+=x)*100)/100)).join(' · ')};
+function vPlegado(f){const a=ava(f.id),g=new Map();
+  for(const l of f.lonjas){const k=JSON.stringify([l.pieza,l.izq,l.der,l.dirs]);g.set(k,[...(g.get(k)||[]),l])}
+  return[...g.values()].map(ls=>{const l=ls[0],d=l.der&&JSON.stringify(l.der)!==JSON.stringify(l.izq),tot=suma1(l.izq);
+    return`<div class="pza"><h3>${h(l.pieza)}</h3>${l.plantilla?`<p style="margin:6px 0">Se pliega con la plantilla del taller.</p>`:`${l.dirs?perfil(l.izq.map((mm,i)=>({mm:cm(mm)+(d&&l.der[i]!==mm?' a '+cm(l.der[i]):''),v:l.vis?.[i]??mm,lado:l.lado?.[i],dir:l.dirs[i]}))):''}<p>${d?'<b>Arriba, punta izquierda</b>':'<b>Medidas</b>'} ${l.izq.map(cm).join(' / ')} cm</p>${d?`<p><b>Abajo, punta derecha</b> ${l.der.map(cm).join(' / ')} cm</p>`:''}${angulos(l)?`<p><b>Ángulos</b> ${h(angulos(l))}</p>`:''}<div class="tira" aria-hidden="true">${l.izq.map(x=>`<span style="width:${x/tot*100}%">${x/tot>.09?cm(x):''}</span>`).join('')}</div><p><b>Doblar a</b> ${acum(l.izq)} cm desde el borde${d?', a la izquierda':''}</p>${d?`<p><b>Doblar a</b> ${acum(l.der)} cm desde el borde, a la derecha</p>`:''}`}${l.nota?`<p class="sub">${h(l.nota)}</p>`:''}
+    ${ls.map(x=>{const ok=!!a.lonjas?.[x.id];return`<button class="tar" ${rev(f)} data-a="lonja" data-f="${h(f.id)}" data-l="${h(x.id)}" aria-pressed="${ok}"><i>${ok?ic('ok'):''}</i><span class="cod"><b>${h(x.codigo)}</b><span>${x.marcas?`<b class="marca">${h(x.marcas[0])}</b> `:''}${cm(x.largo)} cm${x.marcas?` <b class="marca">${h(x.marcas[1])}</b>`:''}</span></span></button>`}).join('')}</div>`}).join('')}
+
+// ---- pantallas ----
+const LG={taller:'Taller',obra:'Obra'},al={taller:'al taller',obra:'a la obra'},en={taller:'En el taller',obra:'En la obra'},otro=l=>l==='obra'?'taller':'obra';
+const tramoTxt=t=>(t.lugar?LG[t.lugar]+': ':'')+hm(t.ini)+' a '+(t.fin?hm(t.fin):'sigue');
+let sel='';const elegidos=()=>{const P=personas();return P.filter((p,i)=>!sel||(i?p.clave===sel:sel==='yo'))};
+function vHoy(){const P=personas(),E=elegidos(),solo=P.length<2,js=P.map(p=>({p,j:jorP(p,hoy())})),k=hoy();
+  const ins=E.filter(abiertoEn),outs=E.filter(p=>!abiertoEn(p)),nom=l=>solo?'':`<p style="font-weight:600;margin:12px 0 6px">${h(lista(l.map(p=>p.nombre)))}</p>`;
+  const tar=tareas(),pend=S.fichas.filter(f=>f.estado!=='archivada'&&!completa(f)).sort((a,b)=>(a.orden||99)-(b.orden||99));
+  const estado=({p,j})=>{const u=j.tramos.at(-1),tot=suma(j.tramos);return dentro(j)?`${en[u.lugar||'taller']} desde las ${hm(u.ini)}. ${solo?'Llevás':'Lleva'} <b data-lleva="${h(p.clave)}">${dur(tot)}</b> hoy.`:tot?`${solo?'Saliste':'Salió'} a las ${hm(u.fin)}. Hoy ${solo?'trabajaste':'trabajó'} ${dur(tot)}.`:solo?'Todavía no marcaste la entrada.':'Sin entrada marcada.'};
+  const lugares=[...new Set(ins.map(abiertoEn))];
+  return`<div class="banda"><div class="w"><p>${h(fec(k))}</p><div class="hora" id="reloj">${hm(Date.now())}</div>
+  ${js.map(x=>`<p class="sub" style="margin-bottom:${solo?16:6}px">${solo?'':`<b>${h(x.p.nombre)}</b>: `}${estado(x)}</p>`).join('')}
+  ${solo?'':`<div class="ops" style="margin-top:14px">${[['',P.length===2?'Los dos':'Todos'],...P.map((p,i)=>[i?p.clave:'yo',p.nombre])].map(([v,n])=>`<button data-a="sel" data-v="${h(v)}" aria-pressed="${sel===v}">${h(n)}</button>`).join('')}</div>`}
+  ${ins.length?nom(ins)+`<button class="big cla" data-a="salida">Marcar salida</button>${lugares.map(l=>`<button class="big lin" style="margin-top:10px" data-a="pasar" data-l="${otro(l)}">${ins.length<2&&solo?'Sigo de corrido, paso':ins.length>1?'Siguen de corrido, pasan':'Sigue de corrido, pasa'} ${al[otro(l)]}</button>`).join('')}`:''}
+  ${outs.length?nom(outs)+`<div class="dos"><button class="big go" data-a="entrar" data-l="taller">${solo?'Entro':'Entrada'} al taller</button><button class="big go" data-a="entrar" data-l="obra">${solo?'Entro':'Entrada'} a la obra</button></div>`:''}
+  ${js.map(({p,j})=>(solo?'':`<p style="margin-top:14px;font-weight:600">${h(p.nombre)}</p>`)+(j.tramos.length?`<ul style="margin-top:${solo?16:2}px">${j.tramos.map(t=>`<li class="num">${h(tramoTxt(t))}</li>`).join('')}</ul>`:'')+`<button data-a="horarios" data-p="${h(p.clave)}" style="background:none;color:inherit;border:0;text-decoration:underline;padding-inline:0">${j.tramos.length?'Corregir horarios':solo?'Me olvidé de marcar':'Cargar un horario'}</button>`).join('')}</div></div>${vCorre()}
+  <div class="w">${!P.some(abiertoEn)&&js.some(x=>x.j.tramos.length)?`<a class="big go lk" style="margin-top:20px" target="_blank" rel="noopener" href="${h(wa(todos(k)))}">Mandar el reporte a Luis</a>`:''}<h2>Trabajos para hacer</h2>${cajas(pend)}
+  ${tar.length?`<details style="margin-top:24px"><summary>Tareas del taller: ${tar.filter(t=>jor(k).tareas?.[t.id]).length} de ${tar.length}</summary>${tar.map(t=>{const ok=!!jor(k).tareas?.[t.id];return`<button class="tar" data-a="tarea" data-t="${h(t.id)}" aria-pressed="${ok}"><i>${ok?ic('ok'):''}</i>${h(t.txt)}</button>`}).join('')}</details>`:''}</div>`}
+function vCorre(){const t=corre();if(!t)return'';const f=ficha(t.ficha);
+  return`<div class="ahora"><div class="w fila"><div><b class="t" id="crono">${crono(Date.now()-t.ini)}</b><br>${h(nomEt(f,t.etapa))}, ${h(f?.cliente||'')}${personas().length>1?'<br>'+h(lista(hicieron(t))):''}</div><button data-a="frenar">Pausar</button></div></div>`}
+const cajas=l=>l.length?`<div class="cajas">${l.map(f=>{const a=ava(f.id),r=corre(),q=faltas(f.id).length;
+  return`<button class="caja" data-a="abrir" data-f="${h(f.id)}"><span class="cli">${h(f.cliente)}</span><span>${h(f.trabajo)}</span><span class="sub">${dec(f.metros,2)} ${h(f.unidad)}, ${f.material.chapas} ${f.material.chapas===1?'chapa':'chapas'}</span>${f.ejemplo?'<span class="sub">Trabajo de ejemplo</span>':''}${f.estado==='archivada'?'<span class="sub">Archivada</span>':f.estado==='revision'?'<span><span class="chip">Medidas a confirmar, no cortar</span></span>':cambio(f)?'<span><span class="chip">Cambió la ficha</span></span>':''}${q?`<span><span class="chip">${q===1?'Falta algo':'Faltan '+q+' cosas'}</span></span>`:''}<span class="pasos">${f.etapas.map(e=>`<span class="${a.etapas?.[e.id]?'ok':r?.ficha===f.id&&r.etapa===e.id?'run':''}">${h(e.nombre)}</span>`).join('')}</span></button>`}).join('')}</div>`:'<p class="sub">No hay trabajos cargados. Las fichas nuevas aparecen acá solas.</p>';
+function vTrab(){const o=S.fichas.filter(f=>f.estado!=='archivada').sort((a,b)=>(a.orden||99)-(b.orden||99)),l=o.filter(completa);
+  return`${cab('Trabajos')}${vCorre()}<div class="w"><h2>Para hacer</h2>${cajas(o.filter(f=>!completa(f)))}${l.length?`<h2>Terminados</h2>${cajas(l)}`:''}</div>`}
+const cab=(t,s='')=>`<div class="banda"><div class="w"><h1>${h(t)}</h1>${s?`<p class="sub" style="margin-top:6px">${h(s)}</p>`:''}</div></div>`;
+function vFicha(f){const a=ava(f.id),r=corre(),ns=S.notas.filter(n=>n.ficha===f.id).sort((x,y)=>y.ts-x.ts);
+  return`<div class="banda"><div class="w"><button data-a="volver" class="lin" style="margin-bottom:14px">Volver</button><h1>${h(f.cliente)}</h1><p style="margin-top:6px">${h(f.trabajo)}</p><p class="sub">${f.direccion?h(f.direccion)+', ':''}${h(fec(f.fecha))}</p>
+  <div class="datos"><div><span class="sub">Bajar</span><b>${f.material.chapas} ${f.material.chapas===1?'chapa':'chapas'}</b></div><div><span class="sub">Material</span><b>${h(f.material.tipo)}</b></div><div><span class="sub">Calibre</span><b>${h(calibre(f.material))}</b></div><div><span class="sub">Metros terminados</span><b>${dec(f.metros,2)} ${h(f.unidad)}</b></div></div></div></div>${f.estado==='revision'?'<div class="aviso"><div class="w">Medidas a confirmar, no cortar. Luis avisa cuando esté lista.</div></div>':cambio(f)?`<div class="aviso"><div class="w"><p>Luis cambió la ficha, mirá antes de seguir</p><ul class="cambios">${(f.historial||[]).filter(x=>x.v>(ava(f.id).visto||1)).flatMap(x=>x.cambios).map(x=>`<li>${h(x)}</li>`).join('')}</ul>${admin()?'':`<button data-a="visto" data-f="${h(f.id)}" style="margin-top:8px">Entendido</button>`}</div></div>`:''}${vCorre()}
+  <div class="w"><h2>Etapas</h2>${f.etapas.map(e=>{const ok=a.etapas?.[e.id],run=r?.ficha===f.id&&r.etapa===e.id,t=tEt(f.id,e.id),d=`data-f="${h(f.id)}" data-e="${h(e.id)}"`;
+    return`<div class="et"><div><h3>${h(e.nombre)}</h3><span class="sub">${ok?`Terminado, ${dec(ok.metros,2)} ${h(f.unidad)}${ok.personas>1?', entre '+ok.personas:''}`:run?'En marcha':t?'En pausa':e.lugar==='obra'?'En obra':'En taller'}</span></div><span class="t num">${t?dur(t):''}</span><div class="bs">${admin()||f.estado==='revision'?'':ok?`<button data-a="reabrir" ${d}>Reabrir</button>`:run?`<button data-a="frenar">Pausar</button><button class="pri" data-a="terminar" ${d}>Terminé</button>`:`<button class="go" data-a="arrancar" ${d}>${t?'Seguir':'Empezar'}</button>${t?`<button data-a="terminar" ${d}>Terminé</button>`:''}`}</div></div>`}).join('')}
+  <div class="pie" style="margin-top:16px">${admin()?`<button class="big pri" data-a="editar" data-f="${h(f.id)}">Editar la ficha</button>`:'<button class="big lin" style="color:var(--mal)" data-a="falta">Avisar que falta algo</button>'}</div>
+  ${vFotos(f)}
+  ${f.lonjas?.length?`<h2>Plano de corte</h2><p class="sub" style="margin-bottom:10px">Medidas en centímetros. Chapa de 244 × 122.</p>${vCorte(f)}<h2>Plegado</h2><p class="sub" style="margin-bottom:10px">Mirando la cara vista.</p>${vPlegado(f)}${f.tramos?.length?`<h2>Armado</h2><p class="sub" style="margin-bottom:10px">N es la punta que entra. El signo &gt; es la punta que la recibe.</p>${vArmado(f)}`:''}`:''}
+  ${admin()&&f.historial?.length?`<h2>Cambios hechos</h2>${[...f.historial].reverse().map(x=>`<div class="nota"><span class="sub">${h(fec(dia(x.ts)))} ${hm(x.ts)}${(ava(f.id).visto||1)>=x.v?', visto por el taller':', en el taller todavía no lo vieron'}${x.por==='claude'?', lo hizo Claude':''}</span><ul class="cambios">${x.cambios.map(c=>`<li>${h(c)}</li>`).join('')}</ul>${window.INDEP?`<button data-a="atras" data-f="${h(f.id)}" data-v="${x.v-1}" style="margin-top:8px">Volver a como estaba antes</button>`:''}</div>`).join('')}`:''}
+  ${f.imagenes?.length?`<details><summary>Ver la ficha original${f.version>1?' (anterior a los cambios)':''}</summary>${f.imagenes.map((x,i)=>`<img loading="lazy" src="${h(x)}" alt="Ficha de ${h(f.cliente)}, hoja ${i+1}">`).join('')}</details>`:''}
+  ${f.aclaraciones?.length?`<h2>Aclaraciones</h2><ul class="lis">${f.aclaraciones.map(x=>`<li>${h(x)}</li>`).join('')}</ul>`:''}
+  ${ns.length?`<h2>Notas y faltantes</h2>${ns.map(nota).join('')}`:''}</div>`}
+const nota=n=>`<div class="nota"><div class="fila"><div>${n.tipo==='falta'?`<span class="chip ${n.resuelta?'ok':''}">${n.resuelta?'Resuelto':'Falta'}</span> `:''}${n.pieza?`<b>${h(n.pieza)}</b> `:''}${h(n.txt)}<br><span class="sub">${n.ficha&&!abierta?h(ficha(n.ficha)?.cliente)+', ':''}${h(fec(dia(n.ts)))} ${hm(n.ts)}</span></div>${n.tipo==='falta'?`<button data-a="resolver" data-n="${h(n.id)}">${n.resuelta?'Reabrir':'Resuelto'}</button>`:''}</div></div>`;
+function texto(j){const k=j.dia,L=['Reporte de taller, '+fec(k),de(j)],ay=(j.clave||'').startsWith('a-'),tr=S.tramos.filter(t=>dia(t.ini)===k&&hicieron(t).includes(de(j)));
+  L.push('',...(j.tramos.length?[...j.tramos.map(tramoTxt),'Total: '+dur(suma(j.tramos))]:['Horario sin marcar']));
+  const ta=(tareas()).filter(t=>j.tareas?.[t.id]);if(ta.length)L.push('Tareas: '+ta.map(t=>t.txt).join(', '));
+  const ids=new Set(tr.map(t=>t.ficha));if(!ay)for(const f of S.fichas)if(Object.values(ava(f.id).etapas||{}).some(e=>dia(e.ts)===k))ids.add(f.id);
+  for(const id of ids){const f=ficha(id);if(!f)continue;L.push('',f.cliente+': '+f.trabajo);
+    for(const e of f.etapas){const t=suma(tr,x=>x.ficha===id&&x.etapa===e.id),ok=ava(id).etapas?.[e.id],hoyOk=ok&&dia(ok.ts)===k;if(t||hoyOk&&!ay)L.push('- '+e.nombre+': '+dur(t)+(hoyOk?', terminado ('+dec(ok.metros,2)+' '+f.unidad+')':', sigue'))}}
+  const ns=S.notas.filter(n=>!ay&&dia(n.ts)===k).sort((a,b)=>a.ts-b.ts);for(const[tp,ti]of[['falta','Falta'],['nota','Notas']]){const l=ns.filter(n=>n.tipo===tp);if(l.length)L.push('',ti+':',...l.map(n=>'- '+(n.ficha?ficha(n.ficha)?.cliente+': ':'')+(n.pieza?n.pieza+', ':'')+n.txt+(n.resuelta?' (resuelto)':'')))}
+  return L.join('\n')}
+function vRep(){const k=hoy();
+  return`${cab('Reporte del día','Se arma solo. Luis ya lo está viendo, no hace falta enviarlo.')}<div class="w" style="padding-top:20px">${personas().map(p=>`<pre style="margin-bottom:10px">${h(texto(jorP(p,k)))}</pre>`).join('')}
+  <div style="display:grid;gap:10px;margin-top:16px"><button class="big pri" data-a="voz">Agregar algo hablando</button><a class="big go lk" target="_blank" rel="noopener" href="${h(wa(todos(k)))}">Mandar a Luis por WhatsApp</a></div></div>`}
+function vCtl(){if(codigo&&S.equipos?.some(e=>e.codigo===codigo.replace('-','')))codigo='';
+  const j=jor(hoy()),t=corre(),fa=faltas(),g={};
+  for(const f of S.fichas)for(const e of f.etapas){const ok=ava(f.id).etapas?.[e.id],ms=tEt(f.id,e.id);if(!ms)continue;const k=e.nombre+'|'+f.unidad,o=g[k]??={n:e.nombre,u:f.unidad,ob:e.lugar==='obra',ms:0,m:0,c:0,ch:0,pl:0};if(ok?.metros){o.ms+=S.tramos.filter(t=>t.ficha===f.id&&t.etapa===e.id).reduce((a,t)=>a+((t.fin||Date.now())-t.ini)*(t.quienes?.length||ok.personas||1),0);if(e.id==='corte')o.ch+=f.material.chapas;if(e.id==='plegado')o.pl+=suma1((f.lonjas||[]).map(l=>l.izq.length-1));o.m+=ok.metros;o.c++}}
+  const G=Object.values(g).filter(o=>o.m),lug={taller:0,obra:0};
+  for(const x of S.jornadas)for(const t of x.tramos||[])if(t.lugar)lug[t.lugar]+=(t.fin||Date.now())-t.ini;
+  const lun=new Date(hoy()+'T12:00');lun.setDate(lun.getDate()-(lun.getDay()+6)%7);const hs={};for(const x of S.jornadas)if(!x.ejemplo&&x.dia>=dia(lun)&&x.tramos?.length)hs[de(x)]=(hs[de(x)]||0)+suma(x.tramos);const sem=Object.entries(hs);
+  const cla=S.config.find(c=>c.id==='claude')?.activo!==false;
+  const tt=lug.taller+lug.obra||1,us=[...new Set(G.map(o=>o.u))];
+  const js=[...S.jornadas].filter(x=>x.tramos?.length).sort((a,b)=>b.id.localeCompare(a.id)).slice(0,62);
+  return`${cab('Control',personas().map(p=>{const j=jorP(p,hoy()),u=j.tramos.at(-1);return p.nombre+(dentro(j)?' está '+en[u.lugar||'taller'].toLowerCase()+' desde las '+hm(u.ini):u?' salió a las '+hm(u.fin):' todavía no marcó entrada hoy')}).join('. ')+(t?'. Ahora: '+nomEt(ficha(t.ficha),t.etapa)+', '+(ficha(t.ficha)?.cliente||''):''))}<div class="w">
+  <h2>${fa.length?'Falta resolver':'No hay faltantes abiertos'}</h2>${fa.map(nota).join('')}
+  <h2>Horas de esta semana</h2>${sem.length?sem.map(([n,m])=>`<div class="fila" style="padding:6px 0"><span>${h(n)}</span><b class="num">${dur(m)}</b></div>`).join(''):'<p class="sub">Todavía no hay horarios esta semana.</p>'}
+  <h2>Minutos por metro</h2>${G.length?us.map(u=>{const l=G.filter(o=>o.u===u),mx=Math.max(...l.map(o=>o.ms/o.m));return l.map(o=>`<div class="bar ${o.ob?'ob':''}"><span>${h(o.n)}</span><div><i style="width:${o.ms/o.m/mx*100}%"></i></div><b>${dec(o.ms/6e4/o.m)} min/${h(u)}</b><small>${dur(o.ms)} en ${dec(o.m,2)} ${h(u)}, ${o.c} ${o.c===1?'trabajo':'trabajos'}${o.ch?', '+o.ch+(o.ch===1?' chapa':' chapas'):''}${o.pl?', '+o.pl+' pliegues':''}</small></div>`).join('')}).join('')+'<p class="sub">Cuenta solo etapas terminadas. Si trabajaron dos, suma el tiempo de los dos. Corte y plegado van por metro de lonja; armado y colocación, por metro terminado.</p>':'<p class="sub">Aparece cuando se termina la primera etapa.</p>'}
+  <h2>Taller y obra</h2><div class="bar"><span>Taller</span><div><i style="width:${lug.taller/tt*100}%"></i></div><b>${dur(lug.taller)}</b></div><div class="bar ob"><span>Obra</span><div><i style="width:${lug.obra/tt*100}%"></i></div><b>${dur(lug.obra)}</b></div>
+  <h2>Tiempo por trabajo</h2>${S.fichas.filter(f=>f.etapas.some(e=>tEt(f.id,e.id))).map(f=>`<details><summary>${h(f.cliente)}, ${h(f.trabajo)}: ${dur(suma(S.tramos,x=>x.ficha===f.id))}</summary><pre>${h(f.etapas.map(e=>e.nombre+': '+(tEt(f.id,e.id)?dur(tEt(f.id,e.id)):'sin empezar')).join('\n'))}</pre></details>`).join('')||'<p class="sub">Todavía no hay tiempos.</p>'}
+  <h2>Jornadas</h2>${js.map(x=>`<details><summary>${h(fec(x.dia))+', '+h(de(x))}: ${dur(suma(x.tramos))}${x.ejemplo?' (ejemplo)':''}${x.corregido?', corregido por '+(x.corrigio||de(x)):''}${(x.dia!==hoy()||!esPers(x))&&dentro(x)?', falta la salida':''}</summary><pre>${h(texto(x))}${x.original?h('\n\nMarcado antes de corregir:\n'+(x.original.map(tramoTxt).join('\n')||'nada')):''}</pre><button data-a="horarios" data-k="${x.id}" style="margin-top:8px">Corregir horarios</button></details>`).join('')||'<p class="sub">Todavía no hay jornadas.</p>'}<h2>Avisos a tu WhatsApp</h2><p class="sub">${h(emp())} te manda el reporte o un faltante con un toque, con el mensaje ya escrito.</p><div style="display:flex;gap:8px;margin-top:10px"><input id="nwa" type="tel" value="${h(S.config.find(c=>c.id==='avisos')?.whatsapp||'')}" placeholder="3492 123456" aria-label="Tu número de WhatsApp" style="flex:1"><button data-a="guardaWa">Guardar</button></div>
+  <h2>Ayudantes</h2><p class="sub">No usan la app. ${h(emp())} marca por ellos y vos ves sus horas y trabajos.</p>${personas().slice(1).map(p=>`<div class="nota fila"><b>${h(p.nombre)}</b><button data-a="sacaAy" data-p="${h(p.clave.slice(2))}">Sacar</button></div>`).join('')}<div style="display:flex;gap:8px;margin-top:10px"><input id="nay" maxlength="40" placeholder="Nombre" aria-label="Nombre del ayudante" style="flex:1"><button data-a="sumaAy">Agregar</button></div>
+  ${window.INDEP?`<h2>Teléfono de ${h(emp())}</h2>${S.equipos.filter(e=>e.activo).map(e=>`<div class="nota fila"><div><b>${h(e.modelo)}</b><br><span class="sub">Activado el ${h(fec(dia(e.ts)))}</span></div><button data-a="baja" data-e="${h(e.id)}">${quita===e.id?'Sí, dar de baja':'Dar de baja'}</button></div>`).join('')||'<p class="sub">Todavía no hay ningún teléfono activado.</p>'}
+  ${codigo?`<div class="nota"><p class="sub">Código nuevo, sirve una sola vez y vence en 7 días</p><p class="num" style="font-size:32px;font-weight:800;letter-spacing:.06em">${h(codigo)}</p><a class="big go lk" style="margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Hola '+emp()+', esta es la app del taller: '+location.origin+'/taller/\n\n1. Abrí el link y tocá Instalar.\n2. Abrí la app desde el ícono y poné este código: '+codigo+'\n\nEl código se pone una sola vez.')}">Mandar por WhatsApp</a></div>`:'<button style="margin-top:10px" data-a="codigo">Crear código para un teléfono</button>'}
+  <button style="margin-top:10px" data-a="cambiaEmp">Cambiar de empleado</button>
+  <h2>Claude</h2><button class="tar" data-a="permiso" aria-pressed="${cla}"><i>${cla?ic('ok'):''}</i>Claude puede cargar y cambiar fichas</button><p class="sub">Cada cambio queda anotado en la ficha y lo podés volver atrás. Claude no puede borrar fichas ni tocar los horarios.</p>`:''}</div>`}
+
+const mala=v=>!(v>0);
+const nro=(v,k,et,ph='')=>`<input inputmode="decimal" data-k="${k}" aria-label="${h(et)}" placeholder="${ph}" value="${mala(v)?'':h(String(v).replace('.',','))}">`;
+// Piezas según las reglas de las fichas: null es una medida que tiene que poner Luis, no se completa sola
+const C3=[199,90,0,45],A3=['90° pasado','','','45°'];
+const TIPOS={
+  'Babeta común':{s:'BA',izq:[1.5,7,null,2],dirs:C3,angs:A3,util:244,enc:7},
+  'Babeta inclinada':{s:'BA',izq:[1.5,8,null,2],der:[1.5,8,null,2],dirs:C3,angs:A3,util:244,enc:7},
+  'Babeta transversal':{s:'BA',izq:[1.5,7,12,2.4,1.5],dirs:[199,90,7,30,0],angs:['90° pasado','','menos de 90°','30°','30°'],util:244,enc:7},
+  'Cenefa':{s:'CE',izq:[null,null,null,null],dirs:[180,270,0,45],angs:['','','','45°'],util:240,enc:7},
+  'Canaleta 400':{s:'CA',izq:[1.9,8,2.3,4.5,13,8,3],plantilla:true,util:240,enc:10},
+  'Bajada 400':{s:'BJ',izq:[2.35,8,10,8,10,2.35],plantilla:true,util:240,enc:10},
+  'Canaleta 500':{s:'CA',izq:[2.4,9.8,2.8,5.5,16,9.8,3.7],dirs:[180,90,0,90,0,270,135],lado:[1,1,-1,1,1,1,1],angs:['','','','','','','45°'],util:240,enc:10},
+  'Bajada 500':{s:'BJ',izq:[2.9,9.8,12.3,9.8,12.3,2.9],vis:[2.9,9.8,12.3,8.8,11.3,2.9],dirs:[180,90,0,270,180,90],lado:[1,1,1,1,1,-1],util:240,enc:10},
+  'Cumbrera':{s:'CU',izq:[null,null,null,null],dirs:[90,340,20,90],angs:['','','',''],util:244,enc:7},
+  'Plegado especial':{s:'PL',izq:[null,null,null],dirs:[90,0,90],angs:['','',''],util:244,enc:7}};
+// Largo cortado = tramo + (lonjas − 1) × encime. Lonjas enteras y la última lleva el resto.
+function reparte(m,util,enc){const L=Math.round(m*100);let n=1;while(n*util<L+(n-1)*enc)n++;return Array.from({length:n},(_,i)=>i<n-1?util:L+(n-1)*enc-(n-1)*util)}
+const FL=[[0,'→'],[45,'↘'],[90,'↓'],[135,'↙'],[180,'←'],[225,'↖'],[270,'↑'],[315,'↗']];
+const flecha=(k,d)=>`<select data-k="${k}" aria-label="Hacia dónde va">${(FL.some(x=>x[0]===d)?FL:[[d,FL.reduce((a,b)=>Math.abs(((b[0]-d+540)%360)-180)<Math.abs(((a[0]-d+540)%360)-180)?b:a)[1]+' '+d+'°'],...FL]).map(([v,t])=>`<option value="${v}" ${v===d?'selected':''}>${t}</option>`).join('')}</select>`;
+const dibujo=l=>l.plantilla||!l.dirs||l.izq.some(mala)?'':perfil(l.izq.map((mm,i)=>({mm:cm(mm)+(l.der&&l.der[i]!==mm?' a '+cm(l.der[i]):''),v:l.vis?.[i]??mm,lado:l.lado?.[i],dir:l.dirs[i]})));
+function vEdita(){const f=ed,g=[...new Set(f.lonjas.map(l=>l.g))],sig=f.lonjas[0]?.codigo.split('-')[0]||'';
+  const tx=(k,n,v,t='')=>`<div><label for="e-${k}">${n}</label><input id="e-${k}" ${t} data-k="${k}" value="${h(v)}"></div>`;
+  const nu=v=>mala(v)?'':String(v).replace('.',',');
+  return`<div class="banda"><div class="w"><h1>${f.nueva?'Ficha nueva':'Editar ficha'}</h1><p style="margin-top:6px">${h(f.cliente)}</p></div></div><div class="w" style="padding-top:20px"><div class="form">${tx('cliente','Cliente',f.cliente)}${tx('direccion','Dirección',f.direccion||'')}${tx('trabajo','Trabajo',f.trabajo)}${tx('material.tipo','Material',f.material.tipo)}${tx('material.calibre','Calibre N°',f.material.calibre)}${tx('metros','Metros terminados',nu(f.metros),'inputmode="decimal"')}
+  <div><label for="e-estado">Estado</label><select id="e-estado" data-k="estado"><option value="vigente" ${f.estado==='vigente'?'selected':''}>Lista para cortar</option><option value="revision" ${f.estado==='revision'?'selected':''}>Medidas a confirmar, no cortar</option><option value="archivada" ${f.estado==='archivada'?'selected':''}>Archivada, en el taller no se ve</option></select></div></div>
+  <label class="chk"><input type="checkbox" data-k="material.confirmar" ${f.material.confirmar?'checked':''}>Calibre a confirmar</label>
+  ${g.map(n=>{const ls=f.lonjas.filter(l=>l.g===n),l=ls[0],d=!!l.der,forma=l.dirs&&!l.plantilla;return`<h2>${h(l.pieza)}</h2><div id="dib-${n}">${dibujo(l)}</div>${l.plantilla?'<p class="sub">Se pliega con la plantilla del taller.</p>':''}<label>${d?'Medidas arriba, punta izquierda':'Medidas de plegado, en orden'} (cm)</label><div class="med">${l.izq.map((v,i)=>`<div>${nro(v,`g.${n}.izq.${i}`,'Medida '+(i+1))}${forma?flecha(`g.${n}.dirs.${i}`,l.dirs[i])+(l.angs?`<input data-k="g.${n}.angs.${i}" aria-label="Ángulo" placeholder="ángulo" style="font-size:14px" value="${h(l.angs[i]||'')}">`:''):''}</div>`).join('')}</div>
+  ${d?`<label>Medidas abajo, punta derecha (cm)</label><div class="med">${l.der.map((v,i)=>`<div>${nro(v,`g.${n}.der.${i}`,'Medida '+(i+1))}</div>`).join('')}</div>`:''}
+  ${forma?`<div class="ops"><button data-a="masD" data-g="${n}">Agregar doblez</button>${l.izq.length>2?`<button data-a="menosD" data-g="${n}">Quitar el último doblez</button>`:''}</div>`:''}
+  ${ls.map((x,j)=>`<div class="lon"><label>${j?'':'Código'}<input data-k="l.${h(x.id)}.codigo" value="${h(x.codigo)}" aria-label="Código"></label><label>${j?'':'Largo'}${nro(x.largo,`l.${h(x.id)}.largo`,'Largo')}</label><label>${j?'':'Chapa'}${nro(x.chapa,`l.${h(x.id)}.chapa`,'Chapa','sola')}</label><button data-a="quitaL" data-l="${h(x.id)}" aria-label="Quitar ${h(x.codigo)}">×</button></div>${x.marcas?`<div class="ops" style="margin-top:0">${[0,1].map(q=>`<button data-a="marca" data-l="${h(x.id)}" data-q="${q}">Punta ${q?'derecha':'izquierda'}: ${h(x.marcas[q])}</button>`).join('')}</div>`:''}`).join('')}<button data-a="sumaL" data-g="${n}">Agregar lonja igual</button>`}).join('')}
+  <h2>Agregar un tramo</h2><p class="sub" style="margin-bottom:10px">Poné los metros de obra y la app lo reparte en lonjas, con los encimes.</p>
+  <div class="form"><div><label for="n-tipo">Pieza</label><select id="n-tipo">${Object.keys(TIPOS).map(t=>`<option>${t}</option>`).join('')}</select></div><div><label for="n-m">Metros</label><input id="n-m" inputmode="decimal"></div><div><label for="n-s">Sigla del cliente</label><input id="n-s" value="${h(sig)}" maxlength="4"></div><div><label for="n-l">Bajada, si es canaleta</label><select id="n-l"><option>izquierda</option><option>derecha</option></select></div></div><button style="margin-top:12px" data-a="sumaT">Agregar tramo</button>
+  <p class="sub" style="margin-top:20px">Al guardar se arma el plano de corte${f.nueva?'':' y '+h(emp())+' ve qué cambió'}. Si dejás la chapa vacía, la app busca dónde entra.</p><p class="aviso" id="ee" role="alert" hidden style="padding:12px;margin-top:12px"></p></div>
+  <div class="pegado"><div class="w" style="display:flex;gap:8px;width:100%"><button data-a="noEdita">Cancelar</button><button class="go" data-a="guardaEd">Guardar ${f.nueva?'ficha':'cambios'}</button></div></div>`}
+const altoL=l=>Math.max(suma1(l.izq),l.der?suma1(l.der):0),r2=x=>Math.round(x*100)/100;
+// Busca lugar para una lonja sin chapa: al lado de otra, en una fila nueva o en una chapa más
+function ubica(f,l){const a=altoL(l),otras=f.lonjas.filter(x=>x!==l&&x.pos&&!mala(x.chapa)),M=Math.max(0,...otras.map(x=>x.chapa));
+  for(let c=1;c<=M+1;c++){const fs=new Map();for(const x of otras)if(x.chapa===c)fs.set(x.pos[1],[...(fs.get(x.pos[1])||[]),x]);let y=0;
+    for(const[py,r]of[...fs].sort((p,q)=>p[0]-q[0])){const al=Math.max(...r.map(altoL)),us=suma1(r.map(x=>x.largo));if(a<=al+.001&&us+l.largo<=244.001){l.chapa=c;l.pos=[r2(us),py];return}y=Math.max(y,py+al)}
+    if(y+a<=122.001){l.chapa=c;l.pos=[0,r2(y)];return}}}
+// Reacomoda las filas de cada chapa con las medidas nuevas. Devuelve un error si no entran.
+function acomoda(f){for(const c of new Set(f.lonjas.filter(l=>!mala(l.chapa)).map(l=>l.chapa))){const ls=f.lonjas.filter(l=>l.chapa===c);if(ls.some(l=>l.largo>244))return'Una lonja no puede pasar los 244 cm de largo.';
+    const filas=new Map();for(const l of ls){const k=l.pos?l.pos[1]:'n'+l.id;filas.set(k,[...(filas.get(k)||[]),l])}let y=0;
+    for(const[,r]of[...filas].sort((a,b)=>(typeof a[0]==='string')-(typeof b[0]==='string')||a[0]-b[0])){let x=0,al=0;for(const l of r.sort((a,b)=>(a.pos?.[0]||0)-(b.pos?.[0]||0))){l.pos=[Math.round(x*100)/100,Math.round(y*100)/100];x+=l.largo;al=Math.max(al,suma1(l.izq),l.der?suma1(l.der):0)}if(x>244.001)return`En la chapa ${c}, la fila de ${r.map(l=>l.codigo).join(' y ')} suma ${cm(x)} cm de largo y la chapa tiene 244. Pasá una a otra chapa.`;y+=al}
+    if(y>122.001)return`La chapa ${c} no alcanza: las lonjas suman ${cm(y)} cm de ancho y la chapa tiene 122. Pasá alguna a otra chapa.`}}
+function difs(a,b){const o=[],N={cliente:'Cliente',direccion:'Dirección',trabajo:'Trabajo',metros:'Metros terminados'},t=v=>typeof v==='number'?cm(v):v||'sin dato';
+  for(const k in N)if(a[k]!==b[k])o.push(`${N[k]}: ${t(a[k])} pasa a ${t(b[k])}`);
+  if(a.material.tipo!==b.material.tipo)o.push(`Material: ${a.material.tipo} pasa a ${b.material.tipo}`);if(calibre(a.material)!==calibre(b.material))o.push(`Calibre: ${calibre(a.material)} pasa a ${calibre(b.material)}`);
+  if(a.estado!==b.estado)o.push(b.estado==='archivada'?'Ficha archivada':b.estado==='revision'?'Medidas a confirmar, no cortar':'Medidas confirmadas, lista para cortar');
+  const av=ava(a.id),ya=l=>av.chapas?.[l.chapa]?'. Ojo, ya estaba cortada':'';
+  for(const l of b.lonjas){const v=a.lonjas.find(x=>x.id===l.id);if(!v){o.push(`Nueva: ${l.codigo}, ${ancho(l)} × ${cm(l.largo)} cm, chapa ${l.chapa}`);continue}const d=[];
+    if(v.codigo!==l.codigo)d.push('antes se llamaba '+v.codigo);const fo=x=>JSON.stringify([x.izq.length,x.dirs,x.angs]);if(fo(v)!==fo(l))d.push('cambió la forma del plegado, ahora '+l.izq.map(cm).join(' / '));if(v.izq.length===l.izq.length)for(const q of['izq','der'])if(l[q]&&v[q])l[q].forEach((m,i)=>{if(m!==v[q][i])d.push(`medida ${i+1}${l.der?(q==='izq'?' arriba':' abajo'):''} de ${cm(v[q][i])} a ${cm(m)}`)});
+    if(JSON.stringify(v.marcas)!==JSON.stringify(l.marcas))d.push('puntas '+(l.marcas||[]).join(' y '));if(v.largo!==l.largo)d.push(`largo de ${cm(v.largo)} a ${cm(l.largo)}`);if(v.chapa!==l.chapa)d.push(`va en la chapa ${l.chapa}, no en la ${v.chapa}`);if(d.length)o.push(l.codigo+': '+d.join(', ')+ya(v))}
+  for(const v of a.lonjas)if(!b.lonjas.some(l=>l.id===v.id))o.push('Se saca '+v.codigo+ya(v));return o}
+function vFichas(){const o=[...S.fichas].sort((a,b)=>(a.estado==='archivada')-(b.estado==='archivada')||(a.orden||99)-(b.orden||99));return`${cab('Fichas','Tocá una para verla o editarla.')}<div class="w" style="padding-top:20px"><div class="ops" style="margin:0 0 16px"><button class="pri" data-a="nueva">Ficha nueva</button><button data-a="importar">Importar archivo</button></div>${cajas(o)}</div>`}
+// Revisa una ficha que viene de un archivo y la deja con los tipos correctos
+function revisa(x){const t=(v,n=200)=>String(v??'').slice(0,n),N=v=>typeof v==='number'&&v>0&&v<1e5,mal=m=>{throw Error((x?.cliente?t(x.cliente,40)+': ':'')+m)};
+  if(!x||typeof x!=='object'||!/^[\w-]{3,80}$/.test(x.id||''))mal('falta el id de la ficha');if(!x.cliente)mal('falta el cliente');if(!/^\d{4}-\d\d-\d\d$/.test(x.fecha||''))mal('la fecha va como 2026-12-30');if(!N(x.metros))mal('faltan los metros');if(!Array.isArray(x.lonjas)||!x.lonjas.length)mal('no tiene lonjas');
+  const ids=new Set(),lonjas=x.lonjas.map(l=>{const c=t(l.codigo,30);if(!/^[\w-]{1,80}$/.test(l.id||'')||ids.has(l.id))mal('hay una lonja sin id propio ('+c+')');ids.add(l.id);const ar=a=>Array.isArray(a)&&a.length>1&&a.every(N);if(!c||!ar(l.izq)||l.der&&(!ar(l.der)||l.der.length!==l.izq.length)||!N(l.largo)||l.largo>244||altoL(l)>122)mal('revisar las medidas de '+(c||'una lonja'));if(l.chapa!=null&&(!N(l.chapa)||l.chapa%1))mal('chapa incorrecta en '+c);
+    const nn=(a,f)=>Array.isArray(a)&&a.length===l.izq.length&&a.every(f)?a:null,num=v=>typeof v==='number'&&isFinite(v),o={id:l.id,codigo:c,pieza:t(l.pieza||'Pieza',60),izq:l.izq,largo:l.largo,chapa:l.chapa??null};
+    if(l.der)o.der=l.der;for(const k of['dirs','lado','vis'])if(nn(l[k],num))o[k]=l[k];if(nn(l.angs,a=>typeof a==='string'))o.angs=l.angs.map(a=>t(a,30));if(l.plantilla)o.plantilla=true;if(l.nota)o.nota=t(l.nota);if(l.tramo)o.tramo=t(l.tramo,40);if(Array.isArray(l.marcas)&&l.marcas.length===2&&l.marcas.every(m=>m==='N'||m==='>'))o.marcas=l.marcas;if(o.chapa&&Array.isArray(l.pos)&&l.pos.length===2&&l.pos.every(num))o.pos=l.pos;return o});
+  const f={id:x.id,version:1,estado:['vigente','archivada'].includes(x.estado)?x.estado:'revision',cliente:t(x.cliente,80),direccion:t(x.direccion),fecha:x.fecha,trabajo:t(x.trabajo),unidad:'m',orden:+x.orden||50,material:{tipo:t(x.material?.tipo||'Galvanizada',60),calibre:t(x.material?.calibre,10),confirmar:x.material?.confirmar!==false,chapas:0},metros:x.metros,etapas:[['corte','Corte','taller'],['plegado','Plegado','taller'],...(lonjas.some(l=>l.tramo)?[['armado','Armado','taller']]:[]),['colocacion','Colocación','obra']].map(([id,nombre,lugar])=>({id,nombre,lugar})),lonjas,historial:[]};
+  if(Array.isArray(x.tramos))f.tramos=x.tramos.map(q=>{if(!q.id||!N(q.metros))mal('hay un tramo sin metros');return{id:t(q.id,40),nombre:t(q.nombre||q.id,40),metros:q.metros,...(q.bajada?{bajada:t(q.bajada,40)}:{})}});
+  if(Array.isArray(x.aclaraciones))f.aclaraciones=x.aclaraciones.slice(0,30).map(a=>t(a,300));
+  if(x.retazos&&typeof x.retazos==='object'){f.retazos={};for(const k in x.retazos)if(/^\d+$/.test(k)&&Array.isArray(x.retazos[k]))f.retazos[k]=x.retazos[k].map(r=>t(r,40))}
+  lonjas.filter(l=>l.chapa&&!l.pos).forEach(l=>{l.chapa=null});lonjas.filter(l=>!l.chapa).sort((a,b)=>altoL(b)-altoL(a)||b.largo-a.largo).forEach(l=>ubica(f,l));const e=acomoda(f);if(e)mal(e);
+  f.metrosLonja=r2(suma1(lonjas.map(l=>l.largo))/100);f.material.chapas=new Set(lonjas.map(l=>l.chapa)).size;f.tapas=2*(f.tramos||[]).filter(q=>q.bajada).length;return f}
+let imp=null;
+async function leeArchivo(a){const e=$('ie');e.hidden=true;$('il').innerHTML='';imp=null;$('ib').disabled=true;try{let x;try{x=JSON.parse(await a.text())}catch(_){throw Error('El archivo no tiene el formato de ficha.')}
+    imp=(Array.isArray(x)?x:x.fichas||[x]).map(revisa).map(f=>{const v=ficha(f.id);if(!v)return{f,t:'nueva'};f.orden=v.orden;if(v.imagenes)f.imagenes=v.imagenes;const c=difs(v,f);if(!c.length)return{f,t:'sin cambios'};f.version=(v.version||1)+1;f.historial=[...(v.historial||[]),{v:f.version,ts:Date.now(),cambios:c}];return{f,t:c.length+(c.length===1?' cambio':' cambios')}});
+    if(!imp.length)throw Error('El archivo no trae fichas.');$('il').innerHTML=imp.map(i=>`<li><b>${h(i.f.cliente)}</b>, ${h(i.f.trabajo)}: ${h(i.t)}</li>`).join('');$('ib').disabled=false}catch(x){e.textContent=x.message;e.hidden=false;imp=null}}
+$('ia').addEventListener('change',e=>e.target.files[0]&&leeArchivo(e.target.files[0]));
+function pinta(fuerza){if(!listo||(ed&&!fuerza&&$('e-cliente')))return;
+  if(admin()?!['control','fichas'].includes(tab):!['hoy','trabajos','reporte'].includes(tab))tab=admin()?'control':'hoy';
+  miraFotos(abierta);const f=abierta&&ficha(abierta),T={fichas:vFichas,hoy:vHoy,trabajos:vTrab,reporte:vRep,control:vCtl};
+  const r=corre(),vieja=r&&dia(r.ini)!==hoy()||S.jornadas.some(j=>j.dia!==hoy()&&esPers(j)&&dentro(j));
+  const nay=$('nay')?.value||'',nwa=$('nwa')&&document.activeElement===$('nwa')?$('nwa').value:null;const abiertos=[...document.querySelectorAll('details')].map(d=>d.open);
+  $('app').innerHTML=(dueno&&!ed&&!window.INDEP?`<div class="modo"><div class="w"><button data-a="modo" data-m="admin" aria-pressed="${admin()}">Administrador</button><button data-a="modo" data-m="ezequiel" aria-pressed="${!admin()}">Ver como ${h(emp())}</button></div></div>`:'')+(vieja&&!admin()?'<div class="aviso"><div class="w fila"><span>Te faltó marcar una salida.</span><button data-a="vieja">Poner la hora</button></div></div>':'')+(!admin()&&dentro(jor(hoy()))&&suma(jor(hoy()).tramos)>10*36e5?'<div class="aviso"><div class="w">Llevás más de 10 horas marcadas. Si ya te fuiste, corregí la salida.</div></div>':'')+(ed?vEdita():f?vFicha(f):T[tab]())+(S.fichas.some(x=>x.ejemplo)?'<div class="w" style="margin-top:32px"><p class="ejem" style="padding:12px;border-radius:8px">Lo marcado como ejemplo es inventado para probar la app, con sus tiempos y su jornada.</p></div>':'');
+  document.querySelectorAll('details').forEach((d,i)=>d.open=!!abiertos[i]);
+  if($('nay'))$('nay').value=nay;if(nwa!==null&&$('nwa')){$('nwa').value=nwa;$('nwa').focus()}
+  if(window.INDEP&&!ed&&!f)$('app').insertAdjacentHTML('beforeend','<div class="w ops" style="margin-top:24px">'+(admin()&&tab==='control'?'<button data-a="bajar" data-t="json">Bajar una copia de todo</button><button data-a="bajar" data-t="csv">Bajar tiempos para Excel</button><button data-a="bajar" data-t="horarios">Bajar horarios para Excel</button>':'')+(admin()?'<button data-a="salir">Cerrar sesión</button>':'')+'</div>');
+  $('nav').innerHTML=(admin()?[['control','Control','ctl'],['fichas','Fichas','trab']]:[['hoy','Hoy','hoy'],['trabajos','Trabajos','trab'],['reporte','Reporte','rep']]).map(([k,n,i])=>`<button data-a="tab" data-t="${k}" aria-current="${tab===k}">${ic(i)}${n}</button>`).join('');
+  document.querySelector('nav').hidden=false;$('mic').hidden=admin();cartel()}
+// Cartel fijo en el celular mientras está adentro
+let cart;function cartel(){if(!window.INDEP?.cartel||admin())return;const u=jor(hoy()).tramos.at(-1),x=u&&!u.fin?en[u.lugar||'taller']+' desde las '+hm(u.ini):'';if(x!==cart){cart=x;INDEP.cartel(x)}}
+setInterval(()=>{const r=corre();if($('reloj'))$('reloj').textContent=hm(Date.now());if($('crono')&&r)$('crono').textContent=crono(Date.now()-r.ini);document.querySelectorAll('[data-lleva]').forEach(e=>e.textContent=dur(suma((S.jornadas.find(j=>j.dia===hoy()&&(j.clave||'')===e.dataset.lleva)||{tramos:[]}).tramos)))},1000);
+let tm;function aviso(t,b,fn){const e=$('toast');e.textContent=t;if(b){const x=document.createElement('button');x.textContent=b;x.onclick=()=>{e.hidden=true;fn()};e.append(x)}e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,b?7000:3500)}
+
+// ---- voz ----
+const rapidas=['Falta una medida','Falta chapa','Falta una herramienta','Falta terminar'];
+function pintaVoz(){
+  $('vf').textContent=voz.ficha?ficha(voz.ficha)?.cliente+', '+ficha(voz.ficha)?.trabajo:'Nota general del día';
+  $('vtipo').innerHTML=[['nota','Nota'],['falta','Falta algo']].map(([k,n])=>`<button data-a="tipo" data-t="${k}" aria-pressed="${voz.tipo===k}">${n}</button>`).join('');
+  $('vrap').innerHTML=voz.tipo==='falta'?rapidas.map(r=>`<button data-a="rapida" data-t="${r}">${r}</button>`).join(''):'<button data-a="rapida" data-t="Guardé retazos">Guardé retazos</button>';
+  const cs=[...new Set((ficha(voz.ficha)?.lonjas||[]).map(l=>l.codigo))];$('vpl').hidden=$('vpz').hidden=voz.tipo!=='falta'||!cs.length;
+  $('vpz').innerHTML=cs.map(c=>`<button data-a="pza" data-c="${h(c)}" aria-pressed="${voz.pieza===c}">${h(c)}</button>`).join('');
+  $('hablar').hidden=!dic;$('hablar').className=oye?'on':'pri';$('hablar').innerHTML=ic(oye?'stop':'mic');
+  $('vh').textContent=dic?(oye?'Te escucho. Tocá para terminar.':'Tocá y hablá'):'Tocá el cuadro y usá el micrófono de tu teclado para hablar.'}
+function escucha(){if(!dic)return;ulti='';base=$('vtxt').value.trim();
+  Promise.resolve(dic.start()).catch(e=>{oye=false;if(e?.code==='not_granted'||e?.name==='not_granted'||/not_granted/.test(e?.message))dic=null;if(voz)pintaVoz()})}
+let ulti='';const nor=t=>t.toLowerCase().replace(/[^a-záéíóúñü0-9 ]/g,'').trim();
+const junta=t=>(base?base+' ':'')+t.trim();
+function abreVoz(tipo){voz={tipo,ficha:abierta||corre()?.ficha||null};$('vtxt').value='';if(dic)escucha();pintaVoz();$('dvoz').showModal();if(!dic)$('vtxt').focus()}
+$('dvoz').addEventListener('close',()=>{if(oye)dic?.stop?.();voz=null});
+
+// ---- fotos de obra: se achican en el teléfono y se guardan con la ficha ----
+let fotos=[],fotosDe=null,sueltaF=null,borraF='';
+function miraFotos(id){if(!db?.fotos||id===fotosDe)return;sueltaF?.();fotos=[];fotosDe=id;sueltaF=id?db.fotos(id,l=>{fotos=l.sort((a,b)=>b.ts-a.ts);pinta()}):null}
+const MO={proceso:'Colocación',terminado:'Terminado'};
+const vFotos=f=>!db?.fotos||!f.etapas.some(e=>e.lugar==='obra')?'':`<h2>Fotos de la obra</h2><div class="dos"><button data-a="foto" data-m="proceso">Foto colocando</button><button data-a="foto" data-m="terminado">Foto terminado</button></div>${fotos.length?`<div class="fotos">${fotos.map(x=>`<figure><button data-a="verFoto" data-i="${h(x.id)}" aria-label="Ver foto grande"><img src="${h(x.img)}" alt="${MO[x.momento]}, ${h(f.cliente)}"></button><figcaption class="sub">${MO[x.momento]}, ${h(dia(x.ts).slice(8)+'/'+dia(x.ts).slice(5,7))} ${hm(x.ts)}</figcaption>${admin()?`<button data-a="borraFoto" data-i="${h(x.id)}">${borraF===x.id?'Sí, borrar':'Borrar'}</button>`:''}</figure>`).join('')}</div>`:''}`;
+async function achica(a){const b=await createImageBitmap(a,{imageOrientation:'from-image'}),c=document.createElement('canvas');let l=1280,q=.7,u;do{const k=Math.min(1,l/Math.max(b.width,b.height));c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);u=c.toDataURL('image/jpeg',q);l*=.85;q=Math.max(.5,q-.05)}while(u.length>3e5&&l>400);return u}
+$('ifo').addEventListener('change',async e=>{const{f,m}=$('ifo').dataset,l=[...e.target.files];if(!l.length)return;let n=0;aviso('Guardando la foto…');
+  for(const a of l)try{await db.doc('fotos/'+nid()).set({ficha:f,momento:m,quien:emp(),ts:Date.now(),img:await achica(a)});n++}catch(x){}
+  aviso(n<l.length?'Hubo fotos que no se pudieron guardar. Probá de nuevo.':n===1?'Foto guardada':n+' fotos guardadas')});
+
+// ---- WhatsApp: abre el chat de Luis con el mensaje escrito ----
+const tel=v=>{let d=String(v||'').replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'');if(d.length===10)d='549'+d;else if(/^54[^9]/.test(d)&&d.length===12)d='549'+d.slice(2);return d};
+const wa=t=>'https://wa.me/'+tel(S.config.find(c=>c.id==='avisos')?.whatsapp)+'?text='+encodeURIComponent(t);
+const todos=k=>personas().map(p=>texto(jorP(p,k))).join('\n\n');
+
+// ---- acciones ----
+const pintaPer=()=>$('fp').innerHTML=fin.q?personas().map(p=>`<button data-a="perQ" data-n="${h(p.nombre)}" aria-pressed="${fin.q.includes(p.nombre)}">${h(p.nombre)}</button>`).join(''):[1,2,3].map(n=>`<button data-a="per" data-n="${n}" aria-pressed="${fin.per===n}">${n===1?'Uno solo':n===2?'Dos':'Tres'}</button>`).join('');
+const nroM=()=>parseFloat($('fm').value.replace(',','.'))||0;
+const aHora=(k,v)=>{const[a,b]=v.split(':');const d=new Date(k+'T00:00');d.setHours(a,b);return+d};
+const leeHor=()=>hor.t.forEach((t,i)=>{t.a=$('hi'+i).value;t.b=$('hf'+i).value;t.lugar=$('hg'+i).value});
+function pintaHor(){$('he').hidden=true;$('hl').innerHTML=`<p class="sub" style="margin-bottom:10px">${h(de(hor.j))}, ${h(fec(hor.k))}</p>`+hor.t.map((t,i)=>`<div class="hs"><select id="hg${i}" aria-label="Lugar">${Object.keys(LG).map(l=>`<option value="${l}" ${l===(t.lugar||'taller')?'selected':''}>${LG[l]}</option>`).join('')}</select><button data-a="sacaHor" data-i="${i}">Quitar</button><div><label for="hi${i}">Entrada</label><input type="time" id="hi${i}" value="${t.a}"></div><div><label for="hf${i}">Salida</label><input type="time" id="hf${i}" value="${t.b}"></div></div>`).join('')+'<button data-a="sumaHor">Agregar otro horario</button>'}
+function abreHor(j){const t=j.tramos.map(x=>({...x,a:hm(x.ini),b:x.fin?hm(x.fin):''}));hor={j,k:j.dia,t:t.length?t:[{a:'',b:'',lugar:'taller'}]};pintaHor();$('dhor').showModal()}
+const aNro=v=>{const n=parseFloat(String(v).replace(',','.'));return n>0?n:NaN};
+document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k||!ed)return;const p=k.split('.'),v=e.target.type==='checkbox'?e.target.checked:e.target.value;
+  if(p[0]==='g'){const ls=ed.lonjas.filter(l=>l.g===+p[1]),q=p[2],n=+p[3];for(const l of ls){l[q][n]=q==='dirs'?+v:q==='angs'?v.trim():aNro(v);delete l.vis;if(q==='dirs')delete l.lado}$('dib-'+p[1]).innerHTML=dibujo(ls[0])}
+  else if(p[0]==='l'){const l=ed.lonjas.find(x=>x.id===p[1]);l[p[2]]=p[2]==='codigo'?v.trim():aNro(v);if(p[2]==='chapa')delete l.pos}
+  else if(p[0]==='material')ed.material[p[1]]=p[1]==='confirmar'?v:v.trim();else ed[p[0]]=p[0]==='metros'?aNro(v):v.trim()});
+const copia=x=>JSON.parse(JSON.stringify(x));
+const quienes=P=>personas().length>1?': '+lista(P.map(p=>p.nombre)):'';
+const A={
+  importar(){$('ia').value='';$('il').innerHTML='';$('ie').hidden=true;$('ib').disabled=true;$('dimp').showModal()},
+  async confImp(){let n=0;for(const i of imp)if(i.t!=='sin cambios'){if(!await graba('fichas',i.f.id,i.f))return;n++}$('dimp').close();aviso(n===1?'Se cargó 1 ficha':'Se cargaron '+n+' fichas')},
+  bajar(d){const X={fecha:new Date().toISOString(),...S},q=v=>'"'+String(v??'').replace(/"/g,'""').replace(/^[=+@-]/,"'$&")+'"';
+    const csv='\ufeff'+[['Fecha','Empleado','Cliente','Trabajo','Etapa','Lugar','Inicio','Fin','Minutos'],...[...S.tramos].filter(t=>t.fin).sort((a,b)=>a.ini-b.ini).flatMap(t=>hicieron(t).map(w=>[t,w])).map(([t,w])=>{const f=ficha(t.ficha),e=f?.etapas.find(x=>x.id===t.etapa);return[dia(t.ini),w,f?.cliente,f?.trabajo,e?.nombre,e?.lugar,hm(t.ini),hm(t.fin),Math.round((t.fin-t.ini)/6e4)]})].map(r=>r.map(q).join(';')).join('\r\n');
+    const hs='\ufeff'+[['Fecha','Empleado','Lugar','Entrada','Salida','Minutos','Corregido'],...[...S.jornadas].sort((a,b)=>a.id.localeCompare(b.id)).flatMap(j=>(j.tramos||[]).map(t=>[j.dia,de(j),LG[t.lugar]||'',hm(t.ini),t.fin?hm(t.fin):'',t.fin?Math.round((t.fin-t.ini)/6e4):'',j.corregido?j.corrigio||'sí':'']))].map(r=>r.map(q).join(';')).join('\r\n'),js=d.t==='json';
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([js?JSON.stringify(X,null,1):d.t==='csv'?csv:hs],{type:js?'application/json':'text/csv'}));a.download='taller-'+(d.t==='horarios'?'horarios-':'')+hoy()+(js?'.json':'.csv');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)},
+  salir(){window.INDEP.salir()},
+  modo(d){modo=d.m;abierta=null;pinta();scrollTo(0,0)},
+  nueva(){ed={nueva:true,id:'nueva',version:0,estado:'revision',cliente:'',direccion:'',fecha:hoy(),trabajo:'',unidad:'m',orden:Math.max(0,...S.fichas.filter(f=>!f.ejemplo).map(f=>f.orden||0))+1,material:{tipo:'Galvanizada',calibre:'',confirmar:true,chapas:0},metros:null,metrosLonja:0,tapas:0,etapas:[['corte','Corte','taller'],['plegado','Plegado','taller'],['colocacion','Colocación','obra']].map(([id,nombre,lugar])=>({id,nombre,lugar})),lonjas:[]};ed0=copia(ed);pinta(true);scrollTo(0,0)},
+  masD(d){for(const l of ed.lonjas.filter(l=>l.g===+d.g)){l.izq.push(null);l.der?.push(null);l.dirs.push(0);l.angs?.push('');delete l.vis;delete l.lado}pinta(true)},
+  menosD(d){for(const l of ed.lonjas.filter(l=>l.g===+d.g)){l.izq.pop();l.der?.pop();l.dirs.pop();l.angs?.pop();delete l.vis;delete l.lado}pinta(true)},
+  marca(d){const l=ed.lonjas.find(x=>x.id===d.l);l.marcas[d.q]=l.marcas[d.q]==='N'?'>':'N';pinta(true)},
+  sumaT(){const t=$('n-tipo').value,T=TIPOS[t],m=aNro($('n-m').value),sg=$('n-s').value.trim().toUpperCase(),mal=x=>{$('ee').textContent=x;$('ee').hidden=false;$('ee').scrollIntoView({block:'center'})};
+    if(mala(m))return mal('Poné los metros del tramo.');if(!sg)return mal('Poné la sigla del cliente, por ejemplo LU.');
+    const arm=['CA','BJ'].includes(T.s),pre=sg+'-'+T.s,num=Math.max(0,...ed.lonjas.filter(l=>l.codigo.startsWith(pre)).map(l=>parseInt(l.codigo.slice(pre.length))||0)),lado=$('n-l').value,ps=reparte(m,T.util,T.enc),g=Math.max(-1,...ed.lonjas.map(l=>l.g))+1;
+    const{s:_,util,enc,...perf}=T,nom=T.s+(num+1),tid=nom+'-'+nid();
+    ps.forEach((largo,i)=>ed.lonjas.push({...copia(perf),id:'l'+nid(),g,pieza:t.replace(/ [45]00$/,''),codigo:arm?sg+'-'+nom+(ps.length>1?'-'+String.fromCharCode(65+i):''):pre+(num+1+i),largo,chapa:null,...(arm?{tramo:tid,marcas:T.s==='BJ'||lado==='derecha'?['>','N']:['N','>']}:{})}));
+    if(arm){ed.tramos=[...(ed.tramos||[]),{id:tid,nombre:nom,metros:m,...(T.s==='CA'?{bajada:lado}:{})}];if(!ed.etapas.some(e=>e.id==='armado'))ed.etapas.splice(2,0,{id:'armado',nombre:'Armado',lugar:'taller'})}
+    ed.metros=r2((ed.metros||0)+m);pinta(true);$('dib-'+g).scrollIntoView({block:'center'})},
+  editar(d){const f=copia(ficha(d.f)),g=[];ed0=copia(f);for(const l of f.lonjas){const k=JSON.stringify([l.pieza,l.izq,l.der,l.dirs]);if(!g.includes(k))g.push(k);l.g=g.indexOf(k)}ed=f;pinta(true);scrollTo(0,0)},
+  noEdita(){ed=ed0=null;pinta(true);scrollTo(0,0)},
+  sumaL(d){const ls=ed.lonjas.filter(l=>l.g===+d.g),u=ls.at(-1),n=copia(u);delete n.pos;n.chapa=null;n.id='l'+nid();const m=n.codigo.match(/^(.*?)(\d+)$/);if(m)n.codigo=m[1]+(Math.max(...ed.lonjas.map(l=>l.codigo.startsWith(m[1])?parseInt(l.codigo.slice(m[1].length))||0:0))+1);ed.lonjas.splice(ed.lonjas.indexOf(u)+1,0,n);pinta(true)},
+  quitaL(d){const q=ed.lonjas.find(l=>l.id===d.l);if(q.tramo&&ed.lonjas.filter(l=>l.tramo===q.tramo).length<2){const t=ed.tramos.find(t=>t.id===q.tramo);ed.metros=r2(Math.max(0,(ed.metros||0)-t.metros));ed.tramos=ed.tramos.filter(x=>x!==t)}ed.lonjas=ed.lonjas.filter(l=>l.id!==d.l);pinta(true)},
+  async guardaEd(){const mal=t=>{$('ee').textContent=t;$('ee').hidden=false;$('ee').scrollIntoView({block:'center'})},n=copia(ed);
+    if(!n.cliente)return mal('Falta el nombre del cliente.');if(!n.material.calibre)return mal('Falta el calibre. Si no está definido, poné el probable y dejá tildado "a confirmar".');
+    if(!ed.lonjas.length)return mal('La ficha necesita al menos una pieza. Agregá un tramo.');
+    if(ed.lonjas.some(l=>!l.codigo||[l.largo,...l.izq,...(l.der||[])].some(mala))||mala(ed.metros))return mal('Falta una medida, o hay una que no es un número.');
+    if(n.lonjas.some(l=>l.chapa%1))return mal('La chapa va con número entero.');if(n.lonjas.some(l=>l.largo>244||altoL(l)>122))return mal('Hay una lonja que no entra en una chapa de 244 × 122.');
+    n.lonjas.forEach(l=>delete l.g);const cortes=f=>JSON.stringify(f.lonjas.map(l=>[l.id,l.chapa,l.largo,suma1(l.izq),l.der&&suma1(l.der)]));
+    if(cortes(n)!==cortes(ed0)){let e=acomoda(n);if(e)return mal(e);
+      n.lonjas.filter(l=>mala(l.chapa)).sort((a,b)=>altoL(b)-altoL(a)||b.largo-a.largo).forEach(l=>ubica(n,l));e=acomoda(n);if(e)return mal(e);
+      delete n.retazos;n.metrosLonja=r2(suma1(n.lonjas.map(l=>l.largo))/100);n.material.chapas=new Set(n.lonjas.map(l=>l.chapa)).size;
+      if(n.tramos){let dm=0;for(const t of n.tramos){const ls=n.lonjas.filter(l=>l.tramo===t.id),m=r2((suma1(ls.map(l=>l.largo))-(ls.length-1)*10)/100);dm+=m-t.metros;t.metros=m}n.metros=r2(n.metros+dm);n.tapas=2*n.tramos.filter(t=>t.bajada).length}}
+    if(n.nueva){delete n.nueva;n.version=1;n.historial=[];n.id=n.fecha+'-'+(n.cliente.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'ficha')+'-'+nid().slice(-4);if(await graba('fichas',n.id,n)){ed=ed0=null;abierta=n.id;pinta(true);scrollTo(0,0);aviso('Ficha creada')}return}
+    const c=difs(ed0,n);if(!c.length)return A.noEdita();
+    if((ficha(n.id)?.version||1)!==(ed0.version||1))return mal('La ficha cambió mientras la editabas. Cancelá y volvé a abrirla.');
+    n.version=(ed0.version||1)+1;n.historial=[...(ed0.historial||[]),{v:n.version,ts:Date.now(),cambios:c}];
+    if(await graba('fichas',n.id,n)){ed=ed0=null;pinta(true);scrollTo(0,0);aviso('Ficha guardada. '+emp()+' ve qué cambió.')}},
+  tab(d){tab=d.t;abierta=null;pinta();scrollTo(0,0)},
+  abrir(d){abierta=d.f;pinta();scrollTo(0,0)},
+  volver(){abierta=null;pinta();scrollTo(0,0)},
+  foto(d){const i=$('ifo');i.value='';i.dataset.f=abierta||d.f;i.dataset.m=d.m;i.click()},
+  verFoto(d){$('fog').src=fotos.find(x=>x.id===d.i).img;$('dfo').showModal()},
+  async borraFoto(d){if(borraF!==d.i){borraF=d.i;return pinta()}borraF='';try{await db.borra('fotos/'+d.i);aviso('Foto borrada')}catch(e){aviso('No se pudo borrar. Revisá la conexión.')}},
+  guardaWa(){const v=$('nwa').value.trim(),t=tel(v);if(v&&(t.length<11||t.length>15))return aviso('Revisá el número. Ponelo con la característica, por ejemplo 3492 123456.');graba('config','avisos',{whatsapp:t}).then(k=>k&&aviso(t?'Número guardado: +'+t:'Número borrado'))},
+  sel(d){sel=d.v;pinta()},
+  async entrar(d,P){const n=Date.now();P=(Array.isArray(P)?P:elegidos()).filter(p=>!abiertoEn(p));if(!P.length)return true;window.INDEP?.pideCartel?.();
+    for(const p of P){const j=jorP(p,hoy());if(!await grabaJ({...j,tramos:[...j.tramos,{ini:n,fin:null,lugar:d.l}]}))return false}
+    await equipo(n);aviso('Entrada marcada a las '+hm(n)+quienes(P),'Fue antes',()=>A.horarios({p:P[0].clave}));return true},
+  async pasar(d,P){const n=Date.now();P=(Array.isArray(P)?P:elegidos()).filter(p=>abiertoEn(p)&&abiertoEn(p)!==d.l);
+    for(const p of P){const j=jorP(p,hoy());if(!await grabaJ({...j,tramos:[...j.tramos.map(t=>t.fin?t:{...t,fin:n}),{ini:n,fin:null,lugar:d.l}]}))return false}
+    await equipo(n);aviso(en[d.l]+' desde las '+hm(n)+quienes(P));return true},
+  async salida(){const n=Date.now(),P=elegidos().filter(abiertoEn);
+    for(const p of P){const j=jorP(p,hoy());if(!await grabaJ({...j,tramos:j.tramos.map(t=>t.fin?t:{...t,fin:n})}))return}
+    await equipo(n);aviso('Salida marcada a las '+hm(n)+quienes(P),'Fue antes',()=>A.horarios({p:P[0].clave}))},
+  sumaAy(){const n=$('nay').value.trim(),c=S.config.find(c=>c.id==='ayudantes')||{id:'ayudantes',lista:[]};if(!n)return $('nay').focus();if(personas().some(p=>p.nombre.toLowerCase()===n.toLowerCase()))return aviso('Ya hay alguien con ese nombre.');$('nay').value='';
+    const v=c.lista.find(a=>a.nombre.toLowerCase()===n.toLowerCase());graba('config','ayudantes',{...c,lista:v?c.lista.map(a=>a===v?{...a,activo:true}:a):[...c.lista,{id:nid(),nombre:n,activo:true}]})},
+  sacaAy(d){const c=S.config.find(c=>c.id==='ayudantes');graba('config','ayudantes',{...c,lista:c.lista.map(a=>a.id===d.p?{...a,activo:false}:a)})},
+  horarios(d){abreHor(d?.k?S.jornadas.find(j=>j.id===d.k):jorP(personas().find(p=>p.clave===(d?.p||''))||pers(),hoy()))},
+  sumaHor(){leeHor();hor.t.push({a:'',b:'',lugar:'taller'});pintaHor()},sacaHor(d){leeHor();hor.t.splice(+d.i,1);pintaHor()},
+  async codigo(){const L='ABCDEFGHJKMNPQRSTUVWXYZ23456789',c=[...crypto.getRandomValues(new Uint32Array(8))].map(n=>L[n%L.length]).join('');try{await db.doc('codigos/actual').set({codigo:c,ts:Date.now(),usado:''});codigo=c.slice(0,4)+'-'+c.slice(4);pinta()}catch(e){aviso('No se pudo crear. Revisá la conexión.')}},
+  async baja(d){if(quita!==d.e){quita=d.e;return pinta()}quita='';if(await graba('equipos',d.e,{...S.equipos.find(x=>x.id===d.e),activo:false}))aviso('Ese teléfono ya no puede entrar')},
+  cambiaEmp(){$('ne').value='';$('dem').showModal()},
+  async confEmp(){const n=$('ne').value.trim();if(!n)return $('ne').focus();if(!navigator.onLine)return aviso('Hace falta conexión para este cambio.');if(!await frena())return;
+    for(const e of S.equipos.filter(e=>e.activo))if(!await graba('equipos',e.id,{...e,activo:false}))return;
+    if(!await graba('config','empleado',{nombre:n,clave:nid()}))return;$('dem').close();await A.codigo();aviso('Listo. Mandale el código a '+n+'.')},
+  permiso(){const c=S.config.find(c=>c.id==='claude')||{id:'claude'};graba('config','claude',{...c,activo:c.activo===false})},
+  async atras(d){const f=ficha(d.f);let v;try{v=await db.version(f.id,d.v)}catch(e){}if(!v)return aviso('No encontré esa versión. Revisá la conexión.');
+    const n={...v,version:f.version+1,historial:[...(f.historial||[]),{v:f.version+1,ts:Date.now(),cambios:['Se volvió a como estaba antes de un cambio',...difs(f,v)]}]};if(await graba('fichas',f.id,n))aviso('Listo, la ficha volvió a como estaba')},
+  async vieja(){const j=S.jornadas.find(x=>x.dia!==hoy()&&esPers(x)&&dentro(x));if(j)return abreHor(j);const r=corre(),u=jor(dia(r.ini)).tramos.at(-1)?.fin;await frena(u&&u>r.ini?u:r.ini);aviso('Se cerró el cronómetro que había quedado andando.')},
+  async guardarHor(){leeHor();const{k}=hor,ab=S.jornadas.find(x=>x.id===hor.j.id)||hor.j,n=hor.t.filter(x=>x.a||x.b).map(x=>({ini:x.ini&&x.a===hm(x.ini)?x.ini:x.a?aHora(k,x.a):NaN,fin:x.b?(x.fin&&x.b===hm(x.fin)?x.fin:aHora(k,x.b)):null,lugar:x.lugar})).sort((a,b)=>a.ini-b.ini);
+    const mal=n.some((x,i)=>isNaN(x.ini)||(x.fin?x.fin<=x.ini||x.fin>Date.now()+6e4:k!==hoy()||i<n.length-1)||x.ini>Date.now()||(i&&x.ini<n[i-1].fin));
+    if(mal){$('he').textContent='Revisá las horas: la salida va después de la entrada, no se pueden pisar y no pueden ser futuras.';$('he').hidden=false;return}
+    const r=corre(),u=n.at(-1)?.fin;if(u&&r&&dia(r.ini)===k&&k!==hoy()&&de(r)===de(ab))await frena(u);
+    if(await grabaJ({...ab,tramos:n,original:ab.original||ab.tramos,corregido:Date.now(),corrigio:admin()?'Luis':emp()})){if(k===hoy())await equipo(u||Date.now());$('dhor').close();aviso('Horarios corregidos')}},
+  tarea(d){const j=jor(hoy());grabaJ({...j,tareas:{...j.tareas,[d.t]:j.tareas?.[d.t]?null:Date.now()}})},
+  chapa(d){const a=ava(d.f);graba('avance',d.f,{...a,chapas:{...a.chapas,[d.c]:a.chapas?.[d.c]?null:Date.now()}})},
+  lonja(d){const a=ava(d.f);graba('avance',d.f,{...a,lonjas:{...a.lonjas,[d.l]:a.lonjas?.[d.l]?null:Date.now()}})},
+  armada(d){const a=ava(d.f);graba('avance',d.f,{...a,armadas:{...a.armadas,[d.t]:a.armadas?.[d.t]?null:Date.now()}})},
+  visto(d){graba('avance',d.f,{...ava(d.f),visto:ficha(d.f).version})},
+  // Empezar una etapa también marca la entrada o el cambio de lugar
+  async arrancar(d){const l=ficha(d.f).etapas.find(e=>e.id===d.e).lugar,P=personas(),D=P.filter(abiertoEn);if(!D.some(p=>abiertoEn(p)===l)&&!await(D.length?A.pasar({l},D):A.entrar({l},[P[0]])))return;
+    if(await frena())graba('tramos',nid(),{ficha:d.f,etapa:d.e,quien:emp(),...(P.length>1?{quienes:personas().filter(p=>abiertoEn(p)===l).map(p=>p.nombre)}:{}),ini:Date.now(),fin:null})},
+  frenar(){frena()},
+  terminar(d){const f=ficha(d.f);const u=S.tramos.filter(t=>t.ficha===d.f&&t.etapa===d.e);fin={...d,per:1};if(personas().length>1){fin.q=[...new Set(u.flatMap(hicieron))];fin.q0=String(fin.q)}$('fpt').textContent=fin.q?'¿Quién lo hizo?':'¿Cuántos trabajaron?';pintaPer();$('ft').textContent=nomEt(f,d.e)+' terminado';$('fl').textContent='¿Cuántos '+(f.unidad==='m²'?'metros cuadrados':'metros')+(['corte','plegado'].includes(d.e)?' de lonja':'')+' hiciste?';$('fm').value=dec(base_(f,d.e),2);$('dfin').showModal()},
+  perQ(d){fin.q=fin.q.includes(d.n)?fin.q.filter(x=>x!==d.n):[...fin.q,d.n];pintaPer()},
+  per(d){fin.per=+d.n;pintaPer()},
+  menos(){$('fm').value=dec(Math.max(0,nroM()-1),2)},mas(){$('fm').value=dec(nroM()+1,2)},
+  async confFin(){const{f,e}=fin,r=corre(),m=nroM();if(!m)return $('fm').focus();if(fin.q&&!fin.q.length)return aviso('Marcá quién lo hizo.');if(r?.ficha===f&&r.etapa===e&&!await frena())return;const a=ava(f);if(await graba('avance',f,{...a,etapas:{...a.etapas,[e]:{ts:Date.now(),metros:m,personas:fin.q?fin.q.length:fin.per}}})){if(fin.q&&String(fin.q)!==fin.q0)for(const t of S.tramos.filter(t=>t.ficha===f&&t.etapa===e))await graba('tramos',t.id,{...t,quienes:fin.q});$('dfin').close();db.fotos&&ficha(f).etapas.find(x=>x.id===e).lugar==='obra'?aviso('Etapa terminada en '+dur(tEt(f,e)),'Sacar foto',()=>A.foto({f,m:'terminado'})):aviso('Etapa terminada en '+dur(tEt(f,e)),'Deshacer',()=>A.reabrir({f,e}))}},
+  reabrir(d){const a=ava(d.f),et={...a.etapas};delete et[d.e];graba('avance',d.f,{...a,etapas:et})},
+  voz(){abreVoz('nota')},falta(){abreVoz('falta')},
+  hablar(){if(oye)dic.stop();else escucha()},
+  tipo(d){voz.tipo=d.t;pintaVoz()},
+  pza(d){voz.pieza=voz.pieza===d.c?null:d.c;pintaVoz()},
+  rapida(d){const v=$('vtxt').value.trim();$('vtxt').value=base=(v?v+'. ':'')+d.t},
+  async guardarVoz(){if(oye)try{await dic.stop()}catch(e){}const x=$('vtxt').value.trim();if(!x)return aviso('Todavía no dijiste nada.');const{tipo,ficha:fi,pieza}=voz;if(await graba('notas',nid(),{tipo,ficha:fi,pieza:tipo==='falta'&&pieza||null,txt:x,ts:Date.now()})){$('dvoz').close();tipo==='falta'?aviso('Aviso guardado, Luis lo ve en su app','Mandar por WhatsApp',()=>open(wa('Falta: '+(fi?ficha(fi)?.cliente+', ':'')+(pieza?pieza+', ':'')+x),'_blank','noopener')):aviso('Nota guardada')}},
+  resolver(d){const n=S.notas.find(x=>x.id===d.n);graba('notas',n.id,{...n,resuelta:n.resuelta?null:Date.now()})},
+  cerrar(d,b){b.closest('dialog').close()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset,b)});
+$('mic').innerHTML=ic('mic');
+
+// ---- arranque ----
+async function inicio(st){
+  if(st?.tab){tab=st.tab;abierta=st.abierta}
+  const falla=t=>{if(!listo)$('carga').textContent=t};
+  let lim;const reloj=()=>lim=setTimeout(()=>falla('Está tardando. Revisá la conexión'+(window.INDEP?'.':' y que hayas entrado con tu cuenta de Claude.')),10000);if(!window.INDEP)reloj();
+  const use=async n=>{try{return await window.claude?.use(n)??null}catch(e){return null}};
+  if(st?.modo)modo=st.modo;if(st?.ed){ed=st.ed;ed0=st.ed0}
+  const quien=Promise.race([use('user').then(async u=>{dueno=await u?.isOwner()??false;pinta(true)}).catch(()=>{}),new Promise(r=>setTimeout(r,4000))]);
+  use('dictation').then(d=>{dic=d;if(!d)return;d.onPartial(({text})=>{if(voz)$('vtxt').value=junta(text)});d.onFinal(({text})=>{if(voz)if(ulti&&nor(text).startsWith(nor(ulti))&&base.endsWith(ulti))base=base.slice(0,-ulti.length).trim();$('vtxt').value=base=junta(text);ulti=text.trim()});d.onState(({state})=>{oye=state==='listening';if(voz)pintaVoz()})});
+  db=await use('db');if(window.INDEP)reloj();
+  if(!db){clearTimeout(lim);return falla('No se pudo conectar. Entrá a claude.ai con tu cuenta y abrí de nuevo el link.')}
+  for(const c of Object.keys(S))db.collection(c).onSnapshot(async s=>{S[c]=s.docs.map(d=>({id:d.id,...(c==='jornadas'?{dia:d.id.slice(0,10)}:{}),...d.data()}));vio[c]=1;if(listo)pinta();else if(Object.keys(vio).length===Object.keys(S).length&&!listo){clearTimeout(lim);await quien;listo=true;pinta(true);if(st?.voz){voz=st.voz;st=null;$('vtxt').value=base='';pintaVoz();$('dvoz').showModal()}}},()=>falla('No se pudieron leer los datos. Pedile a Luis que revise tu acceso.'));
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({modo,ed,ed0,tab,abierta,voz:voz&&{...voz},txt:$('vtxt').value}));
+const boot=d=>inicio(d).then(()=>{if(d?.txt){const i=setInterval(()=>{if($('dvoz').open){$('vtxt').value=base=d.txt;clearInterval(i)}else if(listo&&!d.voz)clearInterval(i)},200)}});
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}</script></body></html>
