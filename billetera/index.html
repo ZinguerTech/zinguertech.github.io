@@ -48,6 +48,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .tapa .seg button{color:#fff}.tapa .seg button[aria-pressed=true]{background:#fff;color:#101418}
 .saldo{margin:20px 0 18px}
 .saldo b{display:block;font-size:clamp(36px,12vw,50px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.antes{display:block;margin-top:6px;font-size:15px}
 .tres{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;font-size:14px}
 .tres b{display:block;font-size:16px;font-weight:800}
 .acc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:20px 16px 4px}
@@ -336,11 +337,18 @@ let ambito = leer('ambito') || 'Casa', tab = 'inicio', mes = hoy().slice(0, 7), 
 const movsDe = ym => S.movs.filter(m => m.ambito === ambito && m.fecha.startsWith(ym));
 const fijosA = () => S.fijos.filter(x => x.ambito === ambito);
 const porVencer = (a, b) => a.vence < b.vence ? -1 : 1;
+// Empresa arranca cada mes con lo que quedó del anterior, desde diciembre de 2026. Casa va mes por mes.
+const DESDE = '2026-12';
+function arrastre(ym) {
+  if (ambito !== 'Empresa') return 0;
+  return suma(S.movs.filter(m => m.ambito === ambito && m.fecha.slice(0, 7) >= DESDE && m.fecha.slice(0, 7) < ym), m => m.tipo === 'Ingreso' ? m.monto : -m.monto);
+}
 function cuentas(ym) {
   const l = movsDe(ym);
   const entro = suma(l.filter(m => m.tipo === 'Ingreso'), m => m.monto), salio = suma(l.filter(m => m.tipo === 'Gasto'), m => m.monto);
   const falta = suma(fijosA().filter(x => !x.pagado && x.vence.startsWith(ym)), x => x.estimado);
-  return { entro, salio, falta, saldo: entro - salio - falta };
+  const antes = arrastre(ym);
+  return { entro, salio, falta, antes, saldo: antes + entro - salio - falta };
 }
 const VEHICULO = /\b(spin|saveiro|chevrolet|autos?|camionetas?|motos?|vehiculos?|nafta|gasoil|combustible|patente|vtv|peajes?|estacionamiento|mecanico|gomeria|lavadero|lavado(?! de ropa)|alineacion|amortiguador(es)?|embrague)\b|cambios? de aceite/;
 const catDeFijo = x => {
@@ -386,7 +394,7 @@ const P = {
     const prox = pend.filter(x => x.vence <= masDias(hoy(), 7)), viejo = suma(pend.filter(x => x.vence < ym), x => x.estimado);
     const demas = fijosA().filter(x => x.pagado && x.vence.startsWith(ym) && x.real > x.estimado);
     const ult = S.movs.filter(m => m.ambito === ambito).map((m, i) => [m, i]).sort((a, b) => a[0].fecha === b[0].fecha ? b[1] - a[1] : a[0].fecha < b[0].fecha ? 1 : -1).slice(0, 5).map(x => x[0]);
-    return tapa(`Hola, ${esc(S.usuario.nombre)}`, `<div class="saldo">Disponible en ${nomMes(ym)}<b class="n">${plata(c.saldo)}</b></div>
+    return tapa(`Hola, ${esc(S.usuario.nombre)}`, `<div class="saldo">Disponible en ${nomMes(ym)}<b class="n">${plata(c.saldo)}</b>${c.antes ? `<span class="antes">${c.antes > 0 ? 'Quedó' : 'Faltó'} de ${nomMes(masMes(ym, -1))}: <span class="n">${plata(Math.abs(c.antes))}</span></span>` : ''}</div>
       <div class="tres"><span>Entró<b class="n">${plata(c.entro)}</b></span><span>Salió<b class="n">${plata(c.salio)}</b></span><span>Falta pagar<b class="n">${plata(c.falta)}</b></span></div>`) +
       `<div class="acc">${[['Gasto', 'sale', 'nuevo'], ['Ingreso', 'entra', 'nuevo'], ['Pagos', 'pagos', 'tab'], ['Análisis', 'analisis', 'tab']].map(([t, i, a]) =>
         `<button data-a="${a}" data-v="${a === 'tab' ? i : t}"><span>${ic(i)}</span>${t}</button>`).join('')}</div>
